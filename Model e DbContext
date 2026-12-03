@@ -1,0 +1,3004 @@
+<!DOCTYPE html>
+<!-- saved from url=(0095)https://salaonline.ceub.br/pluginfile.php/335963/mod_resource/content/2/aula_estoque_aluno.html -->
+<html lang="pt-BR" style="--largura-slide: 1463px; --tts-highlight-color: #ffff0066; --tts-underline-color: #ff4000fe;"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 2 – Do modelo ao DbContext: Controle de Estoque – apresentação (aluno)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="./Aula 2 – Do modelo ao DbContext_ Controle de Estoque – apresentação (aluno)_files/css2" rel="stylesheet">
+<style>
+/* =========================================================
+   Tokens base (sobrescritos no fim da folha)
+   ========================================================= */
+:root {
+  --preto: #070707;
+  --grafite: #181818;
+  --ouro: #BEA55A;
+  --ouro-escuro: #7D6A2F;
+  --ouro-claro: #F4EEDC;
+  --vermelho: #E3261C;
+  --vermelho-claro: #FDE9E7;
+  --verde: #0F9D4B;
+  --verde-claro: #E2F6EA;
+  --cinza: #5E5E5E;
+  --linha: #D9D9D9;
+  --papel: #FFFFFF;
+  --realce: #F4F4F4;
+  --fundo-tela: #2B2B2B;
+
+  --brasao: none;
+  --logotipo: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NjAgNjQiPgo8dGV4dCB4PSIwIiB5PSI0NiIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLCBtb25vc3BhY2UiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iNDQiIGZpbGw9IiMyOUI2RjYiPnsgfTwvdGV4dD4KPHRleHQgeD0iOTIiIHk9IjQ0IiBmb250LWZhbWlseT0iU2Vnb2UgVUksIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjM0IiBmaWxsPSIjRkZGRkZGIj5QZXJzaXN0w6puY2lhIGRlIERhZG9zPHRzcGFuIGZvbnQtd2VpZ2h0PSI0MDAiIGZvbnQtc2l6ZT0iMzAiIGZpbGw9IiM5RkIzQzgiPiDCtyAuTkVUPC90c3Bhbj48L3RleHQ+Cjwvc3ZnPg==");
+  --nome-aula: "Aula";
+
+  --titulo: "Roboto Condensed", Bahnschrift, "Arial Narrow", "Segoe UI", Arial, sans-serif;
+  --texto: Roboto, "Segoe UI", Calibri, Arial, sans-serif;
+  --mono: Consolas, "Cascadia Mono", "Courier New", monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fundo-tela);
+  color: var(--grafite);
+  font-family: var(--texto);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  counter-reset: folha;
+}
+
+main {
+  max-width: 1100px;
+  margin: 0 auto 4rem;
+  padding: 0 1rem;
+  display: grid;
+  gap: 2.5rem;
+}
+
+.aviso-tela {
+  max-width: 1100px;
+  margin: 1.5rem auto;
+  padding: 1rem 1.3rem;
+  background: var(--papel);
+  border-left: 6px solid var(--ouro);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.pagina { display: grid; }
+
+/* =========================================================
+   Slide 16:9 – medidas em cqw
+   ========================================================= */
+.slide {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  container-type: inline-size;
+  background: var(--papel);
+  overflow: hidden;
+  counter-increment: folha;
+}
+
+/* barra superior: faixa escura com filete de destaque */
+.slide::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 5.4cqw;
+  background: var(--logotipo) 3.5cqw center / auto 4.2cqw no-repeat, var(--preto);
+  border-bottom: 0.45cqw solid var(--ouro);
+}
+
+.slide::after {
+  content: var(--nome-aula) "   fl. " counter(folha, decimal-leading-zero);
+  white-space: pre;
+  position: absolute;
+  right: 4cqw;
+  bottom: 2.2cqw;
+  font-family: var(--titulo);
+  font-size: 1.5cqw;
+  color: var(--cinza);
+}
+
+.slide__corpo {
+  position: absolute;
+  inset: 0;
+  padding: 8.2cqw 5cqw 5cqw 5.5cqw;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6cqw;
+}
+
+
+.slide h1,
+.slide h2 {
+  margin: 0;
+  font-family: var(--titulo);
+  font-weight: 700;
+  color: var(--preto);
+  line-height: 1.08;
+  max-width: 92%;
+}
+.slide h1 { font-size: 6.4cqw; }
+.slide h2 { font-size: 4.4cqw; }
+
+/* barra de destaque sob o título */
+.slide h2::after {
+  content: "";
+  display: block;
+  width: 12cqw;
+  height: 0.8cqw;
+  margin-top: 1cqw;
+  background: var(--ouro);
+}
+
+.slide h3 {
+  margin: 0 0 0.8cqw;
+  font-family: var(--titulo);
+  font-size: 2.8cqw;
+  color: var(--preto);
+}
+
+.slide p,
+.slide li {
+  margin: 0;
+  font-size: 2.55cqw;
+  line-height: 1.35;
+}
+.slide ul,
+.slide ol {
+  margin: 0;
+  padding-left: 3cqw;
+  display: grid;
+  gap: 0.9cqw;
+}
+.slide li::marker { color: var(--ouro-escuro); font-weight: 700; }
+
+.slide .lead { font-size: 2.9cqw; max-width: 85%; }
+.slide .nota-fonte { font-size: 1.8cqw; color: var(--cinza); }
+
+/* ---------- capa e divisor ---------- */
+.slide--capa,
+.slide--divisor { background: var(--preto); color: #fff; }
+.slide--capa::before,
+.slide--divisor::before {
+  inset: auto 0 0 0;
+  height: 1cqw;
+  background: var(--ouro);
+  border: 0;
+}
+.slide--capa::after,
+.slide--divisor::after { color: rgba(255, 255, 255, 0.6); }
+.slide--capa h1,
+.slide--capa h2,
+.slide--divisor h2 { color: #fff; }
+.slide--capa .slide__corpo,
+.slide--divisor .slide__corpo { justify-content: center; }
+.slide--capa .slide__corpo,
+.slide--divisor .slide__corpo { padding: 6cqw 7cqw 8cqw; justify-content: flex-end; }
+.slide--capa .slide__corpo::before,
+.slide--divisor .slide__corpo::before {
+  content: "";
+  position: absolute;
+  top: 5cqw;
+  left: 7cqw;
+  width: 34cqw;
+  height: 11cqw;
+  background: var(--logotipo) left center / contain no-repeat;
+}
+.slide--divisor .slide__corpo::before { width: 24cqw; height: 8cqw; }
+.slide--capa h1 { max-width: 80%; font-size: 5.2cqw; }
+.slide--capa .lead,
+.slide--divisor .lead { color: rgba(255, 255, 255, 0.88); max-width: 70%; }
+.slide--capa h1::after,
+.slide--divisor h2::after {
+  content: "";
+  display: block;
+  width: 14cqw;
+  height: 0.9cqw;
+  margin-top: 1.6cqw;
+  background: var(--ouro);
+}
+.slide--divisor h2 { font-size: 5.6cqw; }
+.slide--divisor .bloco-numero {
+  font-family: var(--titulo);
+  font-size: 2.8cqw;
+  color: var(--ouro);
+}
+
+/* ---------- imagens nos slides ----------
+   .figura            ocupa a largura toda e o espaço vertical que sobrar
+   .figura--inteira   mostra a imagem sem cortar (infográficos, prints)
+   .lado-a-lado       texto à esquerda, figura à direita
+   A imagem entra por img src apontando para a pasta imagens da aula; o montador embute o arquivo. */
+.figura {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8cqw;
+}
+.figura img {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 0.6cqw;
+}
+.figura--inteira img { object-fit: contain; object-position: left top; }
+.figura figcaption { font-size: 1.6cqw; color: var(--cinza); }
+
+.lado-a-lado {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3cqw;
+}
+.lado-a-lado > div { display: flex; flex-direction: column; gap: 1.4cqw; }
+.lado-a-lado .figura img { height: 100%; }
+
+.visualmente-oculto {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* slide com mais conteúdo: tipografia um degrau menor */
+.slide--denso p,
+.slide--denso li { font-size: 2.2cqw; }
+.slide--denso h3 { font-size: 2.45cqw; }
+.slide--denso .slide__corpo { gap: 1.3cqw; }
+
+/* ---------- componentes ---------- */
+/* aprofundamentos e verificações: rótulo "fl. NN-A", sem alterar a numeração das folhas */
+.slide[data-aprof] { counter-increment: none; }
+.slide[data-aprof]::after { content: var(--nome-aula) "   fl. " attr(data-aprof); }
+
+/* etiquetas (também no material impresso) */
+.etiquetas { display: flex; gap: 1cqw; flex-wrap: wrap; }
+.etiqueta {
+  padding: 0.35cqw 1.3cqw;
+  border-radius: 10cqw;
+  background: var(--realce);
+  font-family: var(--titulo);
+  font-size: 1.7cqw;
+  font-weight: 700;
+}
+.etiqueta.etiqueta--aprof { background: var(--ouro); color: var(--preto); }
+.etiqueta.etiqueta--verificacao { background: var(--preto); color: var(--ouro); }
+
+/* vínculos: nó, aresta, nó; a variação --falso risca a relação não comprovada */
+.vinculos { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6cqw 2.4cqw; margin-top: 0.6cqw; }
+.vinculo {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.8cqw;
+  font-size: 2.1cqw;
+}
+.vinculo .no {
+  padding: 0.5cqw 1.1cqw;
+  border-radius: 0.6cqw;
+  background: var(--preto);
+  color: #fff;
+  font-family: var(--titulo);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.vinculo .aresta {
+  position: relative;
+  padding-bottom: 0.4cqw;
+  border-bottom: 0.35cqw solid var(--verde);
+  text-align: center;
+  color: var(--verde);
+  font-weight: 700;
+}
+.vinculo--falso .aresta {
+  border-bottom-style: dashed;
+  border-bottom-color: var(--vermelho);
+  color: var(--vermelho);
+  text-decoration: line-through;
+}
+
+/* grade de 3 colunas com rótulos curtos */
+.grade-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8cqw; }
+.grade-4 { grid-template-columns: repeat(4, 1fr); }
+.grade-5 { grid-template-columns: repeat(5, 1fr); }
+.slide .grade-3 p {
+  padding: 0.9cqw 1.3cqw;
+  background: var(--ouro-claro);
+  border-left: 0.8cqw solid var(--ouro);
+  font-family: var(--titulo);
+  font-weight: 700;
+}
+
+.colunas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.6cqw;
+  align-items: start;
+}
+
+.quadro {
+  padding: 1.6cqw 2.2cqw;
+  background: var(--realce);
+  border-left: 1cqw solid var(--grafite);
+}
+.quadro--ouro { background: var(--ouro-claro); border-left-color: var(--ouro); }
+.quadro--risco { background: var(--vermelho-claro); border-left-color: var(--vermelho); }
+.quadro--risco h3 { color: var(--vermelho); }
+.quadro--ok { background: var(--verde-claro); border-left-color: var(--verde); }
+.quadro--ok h3 { color: var(--verde); }
+
+.carimbo {
+  align-self: flex-start;
+  display: inline-block;
+  padding: 0.7cqw 2.4cqw;
+  border: 0.5cqw solid currentColor;
+  border-radius: 0.8cqw;
+  color: var(--vermelho);
+  font-family: var(--titulo);
+  font-weight: 700;
+  font-size: 3.4cqw;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transform: rotate(-4deg);
+}
+.carimbo--verde { color: var(--verde); }
+.carimbo--ouro { color: var(--ouro); }
+
+.prompt {
+  margin: 0;
+  padding: 1.4cqw 1.8cqw;
+  background: var(--grafite);
+  color: #fff;
+  border-left: 0.8cqw solid var(--ouro);
+  font-family: var(--mono);
+  font-size: 2.05cqw;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 2.2cqw;
+}
+.tabela th,
+.tabela td {
+  padding: 0.85cqw 1.3cqw;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 0.15cqw solid var(--linha);
+}
+.tabela th {
+  background: var(--preto);
+  color: var(--ouro);
+  font-family: var(--titulo);
+  font-weight: 700;
+  border-bottom: 0;
+}
+.tabela td:first-child { font-weight: 700; }
+.tabela--compacta { font-size: 2cqw; }
+.tabela--compacta th,
+.tabela--compacta td { padding: 0.55cqw 1.1cqw; }
+.tabela--compacta td:first-child { white-space: nowrap; }
+.tabela tbody tr:nth-child(even) td { background: var(--realce); }
+
+/* barras da próxima palavra: largura vem de --p */
+.barras { list-style: none; padding: 0; gap: 1cqw; }
+.barras li {
+  display: grid;
+  grid-template-columns: 25cqw 1fr;
+  align-items: center;
+  gap: 1.5cqw;
+}
+.barras span {
+  display: block;
+  height: 2.4cqw;
+  width: var(--p);
+  background: var(--ouro);
+}
+.barras li:first-child span { background: var(--preto); }
+
+.frase-lacuna {
+  font-family: var(--titulo);
+  font-size: 3.2cqw;
+}
+.frase-lacuna mark {
+  background: var(--ouro);
+  color: var(--preto);
+  padding: 0 3cqw;
+}
+
+/* degraus: do conceito mais amplo ao mais específico */
+.degraus { list-style: none; padding: 0; gap: 0.7cqw; }
+.degraus li {
+  padding: 0.7cqw 1.6cqw;
+  font-size: 2.25cqw;
+  border-left: 0.9cqw solid var(--ouro);
+  background: var(--realce);
+}
+.degraus li:nth-child(2) { margin-left: 4cqw; }
+.degraus li:nth-child(3) { margin-left: 8cqw; }
+.degraus li:nth-child(4) { margin-left: 12cqw; background: var(--preto); color: #fff; }
+.degraus strong { font-family: var(--titulo); }
+
+.regras { list-style: none; padding: 0; gap: 1.3cqw; counter-reset: regra; }
+.regras li {
+  counter-increment: regra;
+  display: grid;
+  grid-template-columns: 5.5cqw 1fr;
+  align-items: center;
+  font-size: 2.9cqw;
+}
+.regras li::before {
+  content: counter(regra);
+  display: grid;
+  place-items: center;
+  width: 4.2cqw;
+  height: 4.2cqw;
+  border-radius: 50%;
+  background: var(--preto);
+  color: var(--ouro);
+  font-family: var(--titulo);
+  font-weight: 700;
+  font-size: 2.6cqw;
+}
+
+/* =========================================================
+   Notas do professor
+   ========================================================= */
+.notas {
+  background: var(--papel);
+  padding: 1.3rem 1.6rem 1.5rem;
+  border-top: 6px solid var(--ouro);
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+.notas h4 {
+  margin: 1rem 0 0.35rem;
+  font-family: var(--titulo);
+  font-size: 1.15rem;
+  color: var(--preto);
+}
+.notas h4:first-of-type { margin-top: 0.4rem; }
+.notas p { margin: 0 0 0.5rem; }
+.notas ul,
+.notas ol { margin: 0; padding-left: 1.3rem; }
+.notas li { margin-bottom: 0.3rem; }
+.notas__tempo {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  background: var(--preto);
+  color: var(--ouro);
+  font-family: var(--titulo);
+}
+.fala { border-left: 4px solid var(--ouro); padding-left: 0.9rem; }
+
+/* =========================================================
+   Folhas A4: preparação, práticas, material de estudo
+   ========================================================= */
+.folha-a4 {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 210mm);
+  background: var(--papel);
+  padding: 16mm 17mm;
+  font-size: 11.5pt;
+  line-height: 1.6;
+}
+.folha-a4::before {
+  content: "";
+  position: absolute;
+  top: 12mm;
+  right: 14mm;
+  width: 18mm;
+  height: 18mm;
+  background: var(--brasao) center / contain no-repeat;
+}
+.folha-a4 h2 {
+  margin: 0 0 0.3rem;
+  padding-right: 22mm;
+  font-family: var(--titulo);
+  font-size: 21pt;
+  line-height: 1.15;
+  color: var(--preto);
+}
+.folha-a4 h2::after {
+  content: "";
+  display: block;
+  width: 30mm;
+  height: 2mm;
+  margin-top: 2.5mm;
+  background: var(--ouro);
+}
+.folha-a4 h3 {
+  margin: 1.5rem 0 0.4rem;
+  font-family: var(--titulo);
+  font-size: 14.5pt;
+  color: var(--preto);
+}
+.folha-a4 h4 {
+  margin: 1rem 0 0.3rem;
+  font-family: var(--titulo);
+  font-size: 12pt;
+}
+.folha-a4 p { margin: 0 0 0.6rem; }
+.folha-a4 ul,
+.folha-a4 ol { margin: 0 0 0.7rem; padding-left: 1.4rem; }
+.folha-a4 li { margin-bottom: 0.3rem; }
+.folha-a4 .subtitulo { color: var(--cinza); margin-bottom: 1rem; }
+
+.folha-a4 .prompt {
+  font-size: 10pt;
+  padding: 0.6rem 0.8rem;
+  border-left-width: 4px;
+  margin: 0.4rem 0 0.8rem;
+}
+.folha-a4 .tabela { font-size: 10pt; margin: 0.4rem 0 0.9rem; }
+.folha-a4 .tabela th,
+.folha-a4 .tabela td { padding: 0.35rem 0.5rem; border-bottom-width: 1px; }
+.folha-a4 .tabela td:first-child { font-weight: 700; }
+
+.destaque {
+  margin: 0.6rem 0 1rem;
+  padding: 0.7rem 1rem;
+  background: var(--ouro-claro);
+  border-left: 5px solid var(--ouro);
+}
+.destaque > :last-child { margin-bottom: 0; }
+
+/* componentes de slide dentro das folhas A4 (práticas geradas a partir dos slides) */
+.folha-a4 .colunas { gap: 0.6rem; }
+.folha-a4 .colunas--3 { grid-template-columns: repeat(3, 1fr); }
+.folha-a4 .quadro { padding: 0.5rem 0.8rem; border-left-width: 4px; }
+.folha-a4 .quadro h3 { margin: 0; font-size: 11pt; }
+.folha-a4 .lead { font-size: 12pt; }
+.folha-a4 .etiqueta-folha { color: var(--cinza); font-style: italic; margin-bottom: 0.4rem; }
+
+.documento {
+  position: relative;
+  margin: 0.6rem 0 1rem;
+  padding: 0.9rem 1.1rem;
+  border: 1.5px solid var(--grafite);
+  font-size: 10.5pt;
+  line-height: 1.5;
+  overflow: hidden;
+}
+.documento::before {
+  content: "FICTÍCIO – USO DIDÁTICO";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-18deg);
+  font-family: var(--titulo);
+  font-weight: 700;
+  font-size: 32pt;
+  color: rgba(227, 38, 28, 0.1);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.documento__cabecalho { font-family: var(--titulo); font-weight: 700; margin-bottom: 0.5rem; }
+.documento p { margin: 0 0 0.4rem; }
+.post { border-top: 1px dashed var(--linha); padding-top: 0.45rem; margin-top: 0.45rem; }
+.post:first-of-type { border-top: 0; margin-top: 0; padding-top: 0; }
+.post__data { color: var(--cinza); font-size: 9pt; }
+
+.gabarito {
+  margin: 0.5rem 0 1rem;
+  padding: 0.8rem 1rem;
+  border-left: 5px solid var(--verde);
+  background: var(--verde-claro);
+}
+.gabarito > :last-child { margin-bottom: 0; }
+.gabarito--armadilha { border-left-color: var(--vermelho); background: var(--vermelho-claro); }
+
+.qa dt { font-weight: 700; margin-top: 0.7rem; }
+.qa dd { margin: 0.2rem 0 0; }
+
+.glossario dt {
+  font-family: var(--titulo);
+  font-weight: 700;
+  margin-top: 0.6rem;
+}
+.glossario dd { margin: 0.1rem 0 0; }
+
+.caixa-marcacao { list-style: none; padding-left: 0; }
+.caixa-marcacao li::before { content: "☐  "; }
+
+/* =========================================================
+   Impressão
+   – professor: A4 retrato (slide + notas)
+   – aluno: página 16:9 por slide; folhas em A4
+   ========================================================= */
+@page { size: A4 portrait; margin: 12mm; }
+@page apresentacao { size: 13.333in 7.5in; margin: 0; }
+
+@media print {
+  body { background: #fff; }
+  .aviso-tela { display: none; }
+  main { display: block; max-width: none; margin: 0; padding: 0; }
+
+  .versao-aluno .slide {
+    page: apresentacao;
+    width: 13.333in;
+    height: 7.5in;
+    aspect-ratio: auto;
+    break-after: page;
+  }
+
+  .versao-professor .pagina { break-after: page; }
+  .versao-professor .slide { outline: 0.3mm solid var(--linha); }
+  .versao-professor .notas { padding: 4mm 0 0; font-size: 11pt; }
+
+  .folha-a4 { width: auto; padding: 0; break-before: page; }
+  .folha-a4::before { top: 0; right: 0; }
+
+  .documento, .gabarito, .destaque, .tabela tr, .prompt, .qa dt, .glossario dt { break-inside: avoid; }
+  .folha-a4 h3, .folha-a4 h4, .qa dt, .glossario dt { break-after: avoid; }
+}
+
+/* Tabela miúda: muitas colunas com texto, em slide (ex.: tabela para auditar) */
+.tabela--miuda { font-size: 1.6cqw; }
+.tabela--miuda th,
+.tabela--miuda td { padding: 0.45cqw 0.9cqw; line-height: 1.25; }
+.tabela--miuda td:first-child { white-space: normal; }
+.folha-a4 .tabela--miuda { font-size: 9pt; }
+
+/* =========================================================
+   Modo apresentação – complementa estilo.css
+   ========================================================= */
+:root {
+  --ouro: #FFC21A;              /* destaque para a projeção */
+  --ouro-escuro: #8C6A00;
+  --ouro-claro: #FFF3CC;
+  --ouro-institucional: #BEA55A;
+  --verde: #00B85C;
+  --verde-claro: #DDF7E9;
+  --vermelho: #FF3B30;
+  --vermelho-claro: #FFE5E3;
+  --azul: #2F7BFF;
+  --azul-claro: #E3EDFF;
+
+  --cor-teoria: var(--ouro);
+  --cor-pratica: var(--verde);
+  --cor-intervalo: var(--azul);
+  --cor-extra: #9B51E0;
+
+  --altura-linha: 64px;
+  --largura-painel: 400px;
+}
+
+html, body { height: 100%; }
+
+body.apresentacao {
+  margin: 0;
+  overflow: hidden;
+  background: #0E0E0E;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr var(--altura-linha);
+  grid-template-areas: "palco" "linha";
+}
+body.apresentacao.com-painel {
+  grid-template-columns: 1fr var(--largura-painel);
+  grid-template-areas: "palco painel" "linha linha";
+}
+
+/* ---------- palco ---------- */
+.palco {
+  grid-area: palco;
+  position: relative;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  min-width: 0;      /* o conteúdo não pode alargar o palco */
+  overflow: hidden;
+}
+.palco > .slide {
+  display: none;
+  width: var(--largura-slide, 960px);
+  box-shadow: 0 0 0 1px #2A2A2A;
+}
+.palco > .slide.atual { display: block; }
+
+/* slides ocultos não incrementam contador CSS: a folha vem de data-folha (JS) */
+.palco > .slide[data-tipo="teoria"]::after { content: var(--nome-aula) "   fl. " attr(data-folha); }
+
+/* notas ficam guardadas no slide e são exibidas pelo painel */
+.slide .notas { display: none; }
+
+/* ---------- cor do filete por tipo de bloco ---------- */
+.slide[data-tipo="pratica"]::before { border-bottom-color: var(--cor-pratica); }
+.slide[data-tipo="intervalo"]::before { border-bottom-color: var(--cor-intervalo); }
+.slide[data-tipo="extra"]::before { border-bottom-color: var(--cor-extra); }
+.slide--capa[data-tipo="pratica"]::before { background: var(--cor-pratica); }
+
+.slide:not([data-tipo="teoria"])::after { content: attr(data-rotulo); }
+
+/* ---------- componentes dos slides de prática ---------- */
+.etiquetas { display: flex; gap: 1cqw; flex-wrap: wrap; }
+.etiqueta {
+  padding: 0.35cqw 1.3cqw;
+  border-radius: 10cqw;
+  background: var(--realce);
+  font-family: var(--titulo);
+  font-size: 1.7cqw;
+  font-weight: 700;
+}
+.etiqueta--pratica { background: var(--cor-pratica); color: #fff; }
+.etiqueta--extra { background: var(--cor-extra); color: #fff; }
+
+.colunas--3 { grid-template-columns: repeat(3, 1fr); }
+
+.slide .prompt { font-size: 1.7cqw; padding: 1cqw 1.5cqw; }
+.slide .documento {
+  margin: 0;
+  padding: 1.4cqw 1.8cqw;
+  border-width: 0.15cqw;
+  font-size: 1.72cqw;
+  line-height: 1.45;
+}
+.slide .documento::before { font-size: 5.5cqw; }
+.slide .documento p { font-size: inherit; margin-bottom: 0.6cqw; }
+.slide .documento__cabecalho { font-size: 1.8cqw; }
+
+.contador {
+  margin-top: auto !important;
+  align-self: flex-start;
+  padding: 0.5cqw 1.6cqw;
+  background: var(--preto);
+  color: #fff;
+  font-family: var(--titulo);
+  font-size: 2.2cqw !important;
+  font-variant-numeric: tabular-nums;
+}
+.contador:empty { display: none; }
+.contador.esgotado { background: var(--vermelho); }
+
+.slide--intervalo .slide__corpo { justify-content: center; align-items: flex-start; }
+.slide--intervalo h2 { font-size: 7cqw; }
+.contador--grande {
+  margin-top: 0 !important;
+  background: var(--cor-intervalo);
+  font-size: 6cqw !important;
+  padding: 1cqw 3cqw;
+}
+
+/* botão de copiar em pedidos e documentos */
+.copiavel { position: relative; }
+.copiar {
+  position: absolute;
+  top: 0.6cqw;
+  right: 0.6cqw;
+  z-index: 2;
+  padding: 0.3cqw 1cqw;
+  border: 0;
+  border-radius: 0.5cqw;
+  background: var(--ouro);
+  color: var(--preto);
+  font-family: var(--titulo);
+  font-weight: 700;
+  font-size: 1.3cqw;
+  cursor: pointer;
+}
+.copiar:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+.plateia .copiar { display: none; }
+
+/* ---------- linha do tempo ---------- */
+.linha {
+  grid-area: linha;
+  display: grid;
+  grid-template-columns: auto 1fr auto auto auto auto auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  background: #070707;
+  border-top: 4px solid var(--ouro-institucional);
+  color: #fff;
+  font-family: var(--titulo);
+}
+.linha > button {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 6px;
+  background: #222;
+  color: var(--ouro);
+  font-size: 20px;
+  cursor: pointer;
+}
+.linha > button:hover { background: #333; }
+.linha > button:focus-visible,
+.segmento:focus-visible { outline: 3px solid var(--ouro); }
+
+.trilha { position: relative; height: 34px; display: flex; }
+.segmento {
+  position: relative;
+  height: 100%;
+  border: 0;
+  border-right: 2px solid #070707;
+  padding: 0 6px;
+  font: 700 13px var(--titulo);
+  color: #070707;
+  text-align: left;
+  overflow: hidden;
+  white-space: nowrap;
+  cursor: pointer;
+  opacity: 0.55;
+}
+.segmento.ativo { opacity: 1; }
+.segmento--teoria { background: var(--cor-teoria); }
+.segmento--pratica { background: var(--cor-pratica); color: #fff; }
+.segmento--intervalo { background: var(--cor-intervalo); color: #fff; }
+.segmento--extra { height: 34px; opacity: 1; border-radius: 4px; background: var(--cor-extra); color: #fff; }
+
+.marcador {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  width: 4px;
+  margin-left: -2px;
+  background: #fff;
+  pointer-events: none;
+}
+.marcador--decorrido { background: var(--vermelho); }
+.marcador--decorrido::after {
+  content: attr(data-hora);
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  color: var(--vermelho);
+}
+
+.posicao { font-size: 14px; color: #bbb; white-space: nowrap; }
+
+/* ---------- painel do professor ---------- */
+.painel {
+  grid-area: painel;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: #161616;
+  color: #eee;
+  border-left: 4px solid var(--ouro-institucional);
+  font-family: var(--texto);
+}
+.painel__topo { padding: 14px 16px; border-bottom: 1px solid #2c2c2c; }
+.relogio {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.relogio__tempo {
+  font: 700 38px var(--titulo);
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.relogio__acoes { display: flex; gap: 6px; }
+.painel button {
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 5px;
+  background: #2a2a2a;
+  color: #fff;
+  font: 700 13px var(--titulo);
+  cursor: pointer;
+}
+.painel button.primario { background: var(--ouro); color: #070707; }
+.painel button:focus-visible { outline: 3px solid var(--ouro); }
+
+.situacao {
+  margin-top: 8px;
+  padding: 6px 10px;
+  border-radius: 5px;
+  font: 700 15px var(--titulo);
+  background: #2a2a2a;
+}
+.situacao--ok { background: var(--verde); color: #fff; }
+.situacao--adiantado { background: var(--azul); color: #fff; }
+.situacao--atrasado { background: var(--vermelho); color: #fff; }
+.situacao--extra { background: var(--cor-extra); color: #fff; }
+
+.bloco-info { margin-top: 8px; font-size: 14px; line-height: 1.45; color: #ccc; }
+.bloco-info strong { color: #fff; }
+
+.alerta {
+  margin: 10px 16px 0;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font: 700 16px var(--titulo);
+  line-height: 1.3;
+}
+.alerta:empty { display: none; }
+.alerta--breve { background: var(--ouro); color: #070707; }
+.alerta--agora { background: var(--vermelho); color: #fff; animation: pulsar 1.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .alerta--agora { animation: none; } }
+@keyframes pulsar { 50% { opacity: 0.55; } }
+
+.painel__notas {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 16px 16px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.painel__notas h4 {
+  margin: 14px 0 4px;
+  font: 700 16px var(--titulo);
+  color: var(--ouro);
+}
+.painel__notas p { margin: 0 0 8px; }
+.painel__notas ul,
+.painel__notas ol { margin: 0 0 8px; padding-left: 20px; }
+.painel__notas li { margin-bottom: 5px; }
+.painel__notas .notas__tempo {
+  display: inline-block;
+  padding: 2px 8px;
+  background: #070707;
+  color: var(--ouro);
+  font-family: var(--titulo);
+}
+.painel__notas .fala { border-left: 4px solid var(--ouro); padding-left: 10px; color: #fff; }
+
+.painel__proximo {
+  padding: 10px 16px;
+  border-top: 1px solid #2c2c2c;
+  font-size: 13px;
+  color: #aaa;
+}
+.painel__proximo strong { color: #fff; }
+
+/* ---------- sobreposições: índice e ajuda ---------- */
+.sobreposicao {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: none;
+  padding: 40px;
+  background: #070707;
+  color: #fff;
+  overflow-y: auto;
+  font-family: var(--texto);
+}
+.sobreposicao.aberta { display: block; }
+.sobreposicao h2 { margin: 0 0 16px; font: 700 28px var(--titulo); color: var(--ouro); }
+
+.indice { list-style: none; margin: 0; padding: 0; columns: 2 420px; column-gap: 32px; }
+.indice li { break-inside: avoid; }
+.indice button {
+  display: grid;
+  grid-template-columns: 58px 10px 1fr;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 7px 8px;
+  border: 0;
+  background: none;
+  color: #eee;
+  font: 15px var(--texto);
+  text-align: left;
+  cursor: pointer;
+}
+.indice button:hover,
+.indice button:focus-visible { background: #222; outline: none; }
+.indice .atual button { background: #2b2b2b; color: var(--ouro); }
+.indice__hora { font: 700 15px var(--titulo); font-variant-numeric: tabular-nums; color: #bbb; }
+.indice__cor { width: 10px; height: 22px; }
+
+.teclas > div { display: contents; }
+.teclas { display: grid; grid-template-columns: max-content 1fr; gap: 8px 20px; font-size: 17px; }
+.teclas kbd {
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #2a2a2a;
+  font: 700 15px var(--titulo);
+}
+
+/* tela da plateia e versão do aluno não mostram o painel */
+.plateia .painel,
+.plateia .linha { display: none; }
+body.apresentacao.plateia { grid-template-rows: 1fr; grid-template-areas: "palco"; grid-template-columns: 1fr; }
+
+/* ---------- slides de prática: tipografia mais compacta ---------- */
+.slide[data-tipo="pratica"]:not(.slide--capa) .slide__corpo { gap: 1.2cqw; }
+.slide[data-tipo="pratica"]:not(.slide--capa) h2 { font-size: 3.7cqw; }
+.slide[data-tipo="pratica"]:not(.slide--capa) p,
+.slide[data-tipo="pratica"]:not(.slide--capa) li { font-size: 2.15cqw; }
+.slide[data-tipo="pratica"] p.prompt { font-size: 1.6cqw; padding-right: 9cqw; }
+.slide[data-tipo="pratica"] .documento { font-size: 1.62cqw; }
+.slide[data-tipo="pratica"] .documento p { font-size: inherit; }
+
+/* contador no canto, fora do fluxo, para não disputar espaço com o conteúdo */
+.slide[data-tipo="pratica"] .contador {
+  position: absolute;
+  top: 8cqw;
+  right: 5cqw;
+  margin: 0 !important;
+}
+
+/* documento longo (transcrições): tipografia mais densa para caber sem rolagem */
+.slide[data-tipo="pratica"] .documento--denso { font-size: 1.52cqw; line-height: 1.32; padding: 1cqw 1.6cqw; }
+.slide[data-tipo="pratica"] .documento--denso p { margin-bottom: 0.25cqw; }
+
+/* práticas complementares: mesma tipografia compacta das práticas */
+.slide[data-tipo="extra"] .slide__corpo { gap: 1.2cqw; }
+.slide[data-tipo="extra"] h2 { font-size: 3.7cqw; }
+.slide[data-tipo="extra"] p,
+.slide[data-tipo="extra"] li { font-size: 2.15cqw; }
+.slide[data-tipo="extra"] p.prompt { font-size: 1.55cqw; padding-right: 9cqw; }
+.slide[data-tipo="extra"] .documento { font-size: 1.6cqw; }
+.slide[data-tipo="extra"] .documento p { font-size: inherit; }
+.slide[data-tipo="extra"] .contador { position: absolute; top: 8cqw; right: 5cqw; margin: 0 !important; }
+
+/* pedido longo em coluna estreita */
+.slide[data-tipo] p.prompt--denso { font-size: 1.38cqw; line-height: 1.38; }
+
+/* botão do bloco opcional, fora da trilha proporcional */
+.linha > .segmento--extra {
+  width: auto;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 4px;
+  background: var(--cor-extra);
+  color: #fff;
+  font: 700 13px var(--titulo);
+  opacity: 0.7;
+}
+.linha > .segmento--extra.ativo { opacity: 1; }
+.linha > .segmento--extra:hover { background: var(--cor-extra); opacity: 1; }
+
+/* extrato em texto separado por ponto e vírgula: mais linhas na mesma altura */
+.slide[data-tipo="pratica"] .documento--extrato { font-size: 1.36cqw; line-height: 1.3; }
+
+/* cabeçalho de documento não passa por baixo do botão Copiar */
+.slide .documento__cabecalho { padding-right: 7cqw; }
+
+
+/* =========================================================
+   Identidade do curso: azul-noite com destaque azul-céu
+   (sobrepõe os tokens herdados do modelo de apresentação)
+   ========================================================= */
+:root {
+  --preto: #0B1B2B;
+  --grafite: #1C2A3A;
+  --ouro: #29B6F6;
+  --ouro-escuro: #0277BD;
+  --ouro-claro: #E1F5FE;
+  --ouro-institucional: #29B6F6;
+  --cinza: #5B6B7B;
+  --linha: #D5DEE7;
+  --realce: #F2F6FA;
+  --fundo-tela: #1A2633;
+  --azul: #2F7BFF;
+  --cor-intervalo: #F57C00;
+  --titulo: "Space Grotesk", "Segoe UI", Arial, sans-serif;
+  --texto: Inter, "Segoe UI", Calibri, Arial, sans-serif;
+  --mono: "JetBrains Mono", Consolas, "Cascadia Mono", monospace;
+  --nome-aula: "Persistência de Dados · Aula 2";
+}
+body.apresentacao { background: #08121C; }
+
+/* ---------- diagramas SVG (classes, herança, MER) ---------- */
+.diagrama { flex: 1; min-height: 0; margin: 0; display: flex; justify-content: center; }
+.diagrama svg { width: 100%; height: 100%; }
+.uml-corpo { fill: #fff; stroke: var(--grafite); stroke-width: 2; }
+.uml-cabeca { fill: var(--preto); }
+.uml-nome { font: 700 24px var(--titulo); fill: #fff; }
+.uml-sub { font: 600 15px var(--texto); fill: var(--ouro); }
+.uml-attr { font: 18px var(--mono); fill: var(--grafite); }
+.uml-nav { font: italic 18px var(--mono); fill: var(--ouro-escuro); }
+.uml-sep { stroke: var(--linha); stroke-width: 2; }
+.uml-linha, .er-linha { fill: none; stroke: var(--grafite); stroke-width: 2.5; }
+.uml-mult { font: 700 20px var(--titulo); fill: var(--ouro-escuro); }
+.uml-triangulo { fill: #fff; stroke: var(--grafite); stroke-width: 2; }
+.er-traco { fill: none; stroke: var(--grafite); stroke-width: 2.5; }
+.er-circulo { fill: #fff; stroke: var(--grafite); stroke-width: 2.5; }
+.er .uml-attr { font: 18px var(--texto); }
+.er-chave { font: 700 16px var(--titulo); }
+.er-pk { fill: var(--ouro-escuro); }
+.er-fk { fill: var(--verde); }
+.er-tipo { font: 15px var(--mono); fill: var(--cinza); }
+.er-extra { font: italic 17px var(--texto); fill: var(--cinza); }
+.legenda { fill: var(--realce); stroke: var(--linha); stroke-width: 2; stroke-dasharray: 6 5; }
+.legenda-titulo { font: 700 22px var(--titulo); fill: var(--preto); }
+.legenda-txt { font: 19px var(--texto); fill: var(--grafite); }
+.legenda-txt.uml-nav { font: italic 18px var(--mono); fill: var(--ouro-escuro); }
+
+/* ---------- slides de diagrama: título menor para o desenho crescer ---------- */
+.slide--diagrama .slide__corpo { gap: 1.1cqw; padding-bottom: 4.2cqw; }
+.slide--diagrama h2 { font-size: 3.3cqw; }
+.slide--diagrama h2::after { margin-top: 0.7cqw; height: 0.6cqw; }
+.slide--diagrama .quadro { padding: 1cqw 1.8cqw; }
+.slide--diagrama .quadro p { font-size: 2cqw; }
+
+/* ---------- código nos slides ---------- */
+.slide pre.prompt { margin: 0; padding-right: 8cqw; }
+.slide .codigo { font-size: 1.55cqw; line-height: 1.38; }
+.slide[data-tipo="pratica"] .codigo { font-size: 1.32cqw; line-height: 1.35; }
+.slide .codigo--mini { font-size: 1.12cqw; line-height: 1.25; padding-right: 1.6cqw; }
+/* código não quebra linha: rola dentro do slide quando não cabe */
+.slide pre.codigo { white-space: pre; overflow: auto; min-height: 0; flex: 0 1 auto; }
+.slide .lado-a-lado > pre.codigo { height: 100%; }
+.slide .lado-a-lado > div { min-height: 0; overflow: hidden; }
+/* etiqueta com o arquivo ou a ferramenta do passo */
+.slide .etiqueta.etiqueta--arquivo { background: var(--preto); color: var(--ouro); font-family: var(--mono); font-weight: 400; }
+/* destaque do que acabou de ser criado na árvore */
+.slide .arvore b { color: var(--ouro-escuro); font-weight: 700; }
+/* slides de prática com código: título menor para o código ganhar altura */
+.slide.slide--codigo .slide__corpo { gap: 0.9cqw; padding-bottom: 3.6cqw; }
+.slide.slide--codigo h2 { font-size: 3.1cqw !important; }
+.slide.slide--codigo h2::after { margin-top: 0.6cqw; height: 0.55cqw; }
+.lado-a-lado--sql { grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr); gap: 2cqw; }
+.lado-a-lado--sql .quadro { padding: 1.2cqw 1.4cqw; }
+.lado-a-lado--sql .quadro h3 { font-size: 2.1cqw; }
+.lado-a-lado--sql .quadro li { font-size: 1.65cqw; line-height: 1.3; }
+.lado-a-lado--sql .codigo--mini { font-size: 1.2cqw; }
+.lado-a-lado--sql .codigo:not(.codigo--mini) { font-size: 1.4cqw; }
+.lado-a-lado--largo { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+.lado-a-lado--igual { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.er-uq { fill: #8E44AD; }
+.slide .codigo--largo { font-size: 1.36cqw; line-height: 1.32; white-space: pre; padding-right: 1.8cqw; }
+.slide--denso .regras { gap: 1cqw; }
+.slide--denso .regras li { font-size: 2.35cqw; }
+.lado-a-lado--codigo { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+.lado-a-lado--codigo .prompt { overflow: hidden; }
+.lado-a-lado--codigo .tabela { table-layout: fixed; }
+.lado-a-lado--codigo .tabela td { overflow-wrap: anywhere; }
+.slide .grade-3 p { min-width: 0; overflow-wrap: anywhere; }
+.slide code { font-family: var(--mono); font-size: 0.92em; }
+
+/* ---------- pilha de camadas ---------- */
+.slide .pilha { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.9cqw; align-content: start; }
+.slide .pilha li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 16cqw 1fr;
+  align-items: center;
+  gap: 1.2cqw;
+  padding: 1cqw 1.6cqw;
+  background: var(--realce);
+  border-left: 1cqw solid var(--ouro);
+}
+.slide .pilha b { font-family: var(--titulo); font-size: 2.2cqw; }
+.slide .pilha span { font-size: 1.9cqw; line-height: 1.3; }
+.slide .pilha li:not(:last-child)::after {
+  content: "▼";
+  position: absolute;
+  left: 6cqw;
+  bottom: -1.85cqw;
+  font-size: 1.5cqw;
+  color: var(--ouro-escuro);
+}
+.slide .pilha .pilha__banco { background: var(--preto); color: #fff; border-left-color: var(--ouro-escuro); }
+
+/* ---------- árvore de pastas ---------- */
+.slide .arvore {
+  margin: 0;
+  padding: 1.2cqw 1.6cqw;
+  background: var(--realce);
+  border-left: 0.8cqw solid var(--ouro);
+  font: 1.3cqw/1.38 var(--mono);
+  white-space: pre;
+  overflow: hidden;
+}
+.slide .caixa-marcacao { list-style: none; padding-left: 0; }
+.slide .caixa-marcacao li::before { content: "☐  "; color: var(--ouro-escuro); }
+
+</style>
+<style>
+  /* FastFont */
+  @font-face {
+    format("opentype");
+    font-family: FastFont;
+    font-weight: normal;
+    font-style: normal;
+    src: url("chrome-extension://oihhpemnlfdlkdhbiajjjkbbojdojchj/assets/fonts/FastFont/Fast_Sans.ttf")
+  }
+
+  /* OpenDyslexic */
+  @font-face {
+    format("opentype");
+    font-family: OpenDyslexic;
+    font-weight: normal;
+    font-style: normal;
+    src: url("chrome-extension://oihhpemnlfdlkdhbiajjjkbbojdojchj/assets/fonts/OpenDyslexic/OpenDyslexic-Regular.otf")
+  }
+  @font-face {
+    format("opentype");
+    font-family: OpenDyslexic;
+    font-weight: normal;
+    font-style: italic;
+    src: url("chrome-extension://oihhpemnlfdlkdhbiajjjkbbojdojchj/assets/fonts/OpenDyslexic/OpenDyslexic-Italic.otf")
+  }
+  @font-face {
+    format("opentype");
+    font-family: OpenDyslexic;
+    font-weight: bold;
+    font-style: normal;
+    src: url("chrome-extension://oihhpemnlfdlkdhbiajjjkbbojdojchj/assets/fonts/OpenDyslexic/OpenDyslexic-Bold.otf")
+  }
+  @font-face {
+    format("opentype");
+    font-family: OpenDyslexic;
+    font-weight: bold;
+    font-style: italic;
+    src: url("chrome-extension://oihhpemnlfdlkdhbiajjjkbbojdojchj/assets/fonts/OpenDyslexic/OpenDyslexic-BoldItalic.otf")
+  }
+  
+  /* Tahoma */
+  @font-face {
+    format("truetype");
+    font-family: Tahoma;
+    font-weight: normal;
+    font-style: normal;
+    src: url("chrome-extension://oihhpemnlfdlkdhbiajjjkbbojdojchj/assets/fonts/Tahoma/Tahoma-Regular.ttf")
+  }
+  @font-face {
+    format("truetype");
+    font-family: Tahoma;
+    font-weight: bold;
+    font-style: normal;
+    src: url("chrome-extension://oihhpemnlfdlkdhbiajjjkbbojdojchj/assets/fonts/Tahoma/Tahoma-Bold.ttf")
+  }
+
+  /* CenturyGothic */
+  @font-face {
+    format("truetype");
+    font-family: CenturyGothic;
+    font-weight: normal;
+    font-style: normal;
+    src: url("chrome-extension://oihhpemnlfdlkdhbiajjjkbbojdojchj/assets/fonts/CenturyGothic/CenturyGothic-Regular.ttf")
+  }
+  @font-face {
+    format("truetype");
+    font-family: CenturyGothic;
+    font-weight: bold;
+    font-style: normal;
+    src: url("chrome-extension://oihhpemnlfdlkdhbiajjjkbbojdojchj/assets/fonts/CenturyGothic/CenturyGothic-Bold.ttf")
+  }
+  
+  /* Calibri */
+  @font-face {
+    format("truetype");
+    font-family: Calibri;
+    font-weight: normal;
+    font-style: normal;
+    src: url("chrome-extension://oihhpemnlfdlkdhbiajjjkbbojdojchj/assets/fonts/Calibri/Calibri-Regular.ttf")
+  }
+  @font-face {
+    format("truetype");
+    font-family: Calibri;
+    font-weight: bold;
+    font-style: normal;
+    src: url("chrome-extension://oihhpemnlfdlkdhbiajjjkbbojdojchj/assets/fonts/Calibri/Calibri-Bold.ttf")
+  }
+
+  /* OpenSans */
+  @font-face {
+    format("woff");
+    font-family: "Open Sans";
+    font-weight: 400;
+    font-style: normal;
+    font-stretch: 100%;
+    src: url("chrome-extension://oihhpemnlfdlkdhbiajjjkbbojdojchj/assets/fonts/OpenSans/OpenSans-Regular.woff")
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+      U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+      U+FEFF, U+FFFD;
+  }
+
+  
+        [data-font="Arial"] {
+          font-family: "Arial" !important;
+        }
+      
+
+        [data-font="Calibri"] {
+          font-family: "Calibri" !important;
+        }
+      
+
+        [data-font="Courier"] {
+          font-family: "Courier" !important;
+        }
+      
+
+        [data-font="CenturyGothic"] {
+          font-family: "CenturyGothic" !important;
+        }
+      
+
+        [data-font="Comic Sans MS"] {
+          font-family: "Comic Sans MS" !important;
+        }
+      
+
+        [data-font="Helvetica"] {
+          font-family: "Helvetica" !important;
+        }
+      
+
+        [data-font="Open Sans"] {
+          font-family: "Open Sans" !important;
+        }
+      
+
+        [data-font="Tahoma"] {
+          font-family: "Tahoma" !important;
+        }
+      
+
+        [data-font="OpenDyslexic"] {
+          font-family: "OpenDyslexic" !important;
+        }
+      
+
+        [data-font="Verdana"] {
+          font-family: "Verdana" !important;
+        }
+      
+
+        [data-font="FastFont"] {
+          font-family: "FastFont" !important;
+        }
+      
+</style><style title="oihhpemnlfdlkdhbiajjjkbbojdojchj"></style></head>
+<body class="apresentacao tts-highlight-status" data-modo="aluno" data-aula="persistencia-estoque" data-duracao-aula="120" data-hora-inicio="19:00" data-window-focused-at="1796301561600" data-pixie-theme2="false">
+
+<main class="palco">
+<section class="slide slide--capa atual" data-bloco="Abertura" data-inicio="00:00" data-tipo="teoria" data-folha="01">
+<div class="slide__corpo">
+<h1>Do modelo ao DbContext: Controle de Estoque</h1>
+<p class="lead">Do problema ao banco, e do banco às classes C#: hoje cada um sai com as entidades mapeadas e a aplicação lendo o SQL Server.</p>
+</div></section>
+
+<section class="slide" data-bloco="Abertura" data-inicio="00:01" data-tipo="teoria" data-folha="02">
+<div class="slide__corpo">
+<h2>Como será o encontro</h2>
+<table class="tabela tabela--compacta">
+<thead><tr><th>Horário</th><th>O que faremos</th></tr></thead>
+<tbody>
+<tr><td>19:03</td><td>O problema e o modelo: diagrama de classes e MER</td></tr>
+<tr><td>19:23</td><td>Prática: o banco no SSMS, tabela por tabela</td></tr>
+<tr><td>19:48</td><td>Prática: solution, pastas, subpastas e NuGet</td></tr>
+<tr><td>20:09</td><td>Prática: as cinco entidades, uma por vez</td></tr>
+<tr><td>20:39</td><td>Prática: DbContext, connection string e Program.cs</td></tr>
+<tr><td>20:54</td><td>Teste de fumaça: a tela lendo o banco</td></tr>
+</tbody>
+</table>
+<p class="nota-fonte">Todo o código está nos slides com botão Copiar. Rode <code>dotnet build</code> ao fim de cada prática.</p>
+</div></section>
+
+<section class="slide slide--denso" data-bloco="Problema e modelo" data-inicio="00:03" data-tipo="teoria" data-folha="03">
+<div class="slide__corpo">
+<h2>O problema</h2>
+<p>A loja controla o estoque numa planilha: ninguém sabe quanto tem, de quem comprou nem quando saiu.</p>
+<div class="colunas">
+<div class="quadro"><h3>O que o sistema precisa fazer</h3>
+<ul>
+<li>Cadastrar produtos por categoria e fornecedor</li>
+<li>Saber o saldo e a localização de cada produto</li>
+<li>Registrar cada entrada e cada saída</li>
+<li>Avisar quando o saldo ficar abaixo do mínimo</li>
+</ul></div>
+<div class="quadro quadro--ouro"><h3>Regras que não podem falhar</h3>
+<ul>
+<li>Saldo nunca negativo</li>
+<li>Preço nunca negativo</li>
+<li>CNPJ e código de barras sem repetição</li>
+<li>Um produto, um único registro de estoque</li>
+</ul></div>
+</div>
+</div></section>
+
+<section class="slide" data-bloco="Problema e modelo" data-inicio="00:06" data-tipo="teoria" data-folha="04">
+<div class="slide__corpo">
+<h2>Do problema às classes</h2>
+<table class="tabela tabela--compacta">
+<thead><tr><th>No problema</th><th>No modelo</th></tr></thead>
+<tbody>
+<tr><td>"cadastrar produtos"</td><td><code>Produto</code></td></tr>
+<tr><td>"por categoria e fornecedor"</td><td><code>Categoria</code>, <code>Fornecedor</code></td></tr>
+<tr><td>"saldo, mínimo e localização"</td><td><code>Estoque</code></td></tr>
+<tr><td>"cada entrada e cada saída"</td><td><code>MovimentacaoEstoque</code> + enum <code>TipoMovimentacao</code></td></tr>
+</tbody>
+</table>
+<div class="quadro quadro--ouro"><p><strong>Pergunta:</strong> por que o saldo não é uma coluna de Produto?</p></div>
+</div></section>
+
+<section class="slide slide--diagrama" data-bloco="Problema e modelo" data-inicio="00:09" data-tipo="teoria" data-folha="05">
+<div class="slide__corpo">
+<h2>Diagrama de classes</h2>
+<figure class="diagrama"><svg viewBox="0 0 1550 750" role="img" aria-label="Diagrama de classes do Controle de Estoque"><defs>
+<marker id="ecls-m-muitos" viewBox="0 0 24 24" refX="24" refY="12" markerWidth="24" markerHeight="24" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+<path d="M6 12 L24 2 M6 12 L24 12 M6 12 L24 22" class="er-traco"></path></marker>
+<marker id="ecls-m-um" viewBox="0 0 24 24" refX="24" refY="12" markerWidth="24" markerHeight="24" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+<path d="M12 3 L12 21 M17 3 L17 21" class="er-traco"></path></marker>
+<marker id="ecls-m-zeroum" viewBox="0 0 24 24" refX="24" refY="12" markerWidth="24" markerHeight="24" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+<circle cx="8" cy="12" r="5" class="er-circulo"></circle><path d="M18 3 L18 21" class="er-traco"></path></marker>
+<marker id="ecls-m-heranca" viewBox="0 0 24 24" refX="24" refY="12" markerWidth="28" markerHeight="28" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M2 2 L24 12 L2 22 Z" class="uml-triangulo"></path></marker>
+</defs><g class="uml"><rect x="30" y="20" width="320" height="198" rx="6" class="uml-corpo"></rect><rect x="30" y="20" width="320" height="40" rx="6" class="uml-cabeca"></rect><rect x="30" y="52" width="320" height="8" class="uml-cabeca"></rect><text x="190.0" y="47" class="uml-nome" text-anchor="middle">Categoria</text><text x="44" y="89" class="uml-attr">Id: int</text><text x="44" y="115" class="uml-attr">Nome: string</text><text x="44" y="141" class="uml-attr">Descricao: string?</text><text x="44" y="167" class="uml-attr">Ativo: bool</text><line x1="30" y1="178" x2="350" y2="178" class="uml-sep"></line><text x="44" y="201" class="uml-nav">Produtos: ICollection</text></g><g class="uml"><rect x="615" y="20" width="320" height="380" rx="6" class="uml-corpo"></rect><rect x="615" y="20" width="320" height="40" rx="6" class="uml-cabeca"></rect><rect x="615" y="52" width="320" height="8" class="uml-cabeca"></rect><text x="775.0" y="47" class="uml-nome" text-anchor="middle">Produto</text><text x="629" y="89" class="uml-attr">Id: int</text><text x="629" y="115" class="uml-attr">Nome: string</text><text x="629" y="141" class="uml-attr">CodigoBarras: string?</text><text x="629" y="167" class="uml-attr">PrecoUnitario: decimal</text><text x="629" y="193" class="uml-attr">CategoriaId: int</text><text x="629" y="219" class="uml-attr">FornecedorId: int</text><text x="629" y="245" class="uml-attr">Ativo: bool</text><text x="629" y="271" class="uml-attr">DataCadastro: DateTime</text><line x1="615" y1="282" x2="935" y2="282" class="uml-sep"></line><text x="629" y="305" class="uml-nav">Categoria: Categoria?</text><text x="629" y="331" class="uml-nav">Fornecedor: Fornecedor?</text><text x="629" y="357" class="uml-nav">Estoque: Estoque?</text><text x="629" y="383" class="uml-nav">Movimentacoes: ICollection</text></g><g class="uml"><rect x="1200" y="20" width="320" height="250" rx="6" class="uml-corpo"></rect><rect x="1200" y="20" width="320" height="40" rx="6" class="uml-cabeca"></rect><rect x="1200" y="52" width="320" height="8" class="uml-cabeca"></rect><text x="1360.0" y="47" class="uml-nome" text-anchor="middle">Fornecedor</text><text x="1214" y="89" class="uml-attr">Id: int</text><text x="1214" y="115" class="uml-attr">RazaoSocial: string</text><text x="1214" y="141" class="uml-attr">CNPJ: string</text><text x="1214" y="167" class="uml-attr">Email: string?</text><text x="1214" y="193" class="uml-attr">Telefone: string?</text><text x="1214" y="219" class="uml-attr">Ativo: bool</text><line x1="1200" y1="230" x2="1520" y2="230" class="uml-sep"></line><text x="1214" y="253" class="uml-nav">Produtos: ICollection</text></g><g class="uml"><rect x="330" y="450" width="320" height="276" rx="6" class="uml-corpo"></rect><rect x="330" y="450" width="320" height="40" rx="6" class="uml-cabeca"></rect><rect x="330" y="482" width="320" height="8" class="uml-cabeca"></rect><text x="490.0" y="477" class="uml-nome" text-anchor="middle">Estoque</text><text x="344" y="519" class="uml-attr">Id: int</text><text x="344" y="545" class="uml-attr">ProdutoId: int</text><text x="344" y="571" class="uml-attr">QuantidadeAtual: int</text><text x="344" y="597" class="uml-attr">EstoqueMinimo: int</text><text x="344" y="623" class="uml-attr">EstoqueMaximo: int</text><text x="344" y="649" class="uml-attr">Localizacao: string?</text><line x1="330" y1="660" x2="650" y2="660" class="uml-sep"></line><text x="344" y="683" class="uml-nav">Produto: Produto?</text><text x="344" y="709" class="uml-nav">EstaBaixo [NotMapped]</text></g><g class="uml"><rect x="870" y="450" width="320" height="276" rx="6" class="uml-corpo"></rect><rect x="870" y="450" width="320" height="40" rx="6" class="uml-cabeca"></rect><rect x="870" y="482" width="320" height="8" class="uml-cabeca"></rect><text x="1030.0" y="477" class="uml-nome" text-anchor="middle">MovimentacaoEstoque</text><text x="884" y="519" class="uml-attr">Id: int</text><text x="884" y="545" class="uml-attr">ProdutoId: int</text><text x="884" y="571" class="uml-attr">TipoMovimentacao: enum</text><text x="884" y="597" class="uml-attr">Quantidade: int</text><text x="884" y="623" class="uml-attr">QuantidadeAnterior: int</text><text x="884" y="649" class="uml-attr">QuantidadeAtual: int</text><text x="884" y="675" class="uml-attr">DataMovimentacao: DateTime</text><line x1="870" y1="686" x2="1190" y2="686" class="uml-sep"></line><text x="884" y="709" class="uml-nav">Produto: Produto?</text></g><g class="uml"><rect x="1290" y="450" width="230" height="128" rx="6" class="uml-corpo"></rect><rect x="1290" y="450" width="230" height="56" rx="6" class="uml-cabeca"></rect><rect x="1290" y="498" width="230" height="8" class="uml-cabeca"></rect><text x="1405.0" y="477" class="uml-nome" text-anchor="middle">TipoMovimentacao</text><text x="1405.0" y="497" class="uml-sub" text-anchor="middle">«enum» : byte</text><text x="1304" y="535" class="uml-attr">Entrada = 1</text><text x="1304" y="561" class="uml-attr">Saida = 2</text></g><g><rect x="30" y="450" width="270" height="196" rx="6" class="legenda"></rect><text x="46" y="484" class="legenda-titulo">Como ler</text><text x="46" y="516" class="legenda-txt ">Atributos no meio</text><text x="46" y="544" class="legenda-txt uml-nav">Navegações embaixo</text><text x="46" y="572" class="legenda-txt ">? = aceita nulo</text><text x="46" y="600" class="legenda-txt ">1, * e 0..1 = quantos</text><text x="46" y="628" class="legenda-txt ">objetos de cada lado</text></g><path d="M350 120 H615" class="uml-linha"></path><path d="M935 120 H1200" class="uml-linha"></path><path d="M700 400 V425 H490.0 V450" class="uml-linha"></path><path d="M850 400 V425 H1030.0 V450" class="uml-linha"></path><path d="M1190 560 H1290" class="uml-linha" stroke-dasharray="8 6"></path><text x="356" y="111" class="uml-mult" text-anchor="start">1</text><text x="609" y="111" class="uml-mult" text-anchor="end">*</text><text x="941" y="111" class="uml-mult" text-anchor="start">*</text><text x="1194" y="111" class="uml-mult" text-anchor="end">1</text><text x="708" y="420" class="uml-mult" text-anchor="start">1</text><text x="498.0" y="444" class="uml-mult" text-anchor="start">0..1</text><text x="858" y="420" class="uml-mult" text-anchor="start">1</text><text x="1038.0" y="444" class="uml-mult" text-anchor="start">*</text><text x="1240" y="550" class="uml-mult" text-anchor="middle">usa</text></svg></figure>
+</div></section>
+
+<section class="slide slide--diagrama" data-bloco="Problema e modelo" data-inicio="00:15" data-tipo="teoria" data-folha="06">
+<div class="slide__corpo">
+<h2>MER: as mesmas classes no SQL Server</h2>
+<figure class="diagrama"><svg viewBox="0 0 1550 750" role="img" aria-label="Modelo entidade-relacionamento do Controle de Estoque"><defs>
+<marker id="emer-m-muitos" viewBox="0 0 24 24" refX="24" refY="12" markerWidth="24" markerHeight="24" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+<path d="M6 12 L24 2 M6 12 L24 12 M6 12 L24 22" class="er-traco"></path></marker>
+<marker id="emer-m-um" viewBox="0 0 24 24" refX="24" refY="12" markerWidth="24" markerHeight="24" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+<path d="M12 3 L12 21 M17 3 L17 21" class="er-traco"></path></marker>
+<marker id="emer-m-zeroum" viewBox="0 0 24 24" refX="24" refY="12" markerWidth="24" markerHeight="24" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+<circle cx="8" cy="12" r="5" class="er-circulo"></circle><path d="M18 3 L18 21" class="er-traco"></path></marker>
+<marker id="emer-m-heranca" viewBox="0 0 24 24" refX="24" refY="12" markerWidth="28" markerHeight="28" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M2 2 L24 12 L2 22 Z" class="uml-triangulo"></path></marker>
+</defs><g class="er"><rect x="30" y="20" width="320" height="164" rx="6" class="uml-corpo"></rect><rect x="30" y="20" width="320" height="40" rx="6" class="uml-cabeca"></rect><rect x="30" y="52" width="320" height="8" class="uml-cabeca"></rect><text x="190.0" y="47" class="uml-nome" text-anchor="middle">Categorias</text><text x="42" y="89" class="er-chave er-pk">PK</text><text x="82" y="89" class="uml-attr">Id</text><text x="338" y="89" class="er-tipo" text-anchor="end">int</text><text x="42" y="115" class="er-chave er-uq">UQ</text><text x="82" y="115" class="uml-attr">Nome</text><text x="338" y="115" class="er-tipo" text-anchor="end">nvarchar(100)</text><text x="82" y="141" class="uml-attr">Descricao</text><text x="338" y="141" class="er-tipo" text-anchor="end">nvarchar(500) ∅</text><text x="82" y="167" class="uml-attr">Ativo</text><text x="338" y="167" class="er-tipo" text-anchor="end">bit</text></g><g class="er"><rect x="615" y="20" width="320" height="294" rx="6" class="uml-corpo"></rect><rect x="615" y="20" width="320" height="40" rx="6" class="uml-cabeca"></rect><rect x="615" y="52" width="320" height="8" class="uml-cabeca"></rect><text x="775.0" y="47" class="uml-nome" text-anchor="middle">Produtos</text><text x="627" y="89" class="er-chave er-pk">PK</text><text x="667" y="89" class="uml-attr">Id</text><text x="923" y="89" class="er-tipo" text-anchor="end">int</text><text x="667" y="115" class="uml-attr">Nome</text><text x="923" y="115" class="er-tipo" text-anchor="end">nvarchar(100)</text><text x="627" y="141" class="er-chave er-uq">UQ</text><text x="667" y="141" class="uml-attr">CodigoBarras</text><text x="923" y="141" class="er-tipo" text-anchor="end">varchar(50) ∅</text><text x="667" y="167" class="uml-attr">PrecoUnitario</text><text x="923" y="167" class="er-tipo" text-anchor="end">decimal(18,2)</text><text x="627" y="193" class="er-chave er-fk">FK</text><text x="667" y="193" class="uml-attr">CategoriaId</text><text x="923" y="193" class="er-tipo" text-anchor="end">int</text><text x="627" y="219" class="er-chave er-fk">FK</text><text x="667" y="219" class="uml-attr">FornecedorId</text><text x="923" y="219" class="er-tipo" text-anchor="end">int</text><text x="667" y="245" class="uml-attr">Ativo</text><text x="923" y="245" class="er-tipo" text-anchor="end">bit</text><text x="667" y="271" class="uml-attr">DataCadastro</text><text x="923" y="271" class="er-tipo" text-anchor="end">datetime2</text><text x="667" y="297" class="er-extra">+ Descricao</text></g><g class="er"><rect x="1200" y="20" width="320" height="242" rx="6" class="uml-corpo"></rect><rect x="1200" y="20" width="320" height="40" rx="6" class="uml-cabeca"></rect><rect x="1200" y="52" width="320" height="8" class="uml-cabeca"></rect><text x="1360.0" y="47" class="uml-nome" text-anchor="middle">Fornecedores</text><text x="1212" y="89" class="er-chave er-pk">PK</text><text x="1252" y="89" class="uml-attr">Id</text><text x="1508" y="89" class="er-tipo" text-anchor="end">int</text><text x="1252" y="115" class="uml-attr">RazaoSocial</text><text x="1508" y="115" class="er-tipo" text-anchor="end">nvarchar(200)</text><text x="1212" y="141" class="er-chave er-uq">UQ</text><text x="1252" y="141" class="uml-attr">CNPJ</text><text x="1508" y="141" class="er-tipo" text-anchor="end">varchar(18)</text><text x="1252" y="167" class="uml-attr">Email</text><text x="1508" y="167" class="er-tipo" text-anchor="end">nvarchar(200) ∅</text><text x="1252" y="193" class="uml-attr">Telefone</text><text x="1508" y="193" class="er-tipo" text-anchor="end">varchar(20) ∅</text><text x="1252" y="219" class="uml-attr">Ativo</text><text x="1508" y="219" class="er-tipo" text-anchor="end">bit</text><text x="1252" y="245" class="er-extra">+ Endereco</text></g><g class="er"><rect x="330" y="450" width="320" height="242" rx="6" class="uml-corpo"></rect><rect x="330" y="450" width="320" height="40" rx="6" class="uml-cabeca"></rect><rect x="330" y="482" width="320" height="8" class="uml-cabeca"></rect><text x="490.0" y="477" class="uml-nome" text-anchor="middle">Estoques</text><text x="342" y="519" class="er-chave er-pk">PK</text><text x="382" y="519" class="uml-attr">Id</text><text x="638" y="519" class="er-tipo" text-anchor="end">int</text><text x="342" y="545" class="er-chave er-fk">FK</text><text x="382" y="545" class="uml-attr">ProdutoId</text><text x="638" y="545" class="er-tipo" text-anchor="end">int · UQ</text><text x="382" y="571" class="uml-attr">QuantidadeAtual</text><text x="638" y="571" class="er-tipo" text-anchor="end">int</text><text x="382" y="597" class="uml-attr">EstoqueMinimo</text><text x="638" y="597" class="er-tipo" text-anchor="end">int</text><text x="382" y="623" class="uml-attr">EstoqueMaximo</text><text x="638" y="623" class="er-tipo" text-anchor="end">int</text><text x="382" y="649" class="uml-attr">Localizacao</text><text x="638" y="649" class="er-tipo" text-anchor="end">nvarchar(100) ∅</text><text x="382" y="675" class="uml-attr">UltimaAtualizacao</text><text x="638" y="675" class="er-tipo" text-anchor="end">datetime2</text></g><g class="er"><rect x="870" y="450" width="320" height="268" rx="6" class="uml-corpo"></rect><rect x="870" y="450" width="320" height="40" rx="6" class="uml-cabeca"></rect><rect x="870" y="482" width="320" height="8" class="uml-cabeca"></rect><text x="1030.0" y="477" class="uml-nome" text-anchor="middle">Movimentacoes</text><text x="882" y="519" class="er-chave er-pk">PK</text><text x="922" y="519" class="uml-attr">Id</text><text x="1178" y="519" class="er-tipo" text-anchor="end">int</text><text x="882" y="545" class="er-chave er-fk">FK</text><text x="922" y="545" class="uml-attr">ProdutoId</text><text x="1178" y="545" class="er-tipo" text-anchor="end">int</text><text x="922" y="571" class="uml-attr">TipoMovimentacao</text><text x="1178" y="571" class="er-tipo" text-anchor="end">tinyint</text><text x="922" y="597" class="uml-attr">Quantidade</text><text x="1178" y="597" class="er-tipo" text-anchor="end">int</text><text x="922" y="623" class="uml-attr">QuantidadeAnterior</text><text x="1178" y="623" class="er-tipo" text-anchor="end">int</text><text x="922" y="649" class="uml-attr">QuantidadeAtual</text><text x="1178" y="649" class="er-tipo" text-anchor="end">int</text><text x="922" y="675" class="uml-attr">DataMovimentacao</text><text x="1178" y="675" class="er-tipo" text-anchor="end">datetime2</text><text x="922" y="701" class="uml-attr">Observacao</text><text x="1178" y="701" class="er-tipo" text-anchor="end">nvarchar(500) ∅</text></g><g><rect x="30" y="450" width="270" height="196" rx="6" class="legenda"></rect><text x="46" y="484" class="legenda-titulo">Chaves</text><text x="46" y="516" class="legenda-txt ">PK = chave primária</text><text x="46" y="544" class="legenda-txt ">FK = chave estrangeira</text><text x="46" y="572" class="legenda-txt ">UQ = valor único</text><text x="46" y="600" class="legenda-txt ">∅ = aceita NULL</text><text x="46" y="628" class="legenda-txt ">+ = colunas omitidas</text></g><g><rect x="1290" y="450" width="230" height="160" rx="6" class="legenda"></rect><text x="1306" y="484" class="legenda-titulo">Notação</text><path d="M1306 512 H1370" class="er-linha" marker-end="url(#emer-m-muitos)"></path><text x="1382" y="519" class="legenda-txt">muitos</text><path d="M1306 548 H1370" class="er-linha" marker-end="url(#emer-m-um)"></path><text x="1382" y="555" class="legenda-txt">um</text><path d="M1306 584 H1370" class="er-linha" marker-end="url(#emer-m-zeroum)"></path><text x="1382" y="591" class="legenda-txt">zero ou um</text></g><path d="M350 120 H615" class="er-linha" marker-start="url(#emer-m-um)" marker-end="url(#emer-m-muitos)"></path><path d="M935 120 H1200" class="er-linha" marker-start="url(#emer-m-muitos)" marker-end="url(#emer-m-um)"></path><path d="M700 314 V425 H490.0 V450" class="er-linha" marker-start="url(#emer-m-um)" marker-end="url(#emer-m-zeroum)"></path><path d="M850 314 V425 H1030.0 V450" class="er-linha" marker-start="url(#emer-m-um)" marker-end="url(#emer-m-muitos)"></path></svg></figure>
+</div></section>
+
+<section class="slide slide--denso" data-bloco="Problema e modelo" data-inicio="00:20" data-tipo="teoria" data-folha="07">
+<div class="slide__corpo">
+<h2>As regras do problema, garantidas pelo banco</h2>
+<table class="tabela tabela--compacta">
+<thead><tr><th>Regra do problema</th><th>Constraint no script</th></tr></thead>
+<tbody>
+<tr><td>Saldo nunca negativo</td><td><code>CHECK (QuantidadeAtual &gt;= 0)</code></td></tr>
+<tr><td>Preço nunca negativo</td><td><code>CHECK (PrecoUnitario &gt;= 0)</code></td></tr>
+<tr><td>Máximo não menor que o mínimo</td><td><code>CHECK (EstoqueMaximo &gt;= EstoqueMinimo)</code></td></tr>
+<tr><td>CNPJ sem repetição</td><td><code>UNIQUE (CNPJ)</code></td></tr>
+<tr><td>Um produto, um estoque</td><td><code>UNIQUE (ProdutoId)</code> em Estoques</td></tr>
+<tr><td>Movimentação é entrada ou saída</td><td><code>CHECK (TipoMovimentacao IN (1, 2))</code></td></tr>
+</tbody>
+</table>
+<div class="quadro quadro--ok"><p>O banco é a última barreira: mesmo que a tela tenha bug, esses dados inválidos não entram.</p></div>
+</div></section>
+
+<section class="slide" data-aprof="07-A" data-bloco="Problema e modelo" data-inicio="00:23" data-tipo="teoria" data-folha="07-A">
+<div class="slide__corpo">
+<div class="etiquetas"><span class="etiqueta etiqueta--aprof">Aprofundamento</span><span class="etiqueta">Use se houver tempo</span></div>
+<h2>A armadilha do UNIQUE com NULL</h2>
+<div class="colunas">
+<div class="quadro quadro--risco"><h3>UNIQUE comum</h3><p>No SQL Server, aceita <strong>um único</strong> NULL. O segundo produto sem código de barras é rejeitado.</p></div>
+<div class="quadro quadro--ok"><h3>Índice único filtrado</h3><p>Garante a unicidade só entre quem tem código. Produtos sem código convivem.</p></div>
+</div>
+<div class="copiavel"><pre class="prompt codigo">CREATE UNIQUE INDEX UX_Prod_Barras
+    ON dbo.Produtos(CodigoBarras)
+    WHERE CodigoBarras IS NOT NULL;</pre><button type="button" class="copiar">Copiar</button></div>
+</div></section>
+
+<section class="slide slide--codigo" data-bloco="Banco passo a passo" data-inicio="00:23" data-rotulo="Prática 1" data-tipo="pratica" data-titulo-bloco="banco ControleEstoque">
+<div class="slide__corpo">
+<div class="etiquetas"><span class="etiqueta etiqueta--pratica">Prática 1</span><span class="etiqueta etiqueta--arquivo">SSMS · master</span><span class="etiqueta">2 min</span></div>
+<h2>Crie o banco ControleEstoque</h2>
+<div class="lado-a-lado lado-a-lado--igual">
+<div class="copiavel"><pre class="prompt codigo">-- Cria o banco (só se ainda não existir)
+IF DB_ID(N'ControleEstoque') IS NULL
+    CREATE DATABASE ControleEstoque;
+GO
+
+-- A partir daqui, tudo acontece nele
+USE ControleEstoque;
+GO</pre><button type="button" class="copiar">Copiar</button></div>
+<div>
+<div class="quadro"><h3>No SSMS</h3><p>Conecte na sua instância, clique em <strong>Nova Consulta</strong>, cole e tecle <strong>F5</strong>.</p></div>
+<div class="quadro quadro--ouro"><h3>Anote</h3><p>O nome do servidor da janela de conexão, por exemplo <code>localhost\SQLEXPRESS</code>. Ele vai para a connection string.</p></div>
+</div>
+</div>
+<p class="contador" data-contador="">Duração: 2 min</p>
+</div></section>
+
+<section class="slide slide--codigo" data-bloco="Banco passo a passo" data-inicio="00:25" data-rotulo="Prática 2" data-tipo="pratica" data-titulo-bloco="tabela Categorias">
+<div class="slide__corpo">
+<div class="etiquetas"><span class="etiqueta etiqueta--pratica">Prática 2</span><span class="etiqueta etiqueta--arquivo">SSMS · ControleEstoque</span><span class="etiqueta">3 min · tabela 1 de 5</span></div>
+<h2>Tabela Categorias</h2>
+<div class="lado-a-lado lado-a-lado--sql">
+<div class="copiavel"><pre class="prompt codigo">-- Categorias: agrupa os produtos; nome único
+CREATE TABLE dbo.Categorias (
+    Id        INT           IDENTITY(1,1) NOT NULL,
+    Nome      NVARCHAR(100) NOT NULL,
+    Descricao NVARCHAR(500) NULL,
+    Ativo     BIT           NOT NULL DEFAULT 1,
+    CONSTRAINT PK_Categorias PRIMARY KEY (Id),
+    CONSTRAINT UQ_Cat_Nome   UNIQUE (Nome)
+);
+GO</pre><button type="button" class="copiar">Copiar</button></div>
+<div class="quadro quadro--ok"><h3>O que observar</h3>
+<ul>
+<li><code>IDENTITY</code>: o banco gera o Id</li>
+<li><code>UNIQUE</code>: nome não repete</li>
+<li><code>DEFAULT 1</code>: nasce ativa</li>
+</ul></div>
+</div>
+<p class="contador" data-contador=""></p>
+</div></section>
+
+<section class="slide slide--codigo" data-bloco="Banco passo a passo" data-inicio="00:28" data-rotulo="Prática 3" data-tipo="pratica" data-titulo-bloco="tabela Fornecedores">
+<div class="slide__corpo">
+<div class="etiquetas"><span class="etiqueta etiqueta--pratica">Prática 3</span><span class="etiqueta etiqueta--arquivo">SSMS · ControleEstoque</span><span class="etiqueta">3 min · tabela 2 de 5</span></div>
+<h2>Tabela Fornecedores</h2>
+<div class="lado-a-lado lado-a-lado--sql">
+<div class="copiavel"><pre class="prompt codigo">-- Fornecedores: quem vende os produtos; CNPJ único
+CREATE TABLE dbo.Fornecedores (
+    Id          INT           IDENTITY(1,1) NOT NULL,
+    RazaoSocial NVARCHAR(200) NOT NULL,
+    CNPJ        VARCHAR(18)   NOT NULL,
+    Email       NVARCHAR(200) NULL,
+    Telefone    VARCHAR(20)   NULL,
+    Endereco    NVARCHAR(300) NULL,
+    Ativo       BIT           NOT NULL DEFAULT 1,
+    CONSTRAINT PK_Fornecedores PRIMARY KEY (Id),
+    CONSTRAINT UQ_Forn_CNPJ    UNIQUE (CNPJ),
+    CONSTRAINT CK_Forn_CNPJ    CHECK (LEN(CNPJ) &gt;= 14)
+);
+GO</pre><button type="button" class="copiar">Copiar</button></div>
+<div class="quadro quadro--ok"><h3>O que observar</h3>
+<ul>
+<li><code>VARCHAR</code> no CNPJ: sem acento, sem Unicode</li>
+<li>Primeiro <code>CHECK</code>: CNPJ curto é recusado</li>
+</ul></div>
+</div>
+<p class="contador" data-contador=""></p>
+</div></section>
+
+<section class="slide slide--codigo" data-bloco="Banco passo a passo" data-inicio="00:31" data-rotulo="Prática 4" data-tipo="pratica" data-titulo-bloco="tabela Produtos">
+<div class="slide__corpo">
+<div class="etiquetas"><span class="etiqueta etiqueta--pratica">Prática 4</span><span class="etiqueta etiqueta--arquivo">SSMS · ControleEstoque</span><span class="etiqueta">6 min · tabela 3 de 5</span></div>
+<h2>Tabela Produtos: as primeiras chaves estrangeiras</h2>
+<div class="lado-a-lado lado-a-lado--sql">
+<div class="copiavel"><pre class="prompt codigo codigo--mini">-- Produtos: pertence a uma categoria e a um fornecedor
+CREATE TABLE dbo.Produtos (
+    Id            INT           IDENTITY(1,1) NOT NULL,
+    Nome          NVARCHAR(100) NOT NULL,
+    Descricao     NVARCHAR(500) NULL,
+    CodigoBarras  VARCHAR(50)   NULL,
+    PrecoUnitario DECIMAL(18,2) NOT NULL DEFAULT 0,
+    CategoriaId   INT           NOT NULL,
+    FornecedorId  INT           NOT NULL,
+    Ativo         BIT           NOT NULL DEFAULT 1,
+    DataCadastro  DATETIME2(7)  NOT NULL DEFAULT GETDATE(),
+    CONSTRAINT PK_Produtos        PRIMARY KEY (Id),
+    CONSTRAINT FK_Prod_Categoria  FOREIGN KEY (CategoriaId)
+        REFERENCES dbo.Categorias(Id),
+    CONSTRAINT FK_Prod_Fornecedor FOREIGN KEY (FornecedorId)
+        REFERENCES dbo.Fornecedores(Id),
+    CONSTRAINT CK_Prod_Preco      CHECK (PrecoUnitario &gt;= 0)
+);
+GO
+
+-- Código único só entre quem tem código
+CREATE UNIQUE INDEX UX_Prod_Barras
+    ON dbo.Produtos(CodigoBarras) WHERE CodigoBarras IS NOT NULL;
+-- Índices para busca e para as FKs
+CREATE INDEX IX_Produtos_Nome         ON dbo.Produtos(Nome);
+CREATE INDEX IX_Produtos_CategoriaId  ON dbo.Produtos(CategoriaId);
+CREATE INDEX IX_Produtos_FornecedorId ON dbo.Produtos(FornecedorId);
+GO</pre><button type="button" class="copiar">Copiar</button></div>
+<div class="quadro quadro--ok"><h3>O que observar</h3>
+<ul>
+<li><code>FOREIGN KEY</code>: categoria e fornecedor precisam existir</li>
+<li><code>DECIMAL(18,2)</code> para dinheiro</li>
+<li>Índice único <strong>filtrado</strong> e índices nas FKs</li>
+</ul></div>
+</div>
+<p class="contador" data-contador=""></p>
+</div></section>
+
+<section class="slide slide--codigo" data-bloco="Banco passo a passo" data-inicio="00:37" data-rotulo="Prática 5" data-tipo="pratica" data-titulo-bloco="tabela Estoques">
+<div class="slide__corpo">
+<div class="etiquetas"><span class="etiqueta etiqueta--pratica">Prática 5</span><span class="etiqueta etiqueta--arquivo">SSMS · ControleEstoque</span><span class="etiqueta">4 min · tabela 4 de 5</span></div>
+<h2>Tabela Estoques: como se faz um 1:1</h2>
+<div class="lado-a-lado lado-a-lado--sql">
+<div class="copiavel"><pre class="prompt codigo codigo--mini">-- Estoques: saldo de cada produto (1:1)
+CREATE TABLE dbo.Estoques (
+    Id                INT           IDENTITY(1,1) NOT NULL,
+    ProdutoId         INT           NOT NULL,
+    QuantidadeAtual   INT           NOT NULL DEFAULT 0,
+    EstoqueMinimo     INT           NOT NULL DEFAULT 0,
+    EstoqueMaximo     INT           NOT NULL DEFAULT 9999,
+    Localizacao       NVARCHAR(100) NULL,
+    UltimaAtualizacao DATETIME2(7)  NOT NULL DEFAULT GETDATE(),
+    CONSTRAINT PK_Estoques      PRIMARY KEY (Id),
+    CONSTRAINT FK_Est_Produto   FOREIGN KEY (ProdutoId)
+        REFERENCES dbo.Produtos(Id) ON DELETE CASCADE,
+    CONSTRAINT UQ_Est_ProdutoId UNIQUE (ProdutoId),
+    CONSTRAINT CK_Est_QtdAtual  CHECK (QuantidadeAtual &gt;= 0),
+    CONSTRAINT CK_Est_MinMax    CHECK (EstoqueMaximo &gt;= EstoqueMinimo)
+);
+GO</pre><button type="button" class="copiar">Copiar</button></div>
+<div class="quadro quadro--ok"><h3>O que observar</h3>
+<ul>
+<li>FK + <code>UNIQUE</code> = 1:1</li>
+<li><code>ON DELETE CASCADE</code>: sem produto, sem saldo</li>
+<li><code>CHECK</code> entre duas colunas</li>
+</ul></div>
+</div>
+<p class="contador" data-contador=""></p>
+</div></section>
+
+<section class="slide slide--codigo" data-bloco="Banco passo a passo" data-inicio="00:41" data-rotulo="Prática 6" data-tipo="pratica" data-titulo-bloco="tabela Movimentacoes">
+<div class="slide__corpo">
+<div class="etiquetas"><span class="etiqueta etiqueta--pratica">Prática 6</span><span class="etiqueta etiqueta--arquivo">SSMS · ControleEstoque</span><span class="etiqueta">4 min · tabela 5 de 5</span></div>
+<h2>Tabela Movimentacoes: o histórico</h2>
+<div class="lado-a-lado lado-a-lado--sql">
+<div class="copiavel"><pre class="prompt codigo codigo--mini">-- Movimentacoes: entradas (1) e saídas (2)
+CREATE TABLE dbo.Movimentacoes (
+    Id                 INT           IDENTITY(1,1) NOT NULL,
+    ProdutoId          INT           NOT NULL,
+    TipoMovimentacao   TINYINT       NOT NULL,
+    Quantidade         INT           NOT NULL,
+    QuantidadeAnterior INT           NOT NULL,
+    QuantidadeAtual    INT           NOT NULL,
+    Observacao         NVARCHAR(500) NULL,
+    DataMovimentacao   DATETIME2(7)  NOT NULL DEFAULT GETDATE(),
+    CONSTRAINT PK_Movimentacoes PRIMARY KEY (Id),
+    CONSTRAINT FK_Mov_Produto   FOREIGN KEY (ProdutoId)
+        REFERENCES dbo.Produtos(Id),
+    CONSTRAINT CK_Mov_Tipo      CHECK (TipoMovimentacao IN (1, 2)),
+    CONSTRAINT CK_Mov_Qtd       CHECK (Quantidade &gt; 0)
+);
+GO
+
+CREATE INDEX IX_Mov_ProdutoId ON dbo.Movimentacoes(ProdutoId);
+CREATE INDEX IX_Mov_Data      ON dbo.Movimentacoes(DataMovimentacao DESC);
+GO</pre><button type="button" class="copiar">Copiar</button></div>
+<div class="quadro quadro--ok"><h3>O que observar</h3>
+<ul>
+<li>FK <strong>sem</strong> cascata, de propósito</li>
+<li><code>TINYINT</code> + <code>CHECK IN (1, 2)</code></li>
+<li>Saldo antes e depois</li>
+</ul></div>
+</div>
+<p class="contador" data-contador=""></p>
+</div></section>
+
+<section class="slide slide--codigo" data-bloco="Banco passo a passo" data-inicio="00:45" data-rotulo="Prática 7" data-tipo="pratica" data-titulo-bloco="dados iniciais">
+<div class="slide__corpo">
+<div class="etiquetas"><span class="etiqueta etiqueta--pratica">Prática 7</span><span class="etiqueta etiqueta--arquivo">SSMS · ControleEstoque</span><span class="etiqueta">3 min · conferência</span></div>
+<h2>Dados iniciais e conferência</h2>
+<div class="lado-a-lado lado-a-lado--sql">
+<div class="copiavel"><pre class="prompt codigo codigo--mini">-- Dados iniciais (fictícios)
+INSERT INTO dbo.Categorias (Nome, Descricao) VALUES
+    (N'Eletrônicos', N'Produtos eletrônicos em geral'),
+    (N'Informática', N'Hardware, periféricos e acessórios'),
+    (N'Escritório',  N'Material de escritório e papelaria'),
+    (N'Higiene',     N'Produtos de higiene pessoal');
+
+INSERT INTO dbo.Fornecedores (RazaoSocial, CNPJ, Email) VALUES
+    (N'Distribuidora Alfa Ltda', '11.222.333/0001-81',
+     N'contato@alfa.exemplo'),
+    (N'Papelaria Beta S.A.',     '22.333.444/0001-90', NULL);
+GO
+
+-- Conferência
+SELECT name AS Tabela FROM sys.tables ORDER BY name;
+SELECT COUNT(*) AS Categorias   FROM dbo.Categorias;
+SELECT COUNT(*) AS Fornecedores FROM dbo.Fornecedores;</pre><button type="button" class="copiar">Copiar</button></div>
+<div class="quadro quadro--ok"><h3>Resultado esperado</h3>
+<ul>
+<li>5 tabelas</li>
+<li>4 categorias</li>
+<li>2 fornecedores</li>
+</ul></div>
+</div>
+<p class="contador" data-contador=""></p>
+</div></section>
+
+<section class="slide slide--codigo" data-bloco="Projeto e pastas" data-inicio="00:48" data-rotulo="Prática 8" data-tipo="pratica" data-titulo-bloco="solution e projeto">
+<div class="slide__corpo">
+<div class="etiquetas"><span class="etiqueta etiqueta--pratica">Prática 8</span><span class="etiqueta etiqueta--arquivo">PowerShell · C:\Aulas</span><span class="etiqueta">7 min</span></div>
+<h2>Crie a solution e o projeto</h2>
+<div class="lado-a-lado lado-a-lado--largo">
+<div class="copiavel"><pre class="prompt codigo codigo--mini"># 1. Pasta da solution
+mkdir C:\Aulas\ControleEstoque
+cd C:\Aulas\ControleEstoque
+
+# 2. Solution (agrupa projetos)
+dotnet new sln -n ControleEstoque
+
+# 3. Projeto Blazor Server, só o esqueleto
+dotnet new blazor -n ControleEstoque -f net9.0 `
+    --interactivity Server --all-interactive --empty
+
+# 4. Projeto dentro da solution
+dotnet sln add ControleEstoque\ControleEstoque.csproj
+
+# 5. Primeira execução
+dotnet run --project ControleEstoque</pre><button type="button" class="copiar">Copiar</button></div>
+<pre class="arvore">C:\Aulas\ControleEstoque\
+├── ControleEstoque.sln
+└── ControleEstoque\
+    ├── Components\
+    │   ├── Layout\
+    │   ├── Pages\
+    │   │   └── Home.razor
+    │   ├── App.razor
+    │   └── _Imports.razor
+    ├── Properties\
+    ├── wwwroot\
+    ├── appsettings.json
+    ├── ControleEstoque.csproj
+    └── Program.cs</pre>
+</div>
+<p><strong>Resultado esperado:</strong> o navegador mostra "Hello, world!".</p>
+<p class="contador" data-contador="">Duração: 7 min</p>
+</div></section>
+
+<section class="slide slide--denso" data-bloco="Projeto e pastas" data-inicio="00:55" data-tipo="teoria" data-folha="08">
+<div class="slide__corpo">
+<h2>Mapa do projeto</h2>
+<table class="tabela tabela--compacta">
+<thead><tr><th>Pasta</th><th>O que guarda</th><th>Quando</th></tr></thead>
+<tbody>
+<tr><td>Models</td><td>Entidades: o diagrama de classes em C#</td><td>Hoje</td></tr>
+<tr><td>Models/Enums</td><td>Tipos com valores fixos</td><td>Hoje</td></tr>
+<tr><td>Data</td><td>DbContext: a ponte com o banco</td><td>Hoje</td></tr>
+<tr><td>Services/Interfaces</td><td>Contratos que as telas enxergam</td><td>Próxima aula</td></tr>
+<tr><td>Services/Implementations</td><td>Regras de negócio e consultas</td><td>Próxima aula</td></tr>
+<tr><td>Components/Pages</td><td>Telas</td><td>Hoje: Home</td></tr>
+</tbody>
+</table>
+<div class="quadro quadro--ouro"><p><strong>Regra de dependência:</strong> tela → serviço → DbContext → banco. A tela nunca fala direto com o banco.</p></div>
+</div></section>
+
+<section class="slide slide--codigo" data-bloco="Projeto e pastas" data-inicio="00:58" data-rotulo="Prática 9" data-tipo="pratica" data-titulo-bloco="pastas das camadas">
+<div class="slide__corpo">
+<div class="etiquetas"><span class="etiqueta etiqueta--pratica">Prática 9</span><span class="etiqueta etiqueta--arquivo">PowerShell · pasta do projeto</span><span class="etiqueta">3 min · passo 1 de 2</span></div>
+<h2>Pastas das camadas</h2>
+<div class="lado-a-lado lado-a-lado--igual">
+<div>
+<div class="copiavel"><pre class="prompt codigo"># Entre na pasta do PROJETO
+cd ControleEstoque
+
+# Uma pasta por camada
+mkdir Models
+mkdir Data
+mkdir Services</pre><button type="button" class="copiar">Copiar</button></div>
+<div class="quadro"><h3>No Visual Studio</h3><p>Botão direito no projeto › <strong>Adicionar</strong> › <strong>Nova Pasta</strong>.</p></div>
+</div>
+<pre class="arvore">ControleEstoque\
+├── Components\
+├── <b>Data\</b>         ← novo
+├── <b>Models\</b>       ← novo
+├── <b>Services\</b>     ← novo
+├── Properties\
+├── wwwroot\
+├── appsettings.json
+├── ControleEstoque.csproj
+└── Program.cs</pre>
+</div>
+<p class="contador" data-contador=""></p>
+</div></section>
+
+<section class="slide slide--codigo" data-bloco="Projeto e pastas" data-inicio="01:01" data-rotulo="Prática 10" data-tipo="pratica" data-titulo-bloco="subpastas">
+<div class="slide__corpo">
+<div class="etiquetas"><span class="etiqueta etiqueta--pratica">Prática 10</span><span class="etiqueta etiqueta--arquivo">PowerShell · pasta do projeto</span><span class="etiqueta">4 min · passo 2 de 2</span></div>
+<h2>Subpastas: organizando dentro das camadas</h2>
+<div class="lado-a-lado lado-a-lado--igual">
+<div>
+<div class="copiavel"><pre class="prompt codigo"># Tipos de valor fixo
+mkdir Models\Enums
+
+# Contratos e implementações
+mkdir Services\Interfaces
+mkdir Services\Implementations
+
+dir -Recurse -Directory Models, Services</pre><button type="button" class="copiar">Copiar</button></div>
+<div class="quadro quadro--ouro"><p><strong>Pasta = namespace.</strong> Um arquivo em <code>Models\Enums</code> declara <code>namespace ControleEstoque.Models.Enums;</code></p></div>
+</div>
+<pre class="arvore">ControleEstoque\
+├── Components\
+│   ├── Layout\
+│   └── Pages\
+├── Data\                ← EstoqueDbContext
+├── Models\              ← entidades
+│   └── <b>Enums\</b>            ← TipoMovimentacao
+├── Services\
+│   ├── <b>Implementations\</b>  ← próxima aula
+│   └── <b>Interfaces\</b>       ← próxima aula
+├── wwwroot\
+├── appsettings.json
+└── Program.cs</pre>
+</div>
+<p class="contador" data-contador=""></p>
+</div></section>
+
+<section class="slide slide--codigo" data-bloco="Projeto e pastas" data-inicio="01:05" data-rotulo="Prática 11" data-tipo="pratica" data-titulo-bloco="NuGet">
+<div class="slide__corpo">
+<div class="etiquetas"><span class="etiqueta etiqueta--pratica">Prática 11</span><span class="etiqueta etiqueta--arquivo">ControleEstoque.csproj</span><span class="etiqueta">4 min</span></div>
+<h2>Instale o EF Core para SQL Server</h2>
+<div class="lado-a-lado lado-a-lado--igual">
+<div>
+<div class="copiavel"><pre class="prompt codigo codigo--mini"># Provedor do SQL Server (traz o EF Core junto)
+dotnet add package Microsoft.EntityFrameworkCore.SqlServer `
+    --version 9.0.*
+
+dotnet build</pre><button type="button" class="copiar">Copiar</button></div>
+<p><strong>Confira no <code>ControleEstoque.csproj</code>:</strong></p>
+<div class="copiavel"><pre class="prompt codigo codigo--mini">&lt;ItemGroup&gt;
+  &lt;PackageReference
+    Include="Microsoft.EntityFrameworkCore.SqlServer"
+    Version="9.0.x" /&gt;
+&lt;/ItemGroup&gt;</pre><button type="button" class="copiar">Copiar</button></div>
+</div>
+<table class="tabela tabela--compacta">
+<thead><tr><th>Pacote</th><th>Hoje?</th></tr></thead>
+<tbody>
+<tr><td>EF Core .SqlServer</td><td>Sim</td></tr>
+<tr><td>EF Core .Design</td><td>Não: <code>dotnet ef</code></td></tr>
+<tr><td>EF Core .Tools</td><td>Não: migrations</td></tr>
+<tr><td>MudBlazor</td><td>Não: aula de telas</td></tr>
+</tbody>
+</table>
+</div>
+<p class="contador" data-contador=""></p>
+</div></section>
+
+<section class="slide slide--denso" data-bloco="Entidades" data-inicio="01:09" data-tipo="teoria" data-folha="09">
+<div class="slide__corpo">
+<h2>Anatomia de uma entidade</h2>
+<div class="lado-a-lado lado-a-lado--codigo">
+<div class="copiavel"><pre class="prompt codigo codigo--largo">using System.ComponentModel.DataAnnotations;
+
+namespace ControleEstoque.Models;
+
+// Tabela Categorias: agrupa os produtos
+public class Categoria
+{
+    [Key] public int Id { get; set; }
+    [Required, MaxLength(100)]
+    public string Nome { get; set; } = "";
+    [MaxLength(500)]
+    public string? Descricao { get; set; }
+    public bool Ativo { get; set; } = true;
+}</pre><button type="button" class="copiar">Copiar</button></div>
+<table class="tabela tabela--compacta">
+<thead><tr><th>Atributo</th><th>No banco</th></tr></thead>
+<tbody>
+<tr><td><code>[Key]</code></td><td>Chave primária</td></tr>
+<tr><td><code>[Required]</code></td><td>NOT NULL</td></tr>
+<tr><td><code>[MaxLength(100)]</code></td><td>nvarchar(100)</td></tr>
+<tr><td><code>string?</code></td><td>NULL</td></tr>
+<tr><td><code>[Unicode(false)]</code></td><td>varchar</td></tr>
+<tr><td><code>[Column(TypeName)]</code></td><td>Tipo SQL exato</td></tr>
+<tr><td><code>[NotMapped]</code></td><td>Não vira coluna</td></tr>
+</tbody>
+</table>
+</div>
+<p class="nota-fonte">Criar o arquivo: botão direito em <code>Models</code> › Adicionar › Classe (Visual Studio), ou <code>dotnet new class -n Categoria -o Models</code>.</p>
+</div></section>
+
+<section class="slide slide--codigo" data-bloco="Entidades" data-inicio="01:12" data-rotulo="Prática 12" data-tipo="pratica" data-titulo-bloco="Categoria e Fornecedor">
+<div class="slide__corpo">
+<div class="etiquetas"><span class="etiqueta etiqueta--pratica">Prática 12</span><span class="etiqueta etiqueta--arquivo">Models/Categoria.cs · Models/Fornecedor.cs</span><span class="etiqueta">8 min</span></div>
+<h2>Categoria e Fornecedor</h2>
+<div class="lado-a-lado lado-a-lado--igual">
+<div class="copiavel"><pre class="prompt codigo codigo--mini">// Models/Categoria.cs
+using System.ComponentModel.DataAnnotations;
+
+namespace ControleEstoque.Models;
+
+// Tabela Categorias: agrupa os produtos
+public class Categoria
+{
+    [Key] public int Id { get; set; }
+    [Required, MaxLength(100)]
+    public string Nome { get; set; } = "";
+    [MaxLength(500)]
+    public string? Descricao { get; set; }
+    public bool Ativo { get; set; } = true;
+}</pre><button type="button" class="copiar">Copiar</button></div>
+<div class="copiavel"><pre class="prompt codigo codigo--mini">// Models/Fornecedor.cs
+using System.ComponentModel.DataAnnotations;
+using Microsoft.EntityFrameworkCore;
+
+namespace ControleEstoque.Models;
+
+// Tabela Fornecedores: quem vende os produtos
+public class Fornecedor
+{
+    [Key] public int Id { get; set; }
+    [Required, MaxLength(200)]
+    public string RazaoSocial { get; set; } = "";
+    // varchar no banco: Unicode(false)
+    [Required, MaxLength(18), Unicode(false)]
+    public string CNPJ { get; set; } = "";
+    [MaxLength(200), EmailAddress]
+    public string? Email { get; set; }
+    [MaxLength(20), Unicode(false)]
+    public string? Telefone { get; set; }
+    [MaxLength(300)]
+    public string? Endereco { get; set; }
+    public bool Ativo { get; set; } = true;
+}</pre><button type="button" class="copiar">Copiar</button></div>
+</div>
+<p class="contador" data-contador=""></p>
+</div></section>
+
+<section class="slide slide--codigo" data-bloco="Entidades" data-inicio="01:20" data-rotulo="Prática 13" data-tipo="pratica" data-titulo-bloco="Produto">
+<div class="slide__corpo">
+<div class="etiquetas"><span class="etiqueta etiqueta--pratica">Prática 13</span><span class="etiqueta etiqueta--arquivo">Models/Produto.cs</span><span class="etiqueta">7 min</span></div>
+<h2>Produto: chave estrangeira e navegação</h2>
+<div class="lado-a-lado lado-a-lado--largo">
+<div class="copiavel"><pre class="prompt codigo codigo--mini">// Models/Produto.cs
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+using Microsoft.EntityFrameworkCore;
+
+namespace ControleEstoque.Models;
+
+// Tabela Produtos: o item controlado no estoque
+public class Produto
+{
+    [Key] public int Id { get; set; }
+    [Required, MaxLength(100)]
+    public string Nome { get; set; } = "";
+    [MaxLength(500)]
+    public string? Descricao { get; set; }
+    [MaxLength(50), Unicode(false)]
+    public string? CodigoBarras { get; set; }
+    [Column(TypeName = "decimal(18,2)")]
+    public decimal PrecoUnitario { get; set; }
+
+    // N:1 com Categoria: FK + navegação
+    public int CategoriaId { get; set; }
+    public Categoria? Categoria { get; set; }
+
+    // N:1 com Fornecedor: FK + navegação
+    public int FornecedorId { get; set; }
+    public Fornecedor? Fornecedor { get; set; }
+
+    public bool Ativo { get; set; } = true;
+    public DateTime DataCadastro { get; set; } = DateTime.Now;
+}</pre><button type="button" class="copiar">Copiar</button></div>
+<div>
+<p><strong>Acrescente em Categoria.cs e em Fornecedor.cs</strong>, antes da última chave:</p>
+<div class="copiavel"><pre class="prompt codigo codigo--mini">// Lado "um" do 1:N: não vira coluna
+public ICollection&lt;Produto&gt; Produtos
+    { get; set; } = [];</pre><button type="button" class="copiar">Copiar</button></div>
+<div class="quadro quadro--ok"><p>O lado "muitos" guarda a FK. O lado "um" guarda a coleção.</p></div>
+</div>
+</div>
+<p class="contador" data-contador=""></p>
+</div></section>
+
+<section class="slide slide--codigo" data-bloco="Entidades" data-inicio="01:27" data-rotulo="Prática 14" data-tipo="pratica" data-titulo-bloco="Estoque">
+<div class="slide__corpo">
+<div class="etiquetas"><span class="etiqueta etiqueta--pratica">Prática 14</span><span class="etiqueta etiqueta--arquivo">Models/Estoque.cs</span><span class="etiqueta">6 min</span></div>
+<h2>Estoque: o relacionamento 1:1</h2>
+<div class="lado-a-lado lado-a-lado--largo">
+<div class="copiavel"><pre class="prompt codigo codigo--mini">// Models/Estoque.cs
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace ControleEstoque.Models;
+
+// Tabela Estoques: saldo de um produto (1:1)
+public class Estoque
+{
+    [Key] public int Id { get; set; }
+
+    // FK única: cada produto tem no máximo um estoque
+    public int ProdutoId { get; set; }
+    public Produto? Produto { get; set; }
+
+    public int QuantidadeAtual { get; set; }
+    public int EstoqueMinimo { get; set; }
+    public int EstoqueMaximo { get; set; } = 9999;
+    [MaxLength(100)]
+    public string? Localizacao { get; set; }
+    public DateTime UltimaAtualizacao { get; set; } = DateTime.Now;
+
+    // Calculada em memória: não existe no banco
+    [NotMapped]
+    public bool EstaBaixo =&gt; QuantidadeAtual &lt; EstoqueMinimo;
+}</pre><button type="button" class="copiar">Copiar</button></div>
+<div>
+<p><strong>Acrescente em Produto.cs:</strong></p>
+<div class="copiavel"><pre class="prompt codigo codigo--mini">// 1:1 com Estoque
+public Estoque? Estoque { get; set; }</pre><button type="button" class="copiar">Copiar</button></div>
+<div class="quadro quadro--ouro"><p>Os dois lados apontam para um objeto só. A FK fica em Estoque, e o <code>OnModelCreating</code> vai deixar isso explícito.</p></div>
+</div>
+</div>
+<p class="contador" data-contador=""></p>
+</div></section>
+
+<section class="slide slide--codigo" data-bloco="Entidades" data-inicio="01:33" data-rotulo="Prática 15" data-tipo="pratica" data-titulo-bloco="Movimentação">
+<div class="slide__corpo">
+<div class="etiquetas"><span class="etiqueta etiqueta--pratica">Prática 15</span><span class="etiqueta etiqueta--arquivo">Models/Enums · Models</span><span class="etiqueta">6 min</span></div>
+<h2>Enum e Movimentação</h2>
+<div class="lado-a-lado lado-a-lado--largo">
+<div class="copiavel"><pre class="prompt codigo codigo--mini">// Models/MovimentacaoEstoque.cs
+using System.ComponentModel.DataAnnotations;
+using ControleEstoque.Models.Enums;
+
+namespace ControleEstoque.Models;
+
+// Tabela Movimentacoes: histórico de entradas e saídas
+public class MovimentacaoEstoque
+{
+    [Key] public int Id { get; set; }
+
+    // N:1 com Produto
+    public int ProdutoId { get; set; }
+    public Produto? Produto { get; set; }
+
+    public TipoMovimentacao TipoMovimentacao { get; set; }
+    public int Quantidade { get; set; }
+    public int QuantidadeAnterior { get; set; }
+    public int QuantidadeAtual { get; set; }
+    [MaxLength(500)]
+    public string? Observacao { get; set; }
+    public DateTime DataMovimentacao { get; set; } = DateTime.Now;
+}</pre><button type="button" class="copiar">Copiar</button></div>
+<div>
+<div class="copiavel"><pre class="prompt codigo codigo--mini">// Models/Enums/TipoMovimentacao.cs
+namespace ControleEstoque.Models.Enums;
+
+// Gravado como TINYINT: 1 = Entrada, 2 = Saída
+public enum TipoMovimentacao : byte
+{
+    Entrada = 1,
+    Saida = 2
+}</pre><button type="button" class="copiar">Copiar</button></div>
+<p><strong>Acrescente em Produto.cs:</strong></p>
+<div class="copiavel"><pre class="prompt codigo codigo--mini">// 1:N com Movimentacoes
+public ICollection&lt;MovimentacaoEstoque&gt;
+    Movimentacoes { get; set; } = [];</pre><button type="button" class="copiar">Copiar</button></div>
+</div>
+</div>
+<p class="contador" data-contador=""></p>
+</div></section>
+
+<section class="slide slide--denso" data-bloco="DbContext" data-inicio="01:39" data-tipo="teoria" data-folha="10">
+<div class="slide__corpo">
+<h2>O DbContext</h2>
+<div class="grade-3">
+<p>Repositório: um <code>DbSet</code> por tabela, consultável com LINQ.</p>
+<p>Unidade de trabalho: rastreia mudanças e grava tudo no <code>SaveChanges</code>.</p>
+<p>Conexão: abre, usa e devolve conexões ao pool.</p>
+</div>
+<div class="colunas">
+<div class="quadro quadro--risco"><h3>Gotcha do nome da tabela</h3><p>O EF procura a tabela com o <strong>nome do DbSet</strong>. <code>DbSet&lt;MovimentacaoEstoque&gt; Movimentacoes</code> encontra a tabela <code>Movimentacoes</code>. Outro nome dá "Invalid object name".</p></div>
+<div class="quadro"><h3>Annotations ou Fluent API?</h3><p>Atributos descrevem colunas. Relacionamentos 1:1 e regras de exclusão ficam no <code>OnModelCreating</code>.</p></div>
+</div>
+</div></section>
+
+<section class="slide slide--codigo" data-bloco="DbContext" data-inicio="01:42" data-rotulo="Prática 16" data-tipo="pratica" data-titulo-bloco="DbSets">
+<div class="slide__corpo">
+<div class="etiquetas"><span class="etiqueta etiqueta--pratica">Prática 16</span><span class="etiqueta etiqueta--arquivo">Data/EstoqueDbContext.cs</span><span class="etiqueta">3 min</span></div>
+<h2>EstoqueDbContext: as tabelas</h2>
+<div class="copiavel"><pre class="prompt codigo codigo--mini">// Data/EstoqueDbContext.cs
+using ControleEstoque.Models;
+using Microsoft.EntityFrameworkCore;
+
+namespace ControleEstoque.Data;
+
+// Sessão com o banco ControleEstoque: um DbSet por tabela
+public class EstoqueDbContext(DbContextOptions&lt;EstoqueDbContext&gt; options)
+    : DbContext(options)
+{
+    // O nome do DbSet é o nome da tabela procurada no banco
+    public DbSet&lt;Categoria&gt; Categorias =&gt; Set&lt;Categoria&gt;();
+    public DbSet&lt;Fornecedor&gt; Fornecedores =&gt; Set&lt;Fornecedor&gt;();
+    public DbSet&lt;Produto&gt; Produtos =&gt; Set&lt;Produto&gt;();
+    public DbSet&lt;Estoque&gt; Estoques =&gt; Set&lt;Estoque&gt;();
+    public DbSet&lt;MovimentacaoEstoque&gt; Movimentacoes =&gt; Set&lt;MovimentacaoEstoque&gt;();
+}</pre><button type="button" class="copiar">Copiar</button></div>
+<p class="contador" data-contador=""></p>
+</div></section>
+
+<section class="slide slide--codigo" data-bloco="DbContext" data-inicio="01:45" data-rotulo="Prática 17" data-tipo="pratica" data-titulo-bloco="OnModelCreating">
+<div class="slide__corpo">
+<div class="etiquetas"><span class="etiqueta etiqueta--pratica">Prática 17</span><span class="etiqueta etiqueta--arquivo">Data/EstoqueDbContext.cs</span><span class="etiqueta">5 min</span></div>
+<h2>OnModelCreating: 1:1 e exclusões</h2>
+<p>Acrescente dentro da classe, depois dos DbSets:</p>
+<div class="copiavel"><pre class="prompt codigo codigo--mini">    // Descreve o que as Data Annotations não alcançam: 1:1 e exclusões
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        var produto = modelBuilder.Entity&lt;Produto&gt;();
+
+        // Produto 1:1 Estoque, com cascata (igual ao script)
+        produto.HasOne(p =&gt; p.Estoque).WithOne(e =&gt; e.Produto)
+               .HasForeignKey&lt;Estoque&gt;(e =&gt; e.ProdutoId)
+               .OnDelete(DeleteBehavior.Cascade);
+
+        // No banco estas FKs não têm cascata
+        produto.HasOne(p =&gt; p.Categoria).WithMany(c =&gt; c.Produtos)
+               .OnDelete(DeleteBehavior.Restrict);
+        produto.HasOne(p =&gt; p.Fornecedor).WithMany(f =&gt; f.Produtos)
+               .OnDelete(DeleteBehavior.Restrict);
+        produto.HasMany(p =&gt; p.Movimentacoes).WithOne(m =&gt; m.Produto)
+               .OnDelete(DeleteBehavior.Restrict);
+    }</pre><button type="button" class="copiar">Copiar</button></div>
+<p class="contador" data-contador=""></p>
+</div></section>
+
+<section class="slide slide--codigo" data-bloco="DbContext" data-inicio="01:50" data-rotulo="Prática 18" data-tipo="pratica" data-titulo-bloco="appsettings e Program.cs">
+<div class="slide__corpo">
+<div class="etiquetas"><span class="etiqueta etiqueta--pratica">Prática 18</span><span class="etiqueta etiqueta--arquivo">appsettings.json · Program.cs · _Imports.razor</span><span class="etiqueta">4 min</span></div>
+<h2>Connection string e registro do contexto</h2>
+<div class="copiavel"><pre class="prompt codigo codigo--mini">// appsettings.json: acrescente no início do objeto
+"ConnectionStrings": {
+  "DefaultConnection": "Server=localhost\\SQLEXPRESS;Database=ControleEstoque;Trusted_Connection=True;TrustServerCertificate=True;"
+},</pre><button type="button" class="copiar">Copiar</button></div>
+<div class="lado-a-lado lado-a-lado--largo">
+<div class="copiavel"><pre class="prompt codigo codigo--mini">// Program.cs: novos usings no topo
+using ControleEstoque.Data;
+using Microsoft.EntityFrameworkCore;
+
+// Program.cs: antes de AddRazorComponents
+// Fábrica de DbContext: um contexto curto por operação
+builder.Services.AddDbContextFactory&lt;EstoqueDbContext&gt;(options =&gt;
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("DefaultConnection")));</pre><button type="button" class="copiar">Copiar</button></div>
+<div class="copiavel"><pre class="prompt codigo codigo--mini">@* Components/_Imports.razor: no fim *@
+@using ControleEstoque.Data
+@using Microsoft.EntityFrameworkCore</pre><button type="button" class="copiar">Copiar</button></div>
+</div>
+<p class="contador" data-contador=""></p>
+</div></section>
+
+<section class="slide" data-aprof="10-A" data-bloco="DbContext" data-inicio="01:54" data-tipo="teoria" data-folha="10-A">
+<div class="slide__corpo">
+<div class="etiquetas"><span class="etiqueta etiqueta--aprof">Aprofundamento</span><span class="etiqueta">Use se houver tempo</span></div>
+<h2>Por que fábrica, e não AddDbContext?</h2>
+<div class="colunas">
+<div class="quadro quadro--risco"><h3>AddDbContext no Blazor Server</h3><p>Um contexto por circuito: vive a sessão inteira do usuário, acumula entidades e não aceita duas operações ao mesmo tempo.</p></div>
+<div class="quadro quadro--ok"><h3>AddDbContextFactory</h3><p>Cada operação cria o seu contexto com <code>await using</code> e o descarta no fim. Sem estado vazando entre telas.</p></div>
+</div>
+</div></section>
+
+<section class="slide slide--codigo" data-bloco="DbContext" data-inicio="01:54" data-rotulo="Prática 19" data-tipo="pratica" data-titulo-bloco="teste de fumaça">
+<div class="slide__corpo">
+<div class="etiquetas"><span class="etiqueta etiqueta--pratica">Prática 19</span><span class="etiqueta etiqueta--arquivo">Components/Pages/Home.razor</span><span class="etiqueta">3 min</span></div>
+<h2>Teste de fumaça: a tela lendo o banco</h2>
+<div class="lado-a-lado lado-a-lado--largo">
+<div class="copiavel"><pre class="prompt codigo codigo--mini">@* Components/Pages/Home.razor: substitua tudo *@
+@page "/"
+@inject IDbContextFactory&lt;EstoqueDbContext&gt; Fabrica
+
+&lt;h1&gt;Controle de Estoque&lt;/h1&gt;
+@if (_erro is not null) { &lt;p style="color: crimson"&gt;Erro: @_erro&lt;/p&gt; }
+else { &lt;p&gt;Categorias: @_categorias · Fornecedores: @_fornecedores&lt;/p&gt; }
+
+@code {
+    private string? _erro;
+    private int _categorias, _fornecedores;
+
+    // Conta registros de duas tabelas para provar que o mapeamento funciona
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            await using var db = await Fabrica.CreateDbContextAsync();
+            _categorias = await db.Categorias.CountAsync();
+            _fornecedores = await db.Fornecedores.CountAsync();
+        }
+        catch (Exception ex) { _erro = ex.Message; }
+    }
+}</pre><button type="button" class="copiar">Copiar</button></div>
+<div>
+<div class="copiavel"><pre class="prompt codigo">dotnet run</pre><button type="button" class="copiar">Copiar</button></div>
+<div class="quadro quadro--ok"><h3>Resultado esperado</h3><p>Categorias: 4 · Fornecedores: 2</p></div>
+<div class="quadro quadro--risco"><h3>Se aparecer erro</h3><p>Leia a mensagem: ela aponta a connection string, a instância ou o nome de uma tabela.</p></div>
+</div>
+</div>
+<p class="contador" data-contador=""></p>
+</div></section>
+
+<section class="slide slide--denso" data-bloco="Encerramento" data-inicio="01:57" data-tipo="teoria" data-folha="11">
+<div class="slide__corpo">
+<h2>O que construímos hoje</h2>
+<ul class="regras">
+<li>Do problema ao modelo: substantivos viram classes, regras viram constraints.</li>
+<li>O banco nasce do script, tabela por tabela, na ordem das dependências.</li>
+<li>Cada camada em sua pasta; a pasta vira namespace.</li>
+<li>O lado "muitos" guarda a FK; o 1:1 e as exclusões ficam no <code>OnModelCreating</code>.</li>
+<li>Connection string no appsettings, fábrica de contextos no Program.cs.</li>
+</ul>
+<div class="quadro quadro--ouro"><p><strong>Próxima aula:</strong> a camada de Services, com consultas, inclusão e regras de estoque.</p></div>
+</div></section>
+
+<section class="slide" data-bloco="Práticas complementares" data-duracao="10" data-inicio="02:00" data-rotulo="Prática complementar 1" data-tipo="extra">
+<div class="slide__corpo">
+<div class="etiquetas"><span class="etiqueta etiqueta--extra">Prática complementar 1</span><span class="etiqueta">10 min, individual</span></div>
+<h2>Dados de teste e o índice filtrado</h2>
+<div class="copiavel"><pre class="prompt codigo codigo--mini">USE ControleEstoque;
+INSERT INTO dbo.Produtos (Nome, CodigoBarras, PrecoUnitario, CategoriaId, FornecedorId) VALUES
+    (N'Mouse sem fio', '7890000000011',  79.90, 2, 1),
+    (N'Resma A4',      '7890000000028',  32.50, 3, 2),
+    (N'Teclado ABNT2', NULL,            129.00, 2, 1),
+    (N'Caneta azul',   NULL,              2.10, 3, 2);
+INSERT INTO dbo.Estoques (ProdutoId, QuantidadeAtual, EstoqueMinimo)
+SELECT Id, 10, 5 FROM dbo.Produtos;</pre><button type="button" class="copiar">Copiar</button></div>
+<p>Dois produtos sem código de barras foram aceitos? Agora acrescente a contagem de produtos no teste de fumaça.</p>
+<p class="contador" data-contador=""></p>
+</div></section>
+
+<section class="slide" data-bloco="Práticas complementares" data-duracao="5" data-inicio="02:00" data-rotulo="Prática complementar 2" data-tipo="extra">
+<div class="slide__corpo">
+<div class="etiquetas"><span class="etiqueta etiqueta--extra">Prática complementar 2</span><span class="etiqueta">5 min, turma</span></div>
+<h2>Provoque o erro do nome da tabela</h2>
+<ol>
+<li>No <code>EstoqueDbContext</code>, renomeie o DbSet <code>Categorias</code> para <code>ListaCategorias</code>.</li>
+<li>Na <code>Home.razor</code>, troque <code>db.Categorias</code> por <code>db.ListaCategorias</code>.</li>
+<li>Rode e leia a mensagem na tela.</li>
+<li>Corrija sem voltar o nome do DbSet: use <code>ToTable("Categorias")</code> no <code>OnModelCreating</code>.</li>
+</ol>
+<p class="contador" data-contador=""></p>
+</div></section>
+
+</main>
+
+<nav class="linha" aria-label="Navegação da aula">
+  <button type="button" data-acao="anterior" aria-label="Slide anterior">◀</button>
+  <div class="trilha"><button type="button" class="segmento segmento--teoria ativo" title="Abertura: 19:00 a 19:03" style="width: 2.5%;">Abertura  19:00</button><button type="button" class="segmento segmento--teoria" title="Problema e modelo: 19:03 a 19:23" style="width: 16.6667%;">Problema e modelo  19:03</button><button type="button" class="segmento segmento--pratica" title="Banco passo a passo: 19:23 a 19:48" style="width: 20.8333%;">Banco passo a passo  19:23</button><button type="button" class="segmento segmento--pratica" title="Projeto e pastas: 19:48 a 20:09" style="width: 17.5%;">Projeto e pastas  19:48</button><button type="button" class="segmento segmento--teoria" title="Entidades: 20:09 a 20:39" style="width: 25%;">Entidades  20:09</button><button type="button" class="segmento segmento--teoria" title="DbContext: 20:39 a 20:57" style="width: 15%;">DbContext  20:39</button><button type="button" class="segmento segmento--teoria" title="Encerramento: 20:57 a 21:00" style="width: 2.5%;">Encerramento  20:57</button><span class="marcador" style="left: 0%;"></span></div><button type="button" class="segmento segmento--extra" title="Práticas complementares: opcionais, sem horário (tecla X)">Complementares</button>
+  <button type="button" data-acao="proximo" aria-label="Próximo slide">▶</button>
+  <span class="posicao">1/34  fl. 01  (19:00)</span>
+  <button type="button" data-acao="indice" aria-label="Índice (G)">☰</button>
+  <button type="button" data-acao="tela-cheia" aria-label="Tela cheia (F)">⛶</button>
+  <button type="button" data-acao="ajuda" aria-label="Atalhos (?)">?</button>
+</nav>
+
+<div class="sobreposicao sobreposicao--indice" role="dialog" aria-label="Índice da aula">
+  <h2>Índice da aula</h2>
+  <ol class="indice"><li><button type="button"><span class="indice__hora">19:00</span><span class="indice__cor" style="background:#29B6F6"></span><span>fl. 01  Do modelo ao DbContext: Controle de Estoque</span></button></li><li><button type="button"><span class="indice__hora">19:01</span><span class="indice__cor" style="background:#29B6F6"></span><span>fl. 02  Como será o encontro</span></button></li><li><button type="button"><span class="indice__hora">19:03</span><span class="indice__cor" style="background:#29B6F6"></span><span>fl. 03  O problema</span></button></li><li><button type="button"><span class="indice__hora">19:06</span><span class="indice__cor" style="background:#29B6F6"></span><span>fl. 04  Do problema às classes</span></button></li><li><button type="button"><span class="indice__hora">19:09</span><span class="indice__cor" style="background:#29B6F6"></span><span>fl. 05  Diagrama de classes</span></button></li><li><button type="button"><span class="indice__hora">19:15</span><span class="indice__cor" style="background:#29B6F6"></span><span>fl. 06  MER: as mesmas classes no SQL Server</span></button></li><li><button type="button"><span class="indice__hora">19:20</span><span class="indice__cor" style="background:#29B6F6"></span><span>fl. 07  As regras do problema, garantidas pelo banco</span></button></li><li><button type="button"><span class="indice__hora">19:23</span><span class="indice__cor" style="background:#29B6F6"></span><span>fl. 07-A  A armadilha do UNIQUE com NULL</span></button></li><li><button type="button"><span class="indice__hora">19:23</span><span class="indice__cor" style="background:#00B85C"></span><span>Prática 1: Crie o banco ControleEstoque</span></button></li><li><button type="button"><span class="indice__hora">19:25</span><span class="indice__cor" style="background:#00B85C"></span><span>Prática 2: Tabela Categorias</span></button></li><li><button type="button"><span class="indice__hora">19:28</span><span class="indice__cor" style="background:#00B85C"></span><span>Prática 3: Tabela Fornecedores</span></button></li><li><button type="button"><span class="indice__hora">19:31</span><span class="indice__cor" style="background:#00B85C"></span><span>Prática 4: Tabela Produtos: as primeiras chaves estrangeiras</span></button></li><li><button type="button"><span class="indice__hora">19:37</span><span class="indice__cor" style="background:#00B85C"></span><span>Prática 5: Tabela Estoques: como se faz um 1:1</span></button></li><li><button type="button"><span class="indice__hora">19:41</span><span class="indice__cor" style="background:#00B85C"></span><span>Prática 6: Tabela Movimentacoes: o histórico</span></button></li><li><button type="button"><span class="indice__hora">19:45</span><span class="indice__cor" style="background:#00B85C"></span><span>Prática 7: Dados iniciais e conferência</span></button></li><li><button type="button"><span class="indice__hora">19:48</span><span class="indice__cor" style="background:#00B85C"></span><span>Prática 8: Crie a solution e o projeto</span></button></li><li><button type="button"><span class="indice__hora">19:55</span><span class="indice__cor" style="background:#29B6F6"></span><span>fl. 08  Mapa do projeto</span></button></li><li><button type="button"><span class="indice__hora">19:58</span><span class="indice__cor" style="background:#00B85C"></span><span>Prática 9: Pastas das camadas</span></button></li><li><button type="button"><span class="indice__hora">20:01</span><span class="indice__cor" style="background:#00B85C"></span><span>Prática 10: Subpastas: organizando dentro das camadas</span></button></li><li><button type="button"><span class="indice__hora">20:05</span><span class="indice__cor" style="background:#00B85C"></span><span>Prática 11: Instale o EF Core para SQL Server</span></button></li><li><button type="button"><span class="indice__hora">20:09</span><span class="indice__cor" style="background:#29B6F6"></span><span>fl. 09  Anatomia de uma entidade</span></button></li><li><button type="button"><span class="indice__hora">20:12</span><span class="indice__cor" style="background:#00B85C"></span><span>Prática 12: Categoria e Fornecedor</span></button></li><li><button type="button"><span class="indice__hora">20:20</span><span class="indice__cor" style="background:#00B85C"></span><span>Prática 13: Produto: chave estrangeira e navegação</span></button></li><li><button type="button"><span class="indice__hora">20:27</span><span class="indice__cor" style="background:#00B85C"></span><span>Prática 14: Estoque: o relacionamento 1:1</span></button></li><li><button type="button"><span class="indice__hora">20:33</span><span class="indice__cor" style="background:#00B85C"></span><span>Prática 15: Enum e Movimentação</span></button></li><li><button type="button"><span class="indice__hora">20:39</span><span class="indice__cor" style="background:#29B6F6"></span><span>fl. 10  O DbContext</span></button></li><li><button type="button"><span class="indice__hora">20:42</span><span class="indice__cor" style="background:#00B85C"></span><span>Prática 16: EstoqueDbContext: as tabelas</span></button></li><li><button type="button"><span class="indice__hora">20:45</span><span class="indice__cor" style="background:#00B85C"></span><span>Prática 17: OnModelCreating: 1:1 e exclusões</span></button></li><li><button type="button"><span class="indice__hora">20:50</span><span class="indice__cor" style="background:#00B85C"></span><span>Prática 18: Connection string e registro do contexto</span></button></li><li><button type="button"><span class="indice__hora">20:54</span><span class="indice__cor" style="background:#29B6F6"></span><span>fl. 10-A  Por que fábrica, e não AddDbContext?</span></button></li><li><button type="button"><span class="indice__hora">20:54</span><span class="indice__cor" style="background:#00B85C"></span><span>Prática 19: Teste de fumaça: a tela lendo o banco</span></button></li><li><button type="button"><span class="indice__hora">20:57</span><span class="indice__cor" style="background:#29B6F6"></span><span>fl. 11  O que construímos hoje</span></button></li><li><button type="button"><span class="indice__hora">21:00</span><span class="indice__cor" style="background:#9B51E0"></span><span>Prática complementar 1: Dados de teste e o índice filtrado</span></button></li><li><button type="button"><span class="indice__hora">21:00</span><span class="indice__cor" style="background:#9B51E0"></span><span>Prática complementar 2: Provoque o erro do nome da tabela</span></button></li></ol>
+</div>
+
+<div class="sobreposicao sobreposicao--ajuda" role="dialog" aria-label="Atalhos de teclado">
+  <h2>Atalhos de teclado</h2>
+  <dl class="teclas">
+    <div><dt><kbd>→</kbd> <kbd>Espaço</kbd> <kbd>PgDn</kbd></dt><dd>Próximo slide</dd></div>
+    <div><dt><kbd>←</kbd> <kbd>PgUp</kbd></dt><dd>Slide anterior</dd></div>
+    <div><dt><kbd>Home</kbd> <kbd>End</kbd></dt><dd>Primeiro e último slide</dd></div>
+    <div><dt><kbd>G</kbd></dt><dd>Índice com horários planejados</dd></div>
+    <div><dt><kbd>F</kbd></dt><dd>Tela cheia</dd></div>
+    <div><dt><kbd>O</kbd></dt><dd>Liga e desliga os slides de aprofundamento e verificação (fl. NN-A)</dd></div>
+    <div><dt><kbd>Esc</kbd></dt><dd>Fechar índice ou ajuda</dd></div>
+  </dl>
+</div>
+
+
+<script>
+(() => {
+  "use strict";
+
+  // ---------------------------------------------------------------------
+  // Configuração
+  // ---------------------------------------------------------------------
+  const corpo = document.body;
+  const DURACAO_AULA_MIN = Number(corpo.dataset.duracaoAula) || 200;   // padrão: 3h20 com intervalo
+  const TOLERANCIA_MIN = 2;              // folga para "no horário"
+  const AVISO_ANTECIPADO_MIN = 3;        // alerta amarelo antes do marco
+  const ehProfessor = corpo.dataset.modo === "professor";
+  const ehProjecao = corpo.dataset.modo === "projecao";   // arquivo próprio para compartilhar no Zoom
+  const CHAVE_ESTADO = `apresentacao-${corpo.dataset.aula}${ehProjecao ? "-projecao" : ""}`;
+  const ehPlateia = new URLSearchParams(location.search).has("plateia");
+  if (ehPlateia || ehProjecao) corpo.classList.add("plateia");
+  if (ehProfessor && !ehPlateia) corpo.classList.add("com-painel");
+
+  const palco = document.querySelector(".palco");
+  const slides = [...palco.querySelectorAll(":scope > .slide")];
+
+  // ---------------------------------------------------------------------
+  // Utilitários de tempo
+  // ---------------------------------------------------------------------
+  const paraMinutos = (hhmm) => {
+    const [h, m] = hhmm.split(":").map(Number);
+    return h * 60 + m;
+  };
+  // formata um número com dois dígitos
+  const doisDigitos = (n) => String(Math.floor(n)).padStart(2, "0");
+  const HORA_INICIO_MIN = paraMinutos(corpo.dataset.horaInicio || "00:00");  // relógio real, se configurado
+  // converte minutos de aula em hora do relógio
+  const formatarHoraAula = (min) => {
+    const real = min + HORA_INICIO_MIN;
+    return `${doisDigitos(real / 60)}:${doisDigitos(real % 60)}`;
+  };
+  // formata milissegundos como MM:SS
+  const formatarDuracao = (ms) => {
+    const total = Math.max(0, Math.round(ms / 1000));
+    return `${doisDigitos(total / 60)}:${doisDigitos(total % 60)}`;
+  };
+  // formata milissegundos como H:MM:SS
+  const formatarRelogio = (ms) => {
+    const s = Math.floor(ms / 1000);
+    return `${Math.floor(s / 3600)}:${doisDigitos((s % 3600) / 60)}:${doisDigitos(s % 60)}`;
+  };
+  // hora atual no formato HH:MM
+  const horaDoDia = (data) => data.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+
+  // ---------------------------------------------------------------------
+  // Modelo: horários planejados e blocos
+  // ---------------------------------------------------------------------
+  const inicioPlanejado = slides.map((s) => paraMinutos(s.dataset.inicio));
+
+  // slides "extra" são práticas complementares: sem horário, com duração sugerida
+  const ehExtra = (i) => slides[i].dataset.tipo === "extra";
+  // aprofundamentos e verificações: sem tempo planejado, podem ser pulados (tecla O)
+  const ehAprof = (i) => Boolean(slides[i].dataset.aprof);
+  // duração sugerida de uma prática complementar
+  const duracaoSugerida = (i) => Number(slides[i].dataset.duracao || 0);
+
+  // fim do trecho do slide = início do próximo slide com horário posterior
+  const fimPlanejado = slides.map((_, i) => {
+    if (ehExtra(i)) return inicioPlanejado[i] + duracaoSugerida(i);
+    if (ehAprof(i)) return inicioPlanejado[i];
+    const proximo = inicioPlanejado.find((t, j) => j > i && t > inicioPlanejado[i]);
+    return proximo ?? DURACAO_AULA_MIN;
+  });
+
+  // título visível do slide
+  const tituloDo = (slide) => (slide.querySelector("h1, h2")?.textContent ?? "").trim();
+
+  const blocos = [];
+  slides.forEach((slide, i) => {
+    const nome = slide.dataset.bloco;
+    const ultimo = blocos[blocos.length - 1];
+    if (ultimo && ultimo.nome === nome) {
+      ultimo.ultimoSlide = i;
+      return;
+    }
+    blocos.push({ nome, tipo: slide.dataset.tipo, opcional: ehExtra(i), inicio: inicioPlanejado[i], primeiroSlide: i, ultimoSlide: i });
+  });
+  blocos.forEach((b, i) => { b.fim = b.opcional ? b.inicio : (blocos[i + 1]?.inicio ?? DURACAO_AULA_MIN); });
+  const primeiroExtra = slides.findIndex((_, i) => ehExtra(i));
+  // bloco ao qual o slide pertence
+  const blocoDoSlide = (i) => blocos.find((b) => i >= b.primeiroSlide && i <= b.ultimoSlide);
+
+  // numeração "fl." apenas para os slides de teoria, igual ao material impresso
+  let folha = 0;
+  slides.forEach((s) => {
+    if (s.dataset.aprof && s.dataset.tipo === "teoria") s.dataset.folha = s.dataset.aprof;
+    else if (s.dataset.aprof) return; // exercício opcional: identificado pelo rótulo
+    else if (s.dataset.tipo === "teoria") s.dataset.folha = doisDigitos(++folha);
+  });
+
+  // ---------------------------------------------------------------------
+  // Estado
+  // ---------------------------------------------------------------------
+  const estado = {
+    atual: 0,
+    inicioEm: null,     // timestamp de início do cronômetro
+    pausadoEm: null,    // timestamp da pausa, se pausado
+    aprofundamentos: true, // exibir slides de aprofundamento na navegação
+    remoto: null,       // plateia: { decorridoMs, rodando, recebidoEm }
+  };
+
+  // restaura slide atual e cronômetro salvos no navegador
+  function carregarEstado() {
+    if (!ehProfessor || ehPlateia) return;
+    try {
+      const salvo = JSON.parse(localStorage.getItem(CHAVE_ESTADO) ?? "null");
+      if (salvo) Object.assign(estado, { atual: salvo.atual ?? 0, inicioEm: salvo.inicioEm, pausadoEm: salvo.pausadoEm, aprofundamentos: salvo.aprofundamentos ?? true });
+    } catch { /* armazenamento indisponível: começa do zero */ }
+  }
+
+  // grava slide atual e cronômetro no navegador
+  function salvarEstado() {
+    if (!ehProfessor || ehPlateia) return;
+    try {
+      localStorage.setItem(CHAVE_ESTADO, JSON.stringify({ atual: estado.atual, inicioEm: estado.inicioEm, pausadoEm: estado.pausadoEm, aprofundamentos: estado.aprofundamentos }));
+    } catch { /* sem persistência */ }
+  }
+
+  // indica se o cronômetro já foi iniciado
+  const cronometroAtivo = () => (ehPlateia ? estado.remoto !== null : estado.inicioEm !== null);
+  // indica se o cronômetro está correndo (não pausado)
+  const rodando = () => (ehPlateia ? estado.remoto?.rodando : estado.inicioEm !== null && estado.pausadoEm === null);
+
+  // tempo de aula decorrido, em milissegundos
+  function decorridoMs() {
+    if (ehPlateia) {
+      if (!estado.remoto) return 0;
+      const extra = estado.remoto.rodando ? Date.now() - estado.remoto.recebidoEm : 0;
+      return estado.remoto.decorridoMs + extra;
+    }
+    if (estado.inicioEm === null) return 0;
+    return (estado.pausadoEm ?? Date.now()) - estado.inicioEm;
+  }
+
+  // ---------------------------------------------------------------------
+  // Cronômetro (professor)
+  // ---------------------------------------------------------------------
+  function alternarCronometro() {
+    const agora = Date.now();
+    if (estado.inicioEm === null) estado.inicioEm = agora;
+    else if (estado.pausadoEm === null) estado.pausadoEm = agora;
+    else {
+      estado.inicioEm += agora - estado.pausadoEm;
+      estado.pausadoEm = null;
+    }
+    salvarEstado();
+    atualizarTudo();
+  }
+
+  // zera o cronômetro após confirmação
+  function zerarCronometro() {
+    if (!confirm("Zerar o cronômetro da aula?")) return;
+    estado.inicioEm = null;
+    estado.pausadoEm = null;
+    salvarEstado();
+    atualizarTudo();
+  }
+
+  // ---------------------------------------------------------------------
+  // Navegação
+  // ---------------------------------------------------------------------
+  function irPara(indice) {
+    const novo = Math.min(Math.max(indice, 0), slides.length - 1);
+    estado.atual = novo;
+    slides.forEach((s, i) => s.classList.toggle("atual", i === novo));
+    salvarEstado();
+    atualizarNotas();
+    atualizarTudo();
+  }
+  // com os aprofundamentos desligados, as setas pulam esses slides
+  function vizinho(direcao) {
+    let i = estado.atual + direcao;
+    while (!estado.aprofundamentos && i > 0 && i < slides.length - 1 && ehAprof(i)) i += direcao;
+    return i;
+  }
+  // vai para o próximo slide
+  const avancar = () => irPara(vizinho(1));
+  // volta para o slide anterior
+  const voltar = () => irPara(vizinho(-1));
+
+  // liga ou desliga os slides de aprofundamento
+  function alternarAprofundamentos() {
+    estado.aprofundamentos = !estado.aprofundamentos;
+    salvarEstado();
+    atualizarNotas();
+    atualizarTudo();
+  }
+
+  // ---------------------------------------------------------------------
+  // Escala do slide
+  // ---------------------------------------------------------------------
+  // a largura do slide só muda quando a área do palco muda de fato,
+  // e a alteração fica para o próximo quadro, fora do ciclo do ResizeObserver
+  let larguraAtual = 0;
+  let quadroPendente = 0;
+  // ajusta a largura do slide ao espaço disponível
+  function ajustarEscala() {
+    const area = palco.getBoundingClientRect();
+    const margem = ehPlateia ? 0 : 24;
+    const largura = Math.floor(Math.max(Math.min(area.width - margem, (area.height - margem) * 16 / 9), 200));
+    if (largura === larguraAtual) return;
+    larguraAtual = largura;
+    document.documentElement.style.setProperty("--largura-slide", `${largura}px`);
+  }
+  // agenda o ajuste de escala para o próximo quadro
+  function agendarEscala() {
+    cancelAnimationFrame(quadroPendente);
+    quadroPendente = requestAnimationFrame(ajustarEscala);
+  }
+
+  // ---------------------------------------------------------------------
+  // Contadores dentro dos slides de prática e intervalo
+  // ---------------------------------------------------------------------
+  function atualizarContadores() {
+    const i = estado.atual;
+    const contador = slides[i].querySelector("[data-contador]");
+    if (!contador) return;
+
+    const inicio = inicioPlanejado[i];
+    const fim = fimPlanejado[i];
+    const ehIntervalo = slides[i].dataset.tipo === "intervalo";
+
+    if (ehExtra(i)) {
+      contador.textContent = duracaoSugerida(i) ? `Duração sugerida: ${duracaoSugerida(i)} min` : "";
+      contador.classList.remove("esgotado");
+      return;
+    }
+
+    if (!cronometroAtivo()) {
+      contador.textContent = `Duração: ${fim - inicio} min`;
+      contador.classList.remove("esgotado");
+      return;
+    }
+
+    const restanteMs = fim * 60000 - decorridoMs();
+    if (ehIntervalo && restanteMs > 0) {
+      const retorno = new Date(Date.now() + restanteMs);
+      contador.textContent = `Retorno às ${horaDoDia(retorno)}  (${formatarDuracao(restanteMs)})`;
+    } else {
+      contador.textContent = restanteMs > 0 ? `Restam ${formatarDuracao(restanteMs)}` : "Tempo esgotado";
+    }
+    contador.classList.toggle("esgotado", restanteMs <= 0);
+  }
+
+  // ---------------------------------------------------------------------
+  // Linha do tempo
+  // ---------------------------------------------------------------------
+  const trilha = document.querySelector(".trilha");
+  const posicao = document.querySelector(".posicao");
+  let marcadorSlide = null;
+  let marcadorDecorrido = null;
+
+  // cria os segmentos da linha do tempo, um por bloco
+  function montarTrilha() {
+    if (!trilha) return;
+    blocos.forEach((b) => {
+      const botao = document.createElement("button");
+      botao.type = "button";
+      botao.className = `segmento segmento--${b.tipo}`;
+      if (b.opcional) {
+        botao.textContent = "Complementares";
+        botao.title = `${b.nome}: opcionais, sem horário (tecla X)`;
+      } else {
+        botao.style.width = `${((b.fim - b.inicio) / DURACAO_AULA_MIN) * 100}%`;
+        botao.textContent = `${b.nome}  ${formatarHoraAula(b.inicio)}`;
+        botao.title = `${b.nome}: ${formatarHoraAula(b.inicio)} a ${formatarHoraAula(b.fim)}`;
+      }
+      botao.addEventListener("click", () => irPara(b.primeiroSlide));
+      b.elemento = botao;
+      // o bloco opcional fica fora da trilha proporcional, para não distorcer a escala de 3h20
+      if (b.opcional) trilha.after(botao);
+      else trilha.append(botao);
+    });
+    marcadorSlide = document.createElement("span");
+    marcadorSlide.className = "marcador";
+    trilha.append(marcadorSlide);
+    if (ehProfessor) {
+      marcadorDecorrido = document.createElement("span");
+      marcadorDecorrido.className = "marcador marcador--decorrido";
+      trilha.append(marcadorDecorrido);
+    }
+  }
+
+  // move os marcadores da linha do tempo
+  function atualizarTrilha() {
+    if (!trilha) return;
+    const i = estado.atual;
+    const bloco = blocoDoSlide(i);
+    blocos.forEach((b) => b.elemento.classList.toggle("ativo", b === bloco));
+    marcadorSlide.hidden = ehExtra(i);
+    marcadorSlide.style.left = `${(Math.min(inicioPlanejado[i], DURACAO_AULA_MIN) / DURACAO_AULA_MIN) * 100}%`;
+    if (marcadorDecorrido) {
+      const min = Math.min(decorridoMs() / 60000, DURACAO_AULA_MIN);
+      marcadorDecorrido.hidden = !cronometroAtivo();
+      marcadorDecorrido.style.left = `${(min / DURACAO_AULA_MIN) * 100}%`;
+      marcadorDecorrido.dataset.hora = formatarHoraAula(min);
+    }
+    const rotulo = slides[i].dataset.folha ? `fl. ${slides[i].dataset.folha}` : slides[i].dataset.rotulo;
+    const horario = ehExtra(i) ? "opcional" : formatarHoraAula(inicioPlanejado[i]);
+    posicao.textContent = `${i + 1}/${slides.length}  ${rotulo}  (${horario})`;
+  }
+
+  // ---------------------------------------------------------------------
+  // Painel do professor
+  // ---------------------------------------------------------------------
+  const painel = document.querySelector(".painel");
+  // busca um elemento dentro do painel do professor
+  const el = (seletor) => painel?.querySelector(seletor);
+
+  // atualiza relógio, situação e alertas do painel
+  function atualizarPainel() {
+    if (!painel || ehPlateia) return;
+    const i = estado.atual;
+    const decorridoMin = decorridoMs() / 60000;
+    const bloco = blocoDoSlide(i);
+
+    // relógio
+    el(".relogio__tempo").textContent = formatarRelogio(decorridoMs());
+    el("[data-acao='cronometro']").textContent = estado.inicioEm === null ? "Iniciar aula" : rodando() ? "Pausar" : "Retomar";
+
+    // situação em relação ao planejado
+    const situacao = el(".situacao");
+    if (ehExtra(i)) {
+      situacao.className = "situacao situacao--extra";
+      situacao.textContent = "Prática complementar: use o tempo que sobrou";
+    } else if (!cronometroAtivo()) {
+      situacao.className = "situacao";
+      situacao.textContent = "Cronômetro parado. Tecla T para iniciar.";
+    } else if (decorridoMin < inicioPlanejado[i] - TOLERANCIA_MIN) {
+      situacao.className = "situacao situacao--adiantado";
+      situacao.textContent = `Adiantado ${Math.round(inicioPlanejado[i] - decorridoMin)} min`;
+    } else if (decorridoMin > fimPlanejado[i] + TOLERANCIA_MIN) {
+      situacao.className = "situacao situacao--atrasado";
+      situacao.textContent = `Atrasado ${Math.round(decorridoMin - fimPlanejado[i])} min`;
+    } else {
+      situacao.className = "situacao situacao--ok";
+      situacao.textContent = "No horário";
+    }
+
+    // trecho atual
+    const restanteTrecho = (fimPlanejado[i] - decorridoMin) * 60000;
+    if (ehExtra(i)) {
+      const restanteAula = (DURACAO_AULA_MIN - decorridoMin) * 60000;
+      el(".bloco-info").innerHTML = `<strong>${bloco.nome}</strong>, opcionais` +
+        (duracaoSugerida(i) ? `<br>Duração sugerida: ${duracaoSugerida(i)} min` : "") +
+        (cronometroAtivo() ? `<br>Tempo de aula restante: ${restanteAula > 0 ? formatarDuracao(restanteAula) : "esgotado"}` : "");
+      el(".alerta").className = "alerta";
+      el(".alerta").textContent = "";
+      return;
+    }
+    el(".bloco-info").innerHTML =
+      `<strong>${bloco.nome}</strong>, ${formatarHoraAula(bloco.inicio)} a ${formatarHoraAula(bloco.fim)}<br>` +
+      `Este slide: ${formatarHoraAula(inicioPlanejado[i])} a ${formatarHoraAula(fimPlanejado[i])}` +
+      (cronometroAtivo() ? ` (${restanteTrecho >= 0 ? "restam " + formatarDuracao(restanteTrecho) : "passou " + formatarDuracao(-restanteTrecho)})` : "");
+
+    if (ehAprof(i)) {
+      el(".bloco-info").innerHTML = `<strong>${bloco.nome}</strong>, aprofundamento opcional<br>` +
+        "Sem tempo planejado: use se estiver adiantado. Tecla O liga e desliga os aprofundamentos.";
+    }
+
+    // alerta do próximo marco (mudança de bloco)
+    const alerta = el(".alerta");
+    const proximoBloco = blocos[blocos.indexOf(bloco) + 1];
+    alerta.className = "alerta";
+    alerta.textContent = "";
+    if (proximoBloco && !proximoBloco.opcional && cronometroAtivo()) {
+      const faltam = proximoBloco.inicio - decorridoMin;
+      const acao = proximoBloco.tipo === "pratica" ? "chamar a" : proximoBloco.tipo === "intervalo" ? "liberar o" : "retomar a";
+      if (faltam <= 0) {
+        alerta.className = "alerta alerta--agora";
+        alerta.textContent = `Hora de ${acao} ${proximoBloco.nome} (planejado ${formatarHoraAula(proximoBloco.inicio)}). A tecla B leva direto.`;
+      } else if (faltam <= AVISO_ANTECIPADO_MIN) {
+        alerta.className = "alerta alerta--breve";
+        alerta.textContent = `Em ${Math.ceil(faltam)} min: ${proximoBloco.nome}. Comece a fechar o assunto.`;
+      }
+    }
+    if (!alerta.textContent && ehAprof(i) && cronometroAtivo() && decorridoMin > inicioPlanejado[i] + TOLERANCIA_MIN) {
+      alerta.className = "alerta alerta--breve";
+      alerta.textContent = "Você está atrasado em relação ao roteiro. Considere pular os aprofundamentos (tecla O).";
+    }
+
+  }
+
+  // notas e próximo slide mudam só na troca de slide (preserva a rolagem das notas)
+  function atualizarNotas() {
+    if (!painel || ehPlateia) return;
+    const i = estado.atual;
+    const notas = slides[i].querySelector(".notas");
+    const areaNotas = el(".painel__notas");
+    areaNotas.innerHTML = notas ? notas.innerHTML : "<p>Sem notas para este slide.</p>";
+    areaNotas.scrollTop = 0;
+
+    const prox = slides[i + 1];
+    el(".painel__proximo").innerHTML = prox
+      ? `Próximo: <strong>${prox.dataset.folha ? "fl. " + prox.dataset.folha + " " : ""}${tituloDo(prox) || prox.dataset.rotulo}</strong> (${ehExtra(i + 1) ? "opcional" : formatarHoraAula(inicioPlanejado[i + 1])})`
+      : "Último slide.";
+    el(".painel__proximo").innerHTML += ` <br>Aprofundamentos: <strong>${estado.aprofundamentos ? "ligados" : "desligados"}</strong> (tecla O)`;
+  }
+
+  // pula para o primeiro slide do próximo bloco
+  function irParaProximoBloco() {
+    const bloco = blocoDoSlide(estado.atual);
+    const proximo = blocos[blocos.indexOf(bloco) + 1];
+    if (proximo) irPara(proximo.primeiroSlide);
+  }
+
+  // ---------------------------------------------------------------------
+  // Tela da plateia (segunda janela no projetor)
+  // ---------------------------------------------------------------------
+  let janelaPlateia = null;
+
+  // abre a janela da plateia para o projetor
+  function abrirPlateia() {
+    const url = `${location.pathname}?plateia`;
+    janelaPlateia = window.open(url, `plateia-${corpo.dataset.aula}`, "popup");
+    setTimeout(enviarParaPlateia, 800);
+  }
+
+  // envia o estado atual para a janela da plateia
+  function enviarParaPlateia() {
+    if (!janelaPlateia || janelaPlateia.closed) return;
+    janelaPlateia.postMessage({ origem: CHAVE_ESTADO, atual: estado.atual, decorridoMs: decorridoMs(), rodando: rodando(), ativo: cronometroAtivo() }, "*");
+  }
+
+  window.addEventListener("message", (evento) => {
+    const dados = evento.data;
+    if (!dados || dados.origem !== CHAVE_ESTADO) return;
+    if (ehPlateia && "atual" in dados) {
+      estado.remoto = dados.ativo ? { decorridoMs: dados.decorridoMs, rodando: dados.rodando, recebidoEm: Date.now() } : null;
+      if (dados.atual !== estado.atual) irPara(dados.atual);
+      else atualizarTudo();
+    } else if (!ehPlateia && dados.navegar) {
+      dados.navegar > 0 ? avancar() : voltar();
+    }
+  });
+
+  // na plateia, teclas e cliques devolvem a navegação ao professor
+  function navegarPelaPlateia(direcao) {
+    if (window.opener) window.opener.postMessage({ origem: CHAVE_ESTADO, navegar: direcao }, "*");
+    else direcao > 0 ? avancar() : voltar();
+  }
+
+  // ---------------------------------------------------------------------
+  // Índice e ajuda
+  // ---------------------------------------------------------------------
+  const indice = document.querySelector(".sobreposicao--indice");
+  const ajuda = document.querySelector(".sobreposicao--ajuda");
+
+  // monta o índice com horários planejados
+  function montarIndice() {
+    const lista = indice.querySelector(".indice");
+    slides.forEach((s, i) => {
+      const item = document.createElement("li");
+      const botao = document.createElement("button");
+      botao.type = "button";
+      const cor = getComputedStyle(document.documentElement).getPropertyValue(`--cor-${s.dataset.tipo}`);
+      const titulo = tituloDo(s);
+      const nome = s.dataset.folha
+        ? `fl. ${s.dataset.folha}  ${titulo}`
+        : titulo && titulo !== s.dataset.rotulo ? `${s.dataset.rotulo}: ${titulo}` : s.dataset.rotulo;
+      botao.innerHTML = `<span class="indice__hora">${formatarHoraAula(inicioPlanejado[i])}</span><span class="indice__cor" style="background:${cor}"></span><span></span>`;
+      botao.lastElementChild.textContent = nome;
+      botao.addEventListener("click", () => { fecharSobreposicoes(); irPara(i); });
+      item.append(botao);
+      lista.append(item);
+    });
+  }
+
+  // abre ou fecha uma sobreposição (índice ou ajuda)
+  function alternar(sobreposicao) {
+    const abrir = !sobreposicao.classList.contains("aberta");
+    fecharSobreposicoes();
+    sobreposicao.classList.toggle("aberta", abrir);
+    if (abrir && sobreposicao === indice) {
+      [...indice.querySelectorAll(".indice li")].forEach((li, i) => li.classList.toggle("atual", i === estado.atual));
+      indice.querySelector(".indice .atual button")?.focus();
+    }
+  }
+  // fecha índice e ajuda
+  function fecharSobreposicoes() {
+    document.querySelectorAll(".sobreposicao").forEach((s) => s.classList.remove("aberta"));
+  }
+
+  // ---------------------------------------------------------------------
+  // Copiar pedidos e documentos
+  // ---------------------------------------------------------------------
+  function montarBotoesCopiar() {
+    palco.querySelectorAll(".prompt, .documento").forEach((bloco) => {
+      const invólucro = document.createElement("div");
+      invólucro.className = "copiavel";
+      bloco.replaceWith(invólucro);
+      invólucro.append(bloco);
+      const botao = document.createElement("button");
+      botao.type = "button";
+      botao.className = "copiar";
+      botao.textContent = "Copiar";
+      botao.addEventListener("click", async (evento) => {
+        evento.stopPropagation();
+        const texto = bloco.innerText.trim();
+        try {
+          await navigator.clipboard.writeText(texto);
+        } catch {
+          const area = document.createElement("textarea");
+          area.value = texto;
+          document.body.append(area);
+          area.select();
+          document.execCommand("copy");
+          area.remove();
+        }
+        botao.textContent = "Copiado";
+        setTimeout(() => { botao.textContent = "Copiar"; }, 1500);
+      });
+      invólucro.append(botao);
+    });
+  }
+
+  // ---------------------------------------------------------------------
+  // Teclado e controles
+  // ---------------------------------------------------------------------
+  function telaCheia() {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen?.();
+  }
+
+  document.addEventListener("keydown", (evento) => {
+    if (evento.ctrlKey || evento.metaKey || evento.altKey) return;
+    const tecla = evento.key;
+    const navegar = ehPlateia ? navegarPelaPlateia : (d) => (d > 0 ? avancar() : voltar());
+
+    if (["ArrowRight", "PageDown", " ", "Enter"].includes(tecla)) { evento.preventDefault(); navegar(1); }
+    else if (["ArrowLeft", "PageUp", "Backspace"].includes(tecla)) { evento.preventDefault(); navegar(-1); }
+    else if (tecla === "Home" && !ehPlateia) irPara(0);
+    else if (tecla === "End" && !ehPlateia) irPara(slides.length - 1);
+    else if (tecla === "f" || tecla === "F") telaCheia();
+    else if ((tecla === "g" || tecla === "G") && !ehPlateia) alternar(indice);
+    else if (tecla === "?" && !ehPlateia) alternar(ajuda);
+    else if (tecla === "Escape") fecharSobreposicoes();
+    else if ((tecla === "o" || tecla === "O") && !ehPlateia) alternarAprofundamentos();
+    else if (ehProfessor && !ehPlateia) {
+      if (tecla === "t" || tecla === "T") alternarCronometro();
+      else if (tecla === "b" || tecla === "B") irParaProximoBloco();
+      else if ((tecla === "x" || tecla === "X") && primeiroExtra >= 0) irPara(primeiroExtra);
+      else if (tecla === "a" || tecla === "A") abrirPlateia();
+    }
+  });
+
+  document.querySelectorAll("[data-acao]").forEach((botao) => {
+    const acoes = {
+      anterior: voltar,
+      proximo: avancar,
+      cronometro: alternarCronometro,
+      zerar: zerarCronometro,
+      plateia: abrirPlateia,
+      indice: () => alternar(indice),
+      ajuda: () => alternar(ajuda),
+      "tela-cheia": telaCheia,
+      "proximo-bloco": irParaProximoBloco,
+      fechar: fecharSobreposicoes,
+    };
+    botao.addEventListener("click", () => acoes[botao.dataset.acao]?.());
+  });
+
+  if (ehPlateia) palco.addEventListener("click", () => navegarPelaPlateia(1));
+  if (ehProjecao) palco.addEventListener("click", avancar);
+
+  // ---------------------------------------------------------------------
+  // Ciclo de atualização
+  // ---------------------------------------------------------------------
+  function atualizarTudo() {
+    atualizarContadores();
+    atualizarTrilha();
+    atualizarPainel();
+    enviarParaPlateia();
+  }
+
+  carregarEstado();
+  montarBotoesCopiar();
+  montarTrilha();
+  montarIndice();
+  ajustarEscala();
+  new ResizeObserver(agendarEscala).observe(palco);
+  irPara(estado.atual);
+  setInterval(() => {
+    atualizarContadores();
+    atualizarTrilha();
+    atualizarPainel();
+    if (ehProfessor && !ehPlateia) enviarParaPlateia();
+  }, 1000);
+})();
+
+</script>
+
+
+<div id="pixie-tts-widget-host"><template shadowrootmode="open">
+      <style>
+        :host {
+          position: fixed;
+          bottom: 24px;
+          right: 24px;
+          z-index: 2147483647;
+          font-family: 'Roboto', 'Inter', sans-serif;
+          user-select: none;
+          opacity: 0;
+          pointer-events: none;
+          transform: translateY(20px);
+          transition: opacity 0.3s cubic-bezier(0.2, 0, 0, 1), transform 0.3s cubic-bezier(0.2, 0, 0, 1);
+        }
+
+        :host(.visible) {
+          opacity: 1;
+          pointer-events: auto;
+          transform: translateY(0);
+        }
+
+        .widget-container {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          background-color: #fdfcff;
+          border-radius: 9999px;
+          padding: 8px 12px;
+          box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1), 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+          border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        @media (prefers-color-scheme: dark) {
+          .widget-container {
+            background-color: #1a1c1e;
+            border-color: rgba(255, 255, 255, 0.1);
+          }
+        }
+
+        .md-icon-btn {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: 40px;
+          height: 40px;
+          border-radius: 50%;
+          border: none;
+          background: transparent;
+          color: #44474e;
+          cursor: pointer;
+          position: relative;
+          overflow: hidden;
+          transition: background-color 0.2s, color 0.2s, transform 0.2s;
+        }
+
+        @media (prefers-color-scheme: dark) {
+          .md-icon-btn { color: #c4c6d0; }
+        }
+
+        .md-icon-btn:hover { background-color: rgba(68, 71, 78, 0.08); }
+        @media (prefers-color-scheme: dark) { .md-icon-btn:hover { background-color: rgba(196, 198, 208, 0.08); } }
+        .md-icon-btn:active { background-color: rgba(68, 71, 78, 0.12); transform: scale(0.95); }
+
+        .md-icon-btn.primary {
+          background-color: #005ac1;
+          color: #ffffff;
+          width: 48px;
+          height: 48px;
+          box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .md-icon-btn.primary:hover { background-color: #004b9e; box-shadow: 0 2px 6px rgba(0,0,0,0.25); }
+        .md-icon-btn.primary:active { background-color: #003a7a; }
+
+        @media (prefers-color-scheme: dark) {
+          .md-icon-btn.primary { background-color: #aec6ff; color: #002e69; }
+          .md-icon-btn.primary:hover { background-color: #d8e2ff; }
+        }
+
+        svg { width: 24px; height: 24px; fill: currentColor; }
+        .primary svg { width: 28px; height: 28px; }
+
+        .divider {
+          width: 1px;
+          height: 24px;
+          background-color: rgba(0, 0, 0, 0.12);
+          margin: 0 4px;
+        }
+
+        @media (prefers-color-scheme: dark) {
+          .divider { background-color: rgba(255, 255, 255, 0.12); }
+        }
+
+        .md-icon-btn::after {
+          content: '';
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          width: 100%;
+          height: 100%;
+          background-color: currentColor;
+          border-radius: 50%;
+          transform: translate(-50%, -50%) scale(0);
+          opacity: 0;
+          pointer-events: none;
+          transition: transform 0.3s, opacity 0.3s;
+        }
+
+        .md-icon-btn:active::after {
+          transform: translate(-50%, -50%) scale(1.5);
+          opacity: 0.12;
+          transition: 0s;
+        }
+      </style>
+
+      <div class="widget-container">
+        <button class="md-icon-btn" id="prev-btn" aria-label="Previous Sentence" title="Previous Sentence">
+          <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24"><path d="M220-240v-480h80v480h-80Zm520 0L380-480l360-240v480Zm-80-240Zm0 114v-228L489-480l171 114Z"></path></svg>
+        </button>
+        <button class="md-icon-btn primary" id="play-pause-btn" aria-label="Play" title="Play/Pause">
+          <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24"><path d="M320-200v-560l440 280-440 280Zm80-280Zm0 134 210-134-210-134v268Z"></path></svg>
+        </button>
+        <button class="md-icon-btn" id="next-btn" aria-label="Next Sentence" title="Next Sentence">
+          <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24"><path d="M660-240v-480h80v480h-80Zm-440 0v-480l360 240-360 240Zm80-240Zm0 114 171-114-171-114v228Z"></path></svg>
+        </button>
+        <div class="divider"></div>
+        <button class="md-icon-btn" id="stop-btn" aria-label="Stop" title="Stop">
+          <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24"><path d="M320-320h320v-320H320v320ZM200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm0-80h560v-560H200v560Zm0-560v560-560Z"></path></svg>
+        </button>
+      </div>
+    </template></div><div class="pixie-reader-highlighter-toolbar" style="display: none;"><div class="pixie-reader-highlight-button" style="display: none;"><img src="chrome-extension://oihhpemnlfdlkdhbiajjjkbbojdojchj/assets/ui/extra_accessibility_tools/highlighter_icon.svg" alt="Highlight"></div><div class="pixie-reader-highlight-delete-button" style="display: none;"><img src="chrome-extension://oihhpemnlfdlkdhbiajjjkbbojdojchj/assets/ui/extra_accessibility_tools/trash_icon.svg" width="20" height="20" alt="Delete"></div><div class="pixie-reader-color-options-container" style="display: none;"><div class="pixie-reader-color-option" data-color-value="#ff0000" data-color-name="highlight-ff0000" style="background-color: rgb(255, 0, 0);"></div><div class="pixie-reader-color-option" data-color-value="#ff8000" data-color-name="highlight-ff8000" style="background-color: rgb(255, 128, 0);"></div><div class="pixie-reader-color-option" data-color-value="#ffff00" data-color-name="highlight-ffff00" style="background-color: rgb(255, 255, 0);"></div><div class="pixie-reader-color-option" data-color-value="#00ff00" data-color-name="highlight-00ff00" style="background-color: rgb(0, 255, 0);"></div><div class="pixie-reader-color-option" data-color-value="#00ffff" data-color-name="highlight-00ffff" style="background-color: rgb(0, 255, 255);"></div><div class="pixie-reader-color-option" data-color-value="#0080ff" data-color-name="highlight-0080ff" style="background-color: rgb(0, 128, 255);"></div><div class="pixie-reader-color-option" data-color-value="#8000ff" data-color-name="highlight-8000ff" style="background-color: rgb(128, 0, 255);"></div><div class="pixie-reader-color-option" data-color-value="#ff00ff" data-color-name="highlight-ff00ff" style="background-color: rgb(255, 0, 255);"></div><div class="pixie-reader-color-option" data-color-value="#000000" data-color-name="highlight-000000" style="background-color: rgb(0, 0, 0);"></div><div class="pixie-reader-color-option" data-color-value="#ffffff" data-color-name="highlight-ffffff" style="background-color: rgb(255, 255, 255);"></div></div></div></body></html>
