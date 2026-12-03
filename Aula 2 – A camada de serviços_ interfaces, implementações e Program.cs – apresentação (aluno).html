@@ -1,0 +1,3168 @@
+<!DOCTYPE html>
+<!-- saved from url=(0098)https://salaonline.ceub.br/pluginfile.php/338303/mod_resource/content/3/aula2_camada_servicos.html -->
+<html lang="pt-BR" style="--largura-slide: 1463px; --tts-highlight-color: #ffff0066; --tts-underline-color: #ff4000fe;"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 2 – A camada de serviços: interfaces, implementações e Program.cs – apresentação (aluno)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="./Aula 2 – A camada de serviços_ interfaces, implementações e Program.cs – apresentação (aluno)_files/css2" rel="stylesheet">
+<style>
+/* =========================================================
+   Tokens base (sobrescritos no fim da folha)
+   ========================================================= */
+:root {
+  --preto: #070707;
+  --grafite: #181818;
+  --ouro: #BEA55A;
+  --ouro-escuro: #7D6A2F;
+  --ouro-claro: #F4EEDC;
+  --vermelho: #E3261C;
+  --vermelho-claro: #FDE9E7;
+  --verde: #0F9D4B;
+  --verde-claro: #E2F6EA;
+  --cinza: #5E5E5E;
+  --linha: #D9D9D9;
+  --papel: #FFFFFF;
+  --realce: #F4F4F4;
+  --fundo-tela: #2B2B2B;
+
+  --brasao: none;
+  --logotipo: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NjAgNjQiPgo8dGV4dCB4PSIwIiB5PSI0NiIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLCBtb25vc3BhY2UiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iNDQiIGZpbGw9IiMyOUI2RjYiPnsgfTwvdGV4dD4KPHRleHQgeD0iOTIiIHk9IjQ0IiBmb250LWZhbWlseT0iU2Vnb2UgVUksIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjM0IiBmaWxsPSIjRkZGRkZGIj5QZXJzaXN0w6puY2lhIGRlIERhZG9zPHRzcGFuIGZvbnQtd2VpZ2h0PSI0MDAiIGZvbnQtc2l6ZT0iMzAiIGZpbGw9IiM5RkIzQzgiPiDCtyAuTkVUPC90c3Bhbj48L3RleHQ+Cjwvc3ZnPg==");
+  --nome-aula: "Aula";
+
+  --titulo: "Roboto Condensed", Bahnschrift, "Arial Narrow", "Segoe UI", Arial, sans-serif;
+  --texto: Roboto, "Segoe UI", Calibri, Arial, sans-serif;
+  --mono: Consolas, "Cascadia Mono", "Courier New", monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fundo-tela);
+  color: var(--grafite);
+  font-family: var(--texto);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  counter-reset: folha;
+}
+
+main {
+  max-width: 1100px;
+  margin: 0 auto 4rem;
+  padding: 0 1rem;
+  display: grid;
+  gap: 2.5rem;
+}
+
+.aviso-tela {
+  max-width: 1100px;
+  margin: 1.5rem auto;
+  padding: 1rem 1.3rem;
+  background: var(--papel);
+  border-left: 6px solid var(--ouro);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.pagina { display: grid; }
+
+/* =========================================================
+   Slide 16:9 – medidas em cqw
+   ========================================================= */
+.slide {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  container-type: inline-size;
+  background: var(--papel);
+  overflow: hidden;
+  counter-increment: folha;
+}
+
+/* barra superior: faixa escura com filete de destaque */
+.slide::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 5.4cqw;
+  background: var(--logotipo) 3.5cqw center / auto 4.2cqw no-repeat, var(--preto);
+  border-bottom: 0.45cqw solid var(--ouro);
+}
+
+.slide::after {
+  content: var(--nome-aula) "   fl. " counter(folha, decimal-leading-zero);
+  white-space: pre;
+  position: absolute;
+  right: 4cqw;
+  bottom: 2.2cqw;
+  font-family: var(--titulo);
+  font-size: 1.5cqw;
+  color: var(--cinza);
+}
+
+.slide__corpo {
+  position: absolute;
+  inset: 0;
+  padding: 8.2cqw 5cqw 5cqw 5.5cqw;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6cqw;
+}
+
+
+.slide h1,
+.slide h2 {
+  margin: 0;
+  font-family: var(--titulo);
+  font-weight: 700;
+  color: var(--preto);
+  line-height: 1.08;
+  max-width: 92%;
+}
+.slide h1 { font-size: 6.4cqw; }
+.slide h2 { font-size: 4.4cqw; }
+
+/* barra de destaque sob o título */
+.slide h2::after {
+  content: "";
+  display: block;
+  width: 12cqw;
+  height: 0.8cqw;
+  margin-top: 1cqw;
+  background: var(--ouro);
+}
+
+.slide h3 {
+  margin: 0 0 0.8cqw;
+  font-family: var(--titulo);
+  font-size: 2.8cqw;
+  color: var(--preto);
+}
+
+.slide p,
+.slide li {
+  margin: 0;
+  font-size: 2.55cqw;
+  line-height: 1.35;
+}
+.slide ul,
+.slide ol {
+  margin: 0;
+  padding-left: 3cqw;
+  display: grid;
+  gap: 0.9cqw;
+}
+.slide li::marker { color: var(--ouro-escuro); font-weight: 700; }
+
+.slide .lead { font-size: 2.9cqw; max-width: 85%; }
+.slide .nota-fonte { font-size: 1.8cqw; color: var(--cinza); }
+
+/* ---------- capa e divisor ---------- */
+.slide--capa,
+.slide--divisor { background: var(--preto); color: #fff; }
+.slide--capa::before,
+.slide--divisor::before {
+  inset: auto 0 0 0;
+  height: 1cqw;
+  background: var(--ouro);
+  border: 0;
+}
+.slide--capa::after,
+.slide--divisor::after { color: rgba(255, 255, 255, 0.6); }
+.slide--capa h1,
+.slide--capa h2,
+.slide--divisor h2 { color: #fff; }
+.slide--capa .slide__corpo,
+.slide--divisor .slide__corpo { justify-content: center; }
+.slide--capa .slide__corpo,
+.slide--divisor .slide__corpo { padding: 6cqw 7cqw 8cqw; justify-content: flex-end; }
+.slide--capa .slide__corpo::before,
+.slide--divisor .slide__corpo::before {
+  content: "";
+  position: absolute;
+  top: 5cqw;
+  left: 7cqw;
+  width: 34cqw;
+  height: 11cqw;
+  background: var(--logotipo) left center / contain no-repeat;
+}
+.slide--divisor .slide__corpo::before { width: 24cqw; height: 8cqw; }
+.slide--capa h1 { max-width: 80%; font-size: 5.2cqw; }
+.slide--capa .lead,
+.slide--divisor .lead { color: rgba(255, 255, 255, 0.88); max-width: 70%; }
+.slide--capa h1::after,
+.slide--divisor h2::after {
+  content: "";
+  display: block;
+  width: 14cqw;
+  height: 0.9cqw;
+  margin-top: 1.6cqw;
+  background: var(--ouro);
+}
+.slide--divisor h2 { font-size: 5.6cqw; }
+.slide--divisor .bloco-numero {
+  font-family: var(--titulo);
+  font-size: 2.8cqw;
+  color: var(--ouro);
+}
+
+/* ---------- imagens nos slides ----------
+   .figura            ocupa a largura toda e o espaço vertical que sobrar
+   .figura--inteira   mostra a imagem sem cortar (infográficos, prints)
+   .lado-a-lado       texto à esquerda, figura à direita
+   A imagem entra por img src apontando para a pasta imagens da aula; o montador embute o arquivo. */
+.figura {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8cqw;
+}
+.figura img {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 0.6cqw;
+}
+.figura--inteira img { object-fit: contain; object-position: left top; }
+.figura figcaption { font-size: 1.6cqw; color: var(--cinza); }
+
+.lado-a-lado {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3cqw;
+}
+.lado-a-lado > div { display: flex; flex-direction: column; gap: 1.4cqw; }
+.lado-a-lado .figura img { height: 100%; }
+
+.visualmente-oculto {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* slide com mais conteúdo: tipografia um degrau menor */
+.slide--denso p,
+.slide--denso li { font-size: 2.2cqw; }
+.slide--denso h3 { font-size: 2.45cqw; }
+.slide--denso .slide__corpo { gap: 1.3cqw; }
+
+/* ---------- componentes ---------- */
+/* aprofundamentos e verificações: rótulo "fl. NN-A", sem alterar a numeração das folhas */
+.slide[data-aprof] { counter-increment: none; }
+.slide[data-aprof]::after { content: var(--nome-aula) "   fl. " attr(data-aprof); }
+
+/* etiquetas (também no material impresso) */
+.etiquetas { display: flex; gap: 1cqw; flex-wrap: wrap; }
+.etiqueta {
+  padding: 0.35cqw 1.3cqw;
+  border-radius: 10cqw;
+  background: var(--realce);
+  font-family: var(--titulo);
+  font-size: 1.7cqw;
+  font-weight: 700;
+}
+.etiqueta.etiqueta--aprof { background: var(--ouro); color: var(--preto); }
+.etiqueta.etiqueta--verificacao { background: var(--preto); color: var(--ouro); }
+
+/* vínculos: nó, aresta, nó; a variação --falso risca a relação não comprovada */
+.vinculos { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6cqw 2.4cqw; margin-top: 0.6cqw; }
+.vinculo {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.8cqw;
+  font-size: 2.1cqw;
+}
+.vinculo .no {
+  padding: 0.5cqw 1.1cqw;
+  border-radius: 0.6cqw;
+  background: var(--preto);
+  color: #fff;
+  font-family: var(--titulo);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.vinculo .aresta {
+  position: relative;
+  padding-bottom: 0.4cqw;
+  border-bottom: 0.35cqw solid var(--verde);
+  text-align: center;
+  color: var(--verde);
+  font-weight: 700;
+}
+.vinculo--falso .aresta {
+  border-bottom-style: dashed;
+  border-bottom-color: var(--vermelho);
+  color: var(--vermelho);
+  text-decoration: line-through;
+}
+
+/* grade de 3 colunas com rótulos curtos */
+.grade-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8cqw; }
+.grade-4 { grid-template-columns: repeat(4, 1fr); }
+.grade-5 { grid-template-columns: repeat(5, 1fr); }
+.slide .grade-3 p {
+  padding: 0.9cqw 1.3cqw;
+  background: var(--ouro-claro);
+  border-left: 0.8cqw solid var(--ouro);
+  font-family: var(--titulo);
+  font-weight: 700;
+}
+
+.colunas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.6cqw;
+  align-items: start;
+}
+
+.quadro {
+  padding: 1.6cqw 2.2cqw;
+  background: var(--realce);
+  border-left: 1cqw solid var(--grafite);
+}
+.quadro--ouro { background: var(--ouro-claro); border-left-color: var(--ouro); }
+.quadro--risco { background: var(--vermelho-claro); border-left-color: var(--vermelho); }
+.quadro--risco h3 { color: var(--vermelho); }
+.quadro--ok { background: var(--verde-claro); border-left-color: var(--verde); }
+.quadro--ok h3 { color: var(--verde); }
+
+.carimbo {
+  align-self: flex-start;
+  display: inline-block;
+  padding: 0.7cqw 2.4cqw;
+  border: 0.5cqw solid currentColor;
+  border-radius: 0.8cqw;
+  color: var(--vermelho);
+  font-family: var(--titulo);
+  font-weight: 700;
+  font-size: 3.4cqw;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transform: rotate(-4deg);
+}
+.carimbo--verde { color: var(--verde); }
+.carimbo--ouro { color: var(--ouro); }
+
+.prompt {
+  margin: 0;
+  padding: 1.4cqw 1.8cqw;
+  background: var(--grafite);
+  color: #fff;
+  border-left: 0.8cqw solid var(--ouro);
+  font-family: var(--mono);
+  font-size: 2.05cqw;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 2.2cqw;
+}
+.tabela th,
+.tabela td {
+  padding: 0.85cqw 1.3cqw;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 0.15cqw solid var(--linha);
+}
+.tabela th {
+  background: var(--preto);
+  color: var(--ouro);
+  font-family: var(--titulo);
+  font-weight: 700;
+  border-bottom: 0;
+}
+.tabela td:first-child { font-weight: 700; }
+.tabela--compacta { font-size: 2cqw; }
+.tabela--compacta th,
+.tabela--compacta td { padding: 0.55cqw 1.1cqw; }
+.tabela--compacta td:first-child { white-space: nowrap; }
+.tabela tbody tr:nth-child(even) td { background: var(--realce); }
+
+/* barras da próxima palavra: largura vem de --p */
+.barras { list-style: none; padding: 0; gap: 1cqw; }
+.barras li {
+  display: grid;
+  grid-template-columns: 25cqw 1fr;
+  align-items: center;
+  gap: 1.5cqw;
+}
+.barras span {
+  display: block;
+  height: 2.4cqw;
+  width: var(--p);
+  background: var(--ouro);
+}
+.barras li:first-child span { background: var(--preto); }
+
+.frase-lacuna {
+  font-family: var(--titulo);
+  font-size: 3.2cqw;
+}
+.frase-lacuna mark {
+  background: var(--ouro);
+  color: var(--preto);
+  padding: 0 3cqw;
+}
+
+/* degraus: do conceito mais amplo ao mais específico */
+.degraus { list-style: none; padding: 0; gap: 0.7cqw; }
+.degraus li {
+  padding: 0.7cqw 1.6cqw;
+  font-size: 2.25cqw;
+  border-left: 0.9cqw solid var(--ouro);
+  background: var(--realce);
+}
+.degraus li:nth-child(2) { margin-left: 4cqw; }
+.degraus li:nth-child(3) { margin-left: 8cqw; }
+.degraus li:nth-child(4) { margin-left: 12cqw; background: var(--preto); color: #fff; }
+.degraus strong { font-family: var(--titulo); }
+
+.regras { list-style: none; padding: 0; gap: 1.3cqw; counter-reset: regra; }
+.regras li {
+  counter-increment: regra;
+  display: grid;
+  grid-template-columns: 5.5cqw 1fr;
+  align-items: center;
+  font-size: 2.9cqw;
+}
+.regras li::before {
+  content: counter(regra);
+  display: grid;
+  place-items: center;
+  width: 4.2cqw;
+  height: 4.2cqw;
+  border-radius: 50%;
+  background: var(--preto);
+  color: var(--ouro);
+  font-family: var(--titulo);
+  font-weight: 700;
+  font-size: 2.6cqw;
+}
+
+/* =========================================================
+   Notas do professor
+   ========================================================= */
+.notas {
+  background: var(--papel);
+  padding: 1.3rem 1.6rem 1.5rem;
+  border-top: 6px solid var(--ouro);
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+.notas h4 {
+  margin: 1rem 0 0.35rem;
+  font-family: var(--titulo);
+  font-size: 1.15rem;
+  color: var(--preto);
+}
+.notas h4:first-of-type { margin-top: 0.4rem; }
+.notas p { margin: 0 0 0.5rem; }
+.notas ul,
+.notas ol { margin: 0; padding-left: 1.3rem; }
+.notas li { margin-bottom: 0.3rem; }
+.notas__tempo {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  background: var(--preto);
+  color: var(--ouro);
+  font-family: var(--titulo);
+}
+.fala { border-left: 4px solid var(--ouro); padding-left: 0.9rem; }
+
+/* =========================================================
+   Folhas A4: preparação, práticas, material de estudo
+   ========================================================= */
+.folha-a4 {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 210mm);
+  background: var(--papel);
+  padding: 16mm 17mm;
+  font-size: 11.5pt;
+  line-height: 1.6;
+}
+.folha-a4::before {
+  content: "";
+  position: absolute;
+  top: 12mm;
+  right: 14mm;
+  width: 18mm;
+  height: 18mm;
+  background: var(--brasao) center / contain no-repeat;
+}
+.folha-a4 h2 {
+  margin: 0 0 0.3rem;
+  padding-right: 22mm;
+  font-family: var(--titulo);
+  font-size: 21pt;
+  line-height: 1.15;
+  color: var(--preto);
+}
+.folha-a4 h2::after {
+  content: "";
+  display: block;
+  width: 30mm;
+  height: 2mm;
+  margin-top: 2.5mm;
+  background: var(--ouro);
+}
+.folha-a4 h3 {
+  margin: 1.5rem 0 0.4rem;
+  font-family: var(--titulo);
+  font-size: 14.5pt;
+  color: var(--preto);
+}
+.folha-a4 h4 {
+  margin: 1rem 0 0.3rem;
+  font-family: var(--titulo);
+  font-size: 12pt;
+}
+.folha-a4 p { margin: 0 0 0.6rem; }
+.folha-a4 ul,
+.folha-a4 ol { margin: 0 0 0.7rem; padding-left: 1.4rem; }
+.folha-a4 li { margin-bottom: 0.3rem; }
+.folha-a4 .subtitulo { color: var(--cinza); margin-bottom: 1rem; }
+
+.folha-a4 .prompt {
+  font-size: 10pt;
+  padding: 0.6rem 0.8rem;
+  border-left-width: 4px;
+  margin: 0.4rem 0 0.8rem;
+}
+.folha-a4 .tabela { font-size: 10pt; margin: 0.4rem 0 0.9rem; }
+.folha-a4 .tabela th,
+.folha-a4 .tabela td { padding: 0.35rem 0.5rem; border-bottom-width: 1px; }
+.folha-a4 .tabela td:first-child { font-weight: 700; }
+
+.destaque {
+  margin: 0.6rem 0 1rem;
+  padding: 0.7rem 1rem;
+  background: var(--ouro-claro);
+  border-left: 5px solid var(--ouro);
+}
+.destaque > :last-child { margin-bottom: 0; }
+
+/* componentes de slide dentro das folhas A4 (práticas geradas a partir dos slides) */
+.folha-a4 .colunas { gap: 0.6rem; }
+.folha-a4 .colunas--3 { grid-template-columns: repeat(3, 1fr); }
+.folha-a4 .quadro { padding: 0.5rem 0.8rem; border-left-width: 4px; }
+.folha-a4 .quadro h3 { margin: 0; font-size: 11pt; }
+.folha-a4 .lead { font-size: 12pt; }
+.folha-a4 .etiqueta-folha { color: var(--cinza); font-style: italic; margin-bottom: 0.4rem; }
+
+.documento {
+  position: relative;
+  margin: 0.6rem 0 1rem;
+  padding: 0.9rem 1.1rem;
+  border: 1.5px solid var(--grafite);
+  font-size: 10.5pt;
+  line-height: 1.5;
+  overflow: hidden;
+}
+.documento::before {
+  content: "FICTÍCIO – USO DIDÁTICO";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-18deg);
+  font-family: var(--titulo);
+  font-weight: 700;
+  font-size: 32pt;
+  color: rgba(227, 38, 28, 0.1);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.documento__cabecalho { font-family: var(--titulo); font-weight: 700; margin-bottom: 0.5rem; }
+.documento p { margin: 0 0 0.4rem; }
+.post { border-top: 1px dashed var(--linha); padding-top: 0.45rem; margin-top: 0.45rem; }
+.post:first-of-type { border-top: 0; margin-top: 0; padding-top: 0; }
+.post__data { color: var(--cinza); font-size: 9pt; }
+
+.gabarito {
+  margin: 0.5rem 0 1rem;
+  padding: 0.8rem 1rem;
+  border-left: 5px solid var(--verde);
+  background: var(--verde-claro);
+}
+.gabarito > :last-child { margin-bottom: 0; }
+.gabarito--armadilha { border-left-color: var(--vermelho); background: var(--vermelho-claro); }
+
+.qa dt { font-weight: 700; margin-top: 0.7rem; }
+.qa dd { margin: 0.2rem 0 0; }
+
+.glossario dt {
+  font-family: var(--titulo);
+  font-weight: 700;
+  margin-top: 0.6rem;
+}
+.glossario dd { margin: 0.1rem 0 0; }
+
+.caixa-marcacao { list-style: none; padding-left: 0; }
+.caixa-marcacao li::before { content: "☐  "; }
+
+/* =========================================================
+   Impressão
+   – professor: A4 retrato (slide + notas)
+   – aluno: página 16:9 por slide; folhas em A4
+   ========================================================= */
+@page { size: A4 portrait; margin: 12mm; }
+@page apresentacao { size: 13.333in 7.5in; margin: 0; }
+
+@media print {
+  body { background: #fff; }
+  .aviso-tela { display: none; }
+  main { display: block; max-width: none; margin: 0; padding: 0; }
+
+  .versao-aluno .slide {
+    page: apresentacao;
+    width: 13.333in;
+    height: 7.5in;
+    aspect-ratio: auto;
+    break-after: page;
+  }
+
+  .versao-professor .pagina { break-after: page; }
+  .versao-professor .slide { outline: 0.3mm solid var(--linha); }
+  .versao-professor .notas { padding: 4mm 0 0; font-size: 11pt; }
+
+  .folha-a4 { width: auto; padding: 0; break-before: page; }
+  .folha-a4::before { top: 0; right: 0; }
+
+  .documento, .gabarito, .destaque, .tabela tr, .prompt, .qa dt, .glossario dt { break-inside: avoid; }
+  .folha-a4 h3, .folha-a4 h4, .qa dt, .glossario dt { break-after: avoid; }
+}
+
+/* Tabela miúda: muitas colunas com texto, em slide (ex.: tabela para auditar) */
+.tabela--miuda { font-size: 1.6cqw; }
+.tabela--miuda th,
+.tabela--miuda td { padding: 0.45cqw 0.9cqw; line-height: 1.25; }
+.tabela--miuda td:first-child { white-space: normal; }
+.folha-a4 .tabela--miuda { font-size: 9pt; }
+
+/* =========================================================
+   Modo apresentação – complementa estilo.css
+   ========================================================= */
+:root {
+  --ouro: #FFC21A;              /* destaque para a projeção */
+  --ouro-escuro: #8C6A00;
+  --ouro-claro: #FFF3CC;
+  --ouro-institucional: #BEA55A;
+  --verde: #00B85C;
+  --verde-claro: #DDF7E9;
+  --vermelho: #FF3B30;
+  --vermelho-claro: #FFE5E3;
+  --azul: #2F7BFF;
+  --azul-claro: #E3EDFF;
+
+  --cor-teoria: var(--ouro);
+  --cor-pratica: var(--verde);
+  --cor-intervalo: var(--azul);
+  --cor-extra: #9B51E0;
+
+  --altura-linha: 64px;
+  --largura-painel: 400px;
+}
+
+html, body { height: 100%; }
+
+body.apresentacao {
+  margin: 0;
+  overflow: hidden;
+  background: #0E0E0E;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr var(--altura-linha);
+  grid-template-areas: "palco" "linha";
+}
+body.apresentacao.com-painel {
+  grid-template-columns: 1fr var(--largura-painel);
+  grid-template-areas: "palco painel" "linha linha";
+}
+
+/* ---------- palco ---------- */
+.palco {
+  grid-area: palco;
+  position: relative;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  min-width: 0;      /* o conteúdo não pode alargar o palco */
+  overflow: hidden;
+}
+.palco > .slide {
+  display: none;
+  width: var(--largura-slide, 960px);
+  box-shadow: 0 0 0 1px #2A2A2A;
+}
+.palco > .slide.atual { display: block; }
+
+/* slides ocultos não incrementam contador CSS: a folha vem de data-folha (JS) */
+.palco > .slide[data-tipo="teoria"]::after { content: var(--nome-aula) "   fl. " attr(data-folha); }
+
+/* notas ficam guardadas no slide e são exibidas pelo painel */
+.slide .notas { display: none; }
+
+/* ---------- cor do filete por tipo de bloco ---------- */
+.slide[data-tipo="pratica"]::before { border-bottom-color: var(--cor-pratica); }
+.slide[data-tipo="intervalo"]::before { border-bottom-color: var(--cor-intervalo); }
+.slide[data-tipo="extra"]::before { border-bottom-color: var(--cor-extra); }
+.slide--capa[data-tipo="pratica"]::before { background: var(--cor-pratica); }
+
+.slide:not([data-tipo="teoria"])::after { content: attr(data-rotulo); }
+
+/* ---------- componentes dos slides de prática ---------- */
+.etiquetas { display: flex; gap: 1cqw; flex-wrap: wrap; }
+.etiqueta {
+  padding: 0.35cqw 1.3cqw;
+  border-radius: 10cqw;
+  background: var(--realce);
+  font-family: var(--titulo);
+  font-size: 1.7cqw;
+  font-weight: 700;
+}
+.etiqueta--pratica { background: var(--cor-pratica); color: #fff; }
+.etiqueta--extra { background: var(--cor-extra); color: #fff; }
+
+.colunas--3 { grid-template-columns: repeat(3, 1fr); }
+
+.slide .prompt { font-size: 1.7cqw; padding: 1cqw 1.5cqw; }
+.slide .documento {
+  margin: 0;
+  padding: 1.4cqw 1.8cqw;
+  border-width: 0.15cqw;
+  font-size: 1.72cqw;
+  line-height: 1.45;
+}
+.slide .documento::before { font-size: 5.5cqw; }
+.slide .documento p { font-size: inherit; margin-bottom: 0.6cqw; }
+.slide .documento__cabecalho { font-size: 1.8cqw; }
+
+.contador {
+  margin-top: auto !important;
+  align-self: flex-start;
+  padding: 0.5cqw 1.6cqw;
+  background: var(--preto);
+  color: #fff;
+  font-family: var(--titulo);
+  font-size: 2.2cqw !important;
+  font-variant-numeric: tabular-nums;
+}
+.contador:empty { display: none; }
+.contador.esgotado { background: var(--vermelho); }
+
+.slide--intervalo .slide__corpo { justify-content: center; align-items: flex-start; }
+.slide--intervalo h2 { font-size: 7cqw; }
+.contador--grande {
+  margin-top: 0 !important;
+  background: var(--cor-intervalo);
+  font-size: 6cqw !important;
+  padding: 1cqw 3cqw;
+}
+
+/* botão de copiar em pedidos e documentos */
+.copiavel { position: relative; }
+.copiar {
+  position: absolute;
+  top: 0.6cqw;
+  right: 0.6cqw;
+  z-index: 2;
+  padding: 0.3cqw 1cqw;
+  border: 0;
+  border-radius: 0.5cqw;
+  background: var(--ouro);
+  color: var(--preto);
+  font-family: var(--titulo);
+  font-weight: 700;
+  font-size: 1.3cqw;
+  cursor: pointer;
+}
+.copiar:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+.plateia .copiar { display: none; }
+
+/* ---------- linha do tempo ---------- */
+.linha {
+  grid-area: linha;
+  display: grid;
+  grid-template-columns: auto 1fr auto auto auto auto auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  background: #070707;
+  border-top: 4px solid var(--ouro-institucional);
+  color: #fff;
+  font-family: var(--titulo);
+}
+.linha > button {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 6px;
+  background: #222;
+  color: var(--ouro);
+  font-size: 20px;
+  cursor: pointer;
+}
+.linha > button:hover { background: #333; }
+.linha > button:focus-visible,
+.segmento:focus-visible { outline: 3px solid var(--ouro); }
+
+.trilha { position: relative; height: 34px; display: flex; }
+.segmento {
+  position: relative;
+  height: 100%;
+  border: 0;
+  border-right: 2px solid #070707;
+  padding: 0 6px;
+  font: 700 13px var(--titulo);
+  color: #070707;
+  text-align: left;
+  overflow: hidden;
+  white-space: nowrap;
+  cursor: pointer;
+  opacity: 0.55;
+}
+.segmento.ativo { opacity: 1; }
+.segmento--teoria { background: var(--cor-teoria); }
+.segmento--pratica { background: var(--cor-pratica); color: #fff; }
+.segmento--intervalo { background: var(--cor-intervalo); color: #fff; }
+.segmento--extra { height: 34px; opacity: 1; border-radius: 4px; background: var(--cor-extra); color: #fff; }
+
+.marcador {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  width: 4px;
+  margin-left: -2px;
+  background: #fff;
+  pointer-events: none;
+}
+.marcador--decorrido { background: var(--vermelho); }
+.marcador--decorrido::after {
+  content: attr(data-hora);
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  color: var(--vermelho);
+}
+
+.posicao { font-size: 14px; color: #bbb; white-space: nowrap; }
+
+/* ---------- painel do professor ---------- */
+.painel {
+  grid-area: painel;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: #161616;
+  color: #eee;
+  border-left: 4px solid var(--ouro-institucional);
+  font-family: var(--texto);
+}
+.painel__topo { padding: 14px 16px; border-bottom: 1px solid #2c2c2c; }
+.relogio {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.relogio__tempo {
+  font: 700 38px var(--titulo);
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.relogio__acoes { display: flex; gap: 6px; }
+.painel button {
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 5px;
+  background: #2a2a2a;
+  color: #fff;
+  font: 700 13px var(--titulo);
+  cursor: pointer;
+}
+.painel button.primario { background: var(--ouro); color: #070707; }
+.painel button:focus-visible { outline: 3px solid var(--ouro); }
+
+.situacao {
+  margin-top: 8px;
+  padding: 6px 10px;
+  border-radius: 5px;
+  font: 700 15px var(--titulo);
+  background: #2a2a2a;
+}
+.situacao--ok { background: var(--verde); color: #fff; }
+.situacao--adiantado { background: var(--azul); color: #fff; }
+.situacao--atrasado { background: var(--vermelho); color: #fff; }
+.situacao--extra { background: var(--cor-extra); color: #fff; }
+
+.bloco-info { margin-top: 8px; font-size: 14px; line-height: 1.45; color: #ccc; }
+.bloco-info strong { color: #fff; }
+
+.alerta {
+  margin: 10px 16px 0;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font: 700 16px var(--titulo);
+  line-height: 1.3;
+}
+.alerta:empty { display: none; }
+.alerta--breve { background: var(--ouro); color: #070707; }
+.alerta--agora { background: var(--vermelho); color: #fff; animation: pulsar 1.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .alerta--agora { animation: none; } }
+@keyframes pulsar { 50% { opacity: 0.55; } }
+
+.painel__notas {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 16px 16px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.painel__notas h4 {
+  margin: 14px 0 4px;
+  font: 700 16px var(--titulo);
+  color: var(--ouro);
+}
+.painel__notas p { margin: 0 0 8px; }
+.painel__notas ul,
+.painel__notas ol { margin: 0 0 8px; padding-left: 20px; }
+.painel__notas li { margin-bottom: 5px; }
+.painel__notas .notas__tempo {
+  display: inline-block;
+  padding: 2px 8px;
+  background: #070707;
+  color: var(--ouro);
+  font-family: var(--titulo);
+}
+.painel__notas .fala { border-left: 4px solid var(--ouro); padding-left: 10px; color: #fff; }
+
+.painel__proximo {
+  padding: 10px 16px;
+  border-top: 1px solid #2c2c2c;
+  font-size: 13px;
+  color: #aaa;
+}
+.painel__proximo strong { color: #fff; }
+
+/* ---------- sobreposições: índice e ajuda ---------- */
+.sobreposicao {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: none;
+  padding: 40px;
+  background: #070707;
+  color: #fff;
+  overflow-y: auto;
+  font-family: var(--texto);
+}
+.sobreposicao.aberta { display: block; }
+.sobreposicao h2 { margin: 0 0 16px; font: 700 28px var(--titulo); color: var(--ouro); }
+
+.indice { list-style: none; margin: 0; padding: 0; columns: 2 420px; column-gap: 32px; }
+.indice li { break-inside: avoid; }
+.indice button {
+  display: grid;
+  grid-template-columns: 58px 10px 1fr;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 7px 8px;
+  border: 0;
+  background: none;
+  color: #eee;
+  font: 15px var(--texto);
+  text-align: left;
+  cursor: pointer;
+}
+.indice button:hover,
+.indice button:focus-visible { background: #222; outline: none; }
+.indice .atual button { background: #2b2b2b; color: var(--ouro); }
+.indice__hora { font: 700 15px var(--titulo); font-variant-numeric: tabular-nums; color: #bbb; }
+.indice__cor { width: 10px; height: 22px; }
+
+.teclas > div { display: contents; }
+.teclas { display: grid; grid-template-columns: max-content 1fr; gap: 8px 20px; font-size: 17px; }
+.teclas kbd {
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #2a2a2a;
+  font: 700 15px var(--titulo);
+}
+
+/* tela da plateia e versão do aluno não mostram o painel */
+.plateia .painel,
+.plateia .linha { display: none; }
+body.apresentacao.plateia { grid-template-rows: 1fr; grid-template-areas: "palco"; grid-template-columns: 1fr; }
+
+/* ---------- slides de prática: tipografia mais compacta ---------- */
+.slide[data-tipo="pratica"]:not(.slide--capa) .slide__corpo { gap: 1.2cqw; }
+.slide[data-tipo="pratica"]:not(.slide--capa) h2 { font-size: 3.7cqw; }
+.slide[data-tipo="pratica"]:not(.slide--capa) p,
+.slide[data-tipo="pratica"]:not(.slide--capa) li { font-size: 2.15cqw; }
+.slide[data-tipo="pratica"] p.prompt { font-size: 1.6cqw; padding-right: 9cqw; }
+.slide[data-tipo="pratica"] .documento { font-size: 1.62cqw; }
+.slide[data-tipo="pratica"] .documento p { font-size: inherit; }
+
+/* contador no canto, fora do fluxo, para não disputar espaço com o conteúdo */
+.slide[data-tipo="pratica"] .contador {
+  position: absolute;
+  top: 8cqw;
+  right: 5cqw;
+  margin: 0 !important;
+}
+
+/* documento longo (transcrições): tipografia mais densa para caber sem rolagem */
+.slide[data-tipo="pratica"] .documento--denso { font-size: 1.52cqw; line-height: 1.32; padding: 1cqw 1.6cqw; }
+.slide[data-tipo="pratica"] .documento--denso p { margin-bottom: 0.25cqw; }
+
+/* práticas complementares: mesma tipografia compacta das práticas */
+.slide[data-tipo="extra"] .slide__corpo { gap: 1.2cqw; }
+.slide[data-tipo="extra"] h2 { font-size: 3.7cqw; }
+.slide[data-tipo="extra"] p,
+.slide[data-tipo="extra"] li { font-size: 2.15cqw; }
+.slide[data-tipo="extra"] p.prompt { font-size: 1.55cqw; padding-right: 9cqw; }
+.slide[data-tipo="extra"] .documento { font-size: 1.6cqw; }
+.slide[data-tipo="extra"] .documento p { font-size: inherit; }
+.slide[data-tipo="extra"] .contador { position: absolute; top: 8cqw; right: 5cqw; margin: 0 !important; }
+
+/* pedido longo em coluna estreita */
+.slide[data-tipo] p.prompt--denso { font-size: 1.38cqw; line-height: 1.38; }
+
+/* botão do bloco opcional, fora da trilha proporcional */
+.linha > .segmento--extra {
+  width: auto;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 4px;
+  background: var(--cor-extra);
+  color: #fff;
+  font: 700 13px var(--titulo);
+  opacity: 0.7;
+}
+.linha > .segmento--extra.ativo { opacity: 1; }
+.linha > .segmento--extra:hover { background: var(--cor-extra); opacity: 1; }
+
+/* extrato em texto separado por ponto e vírgula: mais linhas na mesma altura */
+.slide[data-tipo="pratica"] .documento--extrato { font-size: 1.36cqw; line-height: 1.3; }
+
+/* cabeçalho de documento não passa por baixo do botão Copiar */
+.slide .documento__cabecalho { padding-right: 7cqw; }
+
+
+/* =========================================================
+   Identidade do curso: azul-noite com destaque azul-céu
+   (sobrepõe os tokens herdados do modelo de apresentação)
+   ========================================================= */
+:root {
+  --preto: #0B1B2B;
+  --grafite: #1C2A3A;
+  --ouro: #29B6F6;
+  --ouro-escuro: #0277BD;
+  --ouro-claro: #E1F5FE;
+  --ouro-institucional: #29B6F6;
+  --cinza: #5B6B7B;
+  --linha: #D5DEE7;
+  --realce: #F2F6FA;
+  --fundo-tela: #1A2633;
+  --azul: #2F7BFF;
+  --cor-intervalo: #F57C00;
+  --titulo: "Space Grotesk", "Segoe UI", Arial, sans-serif;
+  --texto: Inter, "Segoe UI", Calibri, Arial, sans-serif;
+  --mono: "JetBrains Mono", Consolas, "Cascadia Mono", monospace;
+  --nome-aula: "Persistência de Dados · Aula 2";
+}
+body.apresentacao { background: #08121C; }
+
+/* ---------- diagramas SVG (classes, herança, MER) ---------- */
+.diagrama { flex: 1; min-height: 0; margin: 0; display: flex; justify-content: center; }
+.diagrama svg { width: 100%; height: 100%; }
+.uml-corpo { fill: #fff; stroke: var(--grafite); stroke-width: 2; }
+.uml-cabeca { fill: var(--preto); }
+.uml-nome { font: 700 24px var(--titulo); fill: #fff; }
+.uml-sub { font: 600 15px var(--texto); fill: var(--ouro); }
+.uml-attr { font: 18px var(--mono); fill: var(--grafite); }
+.uml-nav { font: italic 18px var(--mono); fill: var(--ouro-escuro); }
+.uml-sep { stroke: var(--linha); stroke-width: 2; }
+.uml-linha, .er-linha { fill: none; stroke: var(--grafite); stroke-width: 2.5; }
+.uml-mult { font: 700 20px var(--titulo); fill: var(--ouro-escuro); }
+.uml-triangulo { fill: #fff; stroke: var(--grafite); stroke-width: 2; }
+.er-traco { fill: none; stroke: var(--grafite); stroke-width: 2.5; }
+.er-circulo { fill: #fff; stroke: var(--grafite); stroke-width: 2.5; }
+.er .uml-attr { font: 18px var(--texto); }
+.er-chave { font: 700 16px var(--titulo); }
+.er-pk { fill: var(--ouro-escuro); }
+.er-fk { fill: var(--verde); }
+.er-tipo { font: 15px var(--mono); fill: var(--cinza); }
+.er-extra { font: italic 17px var(--texto); fill: var(--cinza); }
+.legenda { fill: var(--realce); stroke: var(--linha); stroke-width: 2; stroke-dasharray: 6 5; }
+.legenda-titulo { font: 700 22px var(--titulo); fill: var(--preto); }
+.legenda-txt { font: 19px var(--texto); fill: var(--grafite); }
+.legenda-txt.uml-nav { font: italic 18px var(--mono); fill: var(--ouro-escuro); }
+
+/* ---------- slides de diagrama: título menor para o desenho crescer ---------- */
+.slide--diagrama .slide__corpo { gap: 1.1cqw; padding-bottom: 4.2cqw; }
+.slide--diagrama h2 { font-size: 3.3cqw; }
+.slide--diagrama h2::after { margin-top: 0.7cqw; height: 0.6cqw; }
+.slide--diagrama .quadro { padding: 1cqw 1.8cqw; }
+.slide--diagrama .quadro p { font-size: 2cqw; }
+
+/* ---------- código nos slides ---------- */
+.slide pre.prompt { margin: 0; padding-right: 8cqw; }
+.slide .codigo { font-size: 1.55cqw; line-height: 1.38; }
+.slide[data-tipo="pratica"] .codigo { font-size: 1.32cqw; line-height: 1.35; }
+.slide[data-tipo] pre.codigo--json { font-size: 1.05cqw; line-height: 1.45; padding-right: 6.5cqw; }
+.slide .codigo--mini { font-size: 1.12cqw; line-height: 1.25; padding-right: 1.6cqw; }
+/* código não quebra linha: rola dentro do slide quando não cabe */
+.slide pre.codigo { white-space: pre; overflow: auto; min-height: 0; flex: 0 1 auto; }
+.slide .lado-a-lado > pre.codigo { height: 100%; }
+.slide .lado-a-lado > div { min-height: 0; overflow: hidden; }
+/* lista numerada "regras": texto corrido (code e strong não quebram a linha) */
+.slide .regras li { display: block; position: relative; padding-left: 5.5cqw; min-height: 4.2cqw; }
+.slide .regras li::before { position: absolute; left: 0; top: 50%; transform: translateY(-50%); }
+/* etiqueta com o arquivo ou a ferramenta do passo */
+.slide .etiqueta.etiqueta--arquivo { background: var(--preto); color: var(--ouro); font-family: var(--mono); font-weight: 400; }
+/* destaque do que acabou de ser criado na árvore */
+.slide .arvore b { color: var(--ouro-escuro); font-weight: 700; }
+/* slides de prática com código: título menor para o código ganhar altura */
+.slide.slide--codigo .slide__corpo { gap: 0.9cqw; padding-bottom: 3.6cqw; }
+.slide.slide--codigo h2 { font-size: 3.1cqw !important; }
+.slide.slide--codigo h2::after { margin-top: 0.6cqw; height: 0.55cqw; }
+.lado-a-lado--sql { grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr); gap: 2cqw; }
+.lado-a-lado--sql .quadro { padding: 1.2cqw 1.4cqw; }
+.lado-a-lado--sql .quadro h3 { font-size: 2.1cqw; }
+.lado-a-lado--sql .quadro li { font-size: 1.65cqw; line-height: 1.3; }
+.lado-a-lado--sql .codigo--mini { font-size: 1.2cqw; }
+.lado-a-lado--sql .codigo:not(.codigo--mini) { font-size: 1.4cqw; }
+.lado-a-lado--largo { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+.lado-a-lado--igual { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.er-uq { fill: #8E44AD; }
+.slide .codigo--largo { font-size: 1.36cqw; line-height: 1.32; white-space: pre; padding-right: 1.8cqw; }
+.slide--denso .regras { gap: 1cqw; }
+.slide--denso .regras li { font-size: 2.35cqw; }
+.lado-a-lado--codigo { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+.lado-a-lado--codigo .prompt { overflow: hidden; }
+.lado-a-lado--codigo .tabela { table-layout: fixed; }
+.lado-a-lado--codigo .tabela td { overflow-wrap: anywhere; }
+.slide .grade-3 p { min-width: 0; overflow-wrap: anywhere; }
+.slide code { font-family: var(--mono); font-size: 0.92em; }
+/* desafios: requisitos mais largos e com letra menor */
+.lado-a-lado--desafio { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 2cqw; }
+.lado-a-lado--desafio .quadro { padding: 1.3cqw 1.6cqw; }
+.lado-a-lado--desafio .quadro h3 { font-size: 2.1cqw; }
+.lado-a-lado--desafio .quadro li { font-size: 1.62cqw; line-height: 1.3; }
+.lado-a-lado--desafio pre.codigo { font-size: 1.05cqw; }
+
+/* ---------- pilha de camadas ---------- */
+.slide .pilha { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.9cqw; align-content: start; }
+.slide .pilha li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 16cqw 1fr;
+  align-items: center;
+  gap: 1.2cqw;
+  padding: 1cqw 1.6cqw;
+  background: var(--realce);
+  border-left: 1cqw solid var(--ouro);
+}
+.slide .pilha b { font-family: var(--titulo); font-size: 2.2cqw; }
+.slide .pilha span { font-size: 1.9cqw; line-height: 1.3; }
+.slide .pilha li:not(:last-child)::after {
+  content: "▼";
+  position: absolute;
+  left: 6cqw;
+  bottom: -1.85cqw;
+  font-size: 1.5cqw;
+  color: var(--ouro-escuro);
+}
+.slide .pilha .pilha__banco { background: var(--preto); color: #fff; border-left-color: var(--ouro-escuro); }
+
+/* ---------- árvore de pastas ---------- */
+.slide .arvore {
+  margin: 0;
+  padding: 1.2cqw 1.6cqw;
+  background: var(--realce);
+  border-left: 0.8cqw solid var(--ouro);
+  font: 1.3cqw/1.38 var(--mono);
+  white-space: pre;
+  overflow: hidden;
+}
+.slide .caixa-marcacao { list-style: none; padding-left: 0; }
+.slide .caixa-marcacao li::before { content: "☐  "; color: var(--ouro-escuro); }
+
+</style>
+<style>
+  /* FastFont */
+  @font-face {
+    format("opentype");
+    font-family: FastFont;
+    font-weight: normal;
+    font-style: normal;
+    src: url("chrome-extension://oihhpemnlfdlkdhbiajjjkbbojdojchj/assets/fonts/FastFont/Fast_Sans.ttf")
+  }
+
+  /* OpenDyslexic */
+  @font-face {
+    format("opentype");
+    font-family: OpenDyslexic;
+    font-weight: normal;
+    font-style: normal;
+    src: url("chrome-extension://oihhpemnlfdlkdhbiajjjkbbojdojchj/assets/fonts/OpenDyslexic/OpenDyslexic-Regular.otf")
+  }
+  @font-face {
+    format("opentype");
+    font-family: OpenDyslexic;
+    font-weight: normal;
+    font-style: italic;
+    src: url("chrome-extension://oihhpemnlfdlkdhbiajjjkbbojdojchj/assets/fonts/OpenDyslexic/OpenDyslexic-Italic.otf")
+  }
+  @font-face {
+    format("opentype");
+    font-family: OpenDyslexic;
+    font-weight: bold;
+    font-style: normal;
+    src: url("chrome-extension://oihhpemnlfdlkdhbiajjjkbbojdojchj/assets/fonts/OpenDyslexic/OpenDyslexic-Bold.otf")
+  }
+  @font-face {
+    format("opentype");
+    font-family: OpenDyslexic;
+    font-weight: bold;
+    font-style: italic;
+    src: url("chrome-extension://oihhpemnlfdlkdhbiajjjkbbojdojchj/assets/fonts/OpenDyslexic/OpenDyslexic-BoldItalic.otf")
+  }
+  
+  /* Tahoma */
+  @font-face {
+    format("truetype");
+    font-family: Tahoma;
+    font-weight: normal;
+    font-style: normal;
+    src: url("chrome-extension://oihhpemnlfdlkdhbiajjjkbbojdojchj/assets/fonts/Tahoma/Tahoma-Regular.ttf")
+  }
+  @font-face {
+    format("truetype");
+    font-family: Tahoma;
+    font-weight: bold;
+    font-style: normal;
+    src: url("chrome-extension://oihhpemnlfdlkdhbiajjjkbbojdojchj/assets/fonts/Tahoma/Tahoma-Bold.ttf")
+  }
+
+  /* CenturyGothic */
+  @font-face {
+    format("truetype");
+    font-family: CenturyGothic;
+    font-weight: normal;
+    font-style: normal;
+    src: url("chrome-extension://oihhpemnlfdlkdhbiajjjkbbojdojchj/assets/fonts/CenturyGothic/CenturyGothic-Regular.ttf")
+  }
+  @font-face {
+    format("truetype");
+    font-family: CenturyGothic;
+    font-weight: bold;
+    font-style: normal;
+    src: url("chrome-extension://oihhpemnlfdlkdhbiajjjkbbojdojchj/assets/fonts/CenturyGothic/CenturyGothic-Bold.ttf")
+  }
+  
+  /* Calibri */
+  @font-face {
+    format("truetype");
+    font-family: Calibri;
+    font-weight: normal;
+    font-style: normal;
+    src: url("chrome-extension://oihhpemnlfdlkdhbiajjjkbbojdojchj/assets/fonts/Calibri/Calibri-Regular.ttf")
+  }
+  @font-face {
+    format("truetype");
+    font-family: Calibri;
+    font-weight: bold;
+    font-style: normal;
+    src: url("chrome-extension://oihhpemnlfdlkdhbiajjjkbbojdojchj/assets/fonts/Calibri/Calibri-Bold.ttf")
+  }
+
+  /* OpenSans */
+  @font-face {
+    format("woff");
+    font-family: "Open Sans";
+    font-weight: 400;
+    font-style: normal;
+    font-stretch: 100%;
+    src: url("chrome-extension://oihhpemnlfdlkdhbiajjjkbbojdojchj/assets/fonts/OpenSans/OpenSans-Regular.woff")
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+      U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+      U+FEFF, U+FFFD;
+  }
+
+  
+        [data-font="Arial"] {
+          font-family: "Arial" !important;
+        }
+      
+
+        [data-font="Calibri"] {
+          font-family: "Calibri" !important;
+        }
+      
+
+        [data-font="Courier"] {
+          font-family: "Courier" !important;
+        }
+      
+
+        [data-font="CenturyGothic"] {
+          font-family: "CenturyGothic" !important;
+        }
+      
+
+        [data-font="Comic Sans MS"] {
+          font-family: "Comic Sans MS" !important;
+        }
+      
+
+        [data-font="Helvetica"] {
+          font-family: "Helvetica" !important;
+        }
+      
+
+        [data-font="Open Sans"] {
+          font-family: "Open Sans" !important;
+        }
+      
+
+        [data-font="Tahoma"] {
+          font-family: "Tahoma" !important;
+        }
+      
+
+        [data-font="OpenDyslexic"] {
+          font-family: "OpenDyslexic" !important;
+        }
+      
+
+        [data-font="Verdana"] {
+          font-family: "Verdana" !important;
+        }
+      
+
+        [data-font="FastFont"] {
+          font-family: "FastFont" !important;
+        }
+      
+</style><style title="oihhpemnlfdlkdhbiajjjkbbojdojchj"></style></head>
+<body class="apresentacao tts-highlight-status" data-modo="aluno" data-aula="persistencia-aula2-servicos" data-duracao-aula="120" data-hora-inicio="19:00" data-window-focused-at="1794483977964" data-pixie-theme2="false">
+
+<main class="palco">
+<section class="slide slide--capa atual" data-bloco="Abertura" data-inicio="00:00" data-tipo="teoria" data-folha="01">
+<div class="slide__corpo">
+<h1>A camada de serviços</h1>
+<p class="lead">O DbContext registrado, um contrato com cinco métodos para cada cadastro e as implementações com EF Core. As telas ficam para a Aula 3.</p>
+</div></section>
+
+<section class="slide" data-bloco="Abertura" data-inicio="00:01" data-tipo="teoria" data-folha="02">
+<div class="slide__corpo">
+<h2>Como será o encontro</h2>
+<table class="tabela tabela--compacta">
+<thead><tr><th>Horário</th><th>O que faremos</th></tr></thead>
+<tbody>
+<tr><td>19:03</td><td>Roteiro, template e injeção de dependência</td></tr>
+<tr><td>19:15</td><td>DbContext: injetado × fábrica</td></tr>
+<tr><td>19:25</td><td>Registro da fábrica e as interfaces</td></tr>
+<tr><td>19:50</td><td>CategoriaService e o primeiro AddScoped</td></tr>
+<tr><td>20:06</td><td>Desafio: FornecedorService, depois a correção</td></tr>
+<tr><td>20:26</td><td>Desafio: ProdutoService, depois a correção</td></tr>
+<tr><td>20:48</td><td>Program.cs completo e teste de fumaça</td></tr>
+</tbody>
+</table>
+<p class="nota-fonte">Cada prática termina com <code>dotnet build</code> sem erros. Nos desafios, tente antes de olhar a correção.</p>
+</div></section>
+
+<section class="slide slide--denso" data-bloco="Abertura" data-inicio="00:03" data-tipo="teoria" data-folha="03">
+<div class="slide__corpo">
+<h2>O roteiro da camada de serviços</h2>
+<ol class="regras">
+<li><strong>Program.cs:</strong> registrar o <code>EstoqueDbContext</code></li>
+<li><strong>Interfaces</strong> em <code>Services/Interfaces</code>: os cinco métodos de cada cadastro</li>
+<li><strong>Para cada cadastro:</strong> a implementação em <code>Services/Implementations</code></li>
+<li>… e logo em seguida o <code>AddScoped</code> dela no <code>Program.cs</code></li>
+<li><strong>Teste de fumaça:</strong> a Home chama os três serviços</li>
+</ol>
+<div class="quadro quadro--ouro"><p>Terminou uma implementação, registra. Categoria: juntos. Fornecedor e Produto: vocês tentam, depois corrigimos juntos.</p></div>
+</div></section>
+
+<section class="slide slide--denso" data-bloco="Injeção de dependência" data-inicio="00:05" data-tipo="teoria" data-folha="04">
+<div class="slide__corpo">
+<h2>O que o template já configurou</h2>
+<table class="tabela tabela--compacta">
+<thead><tr><th>Arquivo</th><th>Papel</th><th>O que tem de MudBlazor</th></tr></thead>
+<tbody>
+<tr><td><code>Program.cs</code></td><td>Liga os serviços e o pipeline</td><td><code>AddMudServices()</code></td></tr>
+<tr><td><code>Components/App.razor</code></td><td>A página HTML que hospeda tudo</td><td>CSS, fonte Roboto e script</td></tr>
+<tr><td><code>Components/_Imports.razor</code></td><td><code>@using</code> de todas as telas</td><td><code>@using MudBlazor</code></td></tr>
+<tr><td><code>Layout/MainLayout.razor</code></td><td>A moldura: barra, menu, conteúdo</td><td>Providers, tema e modo escuro</td></tr>
+<tr><td><code>Layout/NavMenu.razor</code></td><td>Os links do menu lateral</td><td><code>MudNavMenu</code></td></tr>
+<tr><td><code>appsettings.json</code></td><td>Configuração fora do código</td><td>Nada: a connection string é nossa</td></tr>
+</tbody>
+</table>
+<p class="nota-fonte">Hoje mexemos só no <code>Program.cs</code> e no <code>_Imports.razor</code>. Os outros arquivos entram na Aula 3, com as telas.</p>
+</div></section>
+
+<section class="slide slide--denso" data-bloco="Injeção de dependência" data-inicio="00:08" data-tipo="teoria" data-folha="05">
+<div class="slide__corpo">
+<h2>Injeção de dependência: a classe pede, o contêiner entrega</h2>
+<div class="lado-a-lado lado-a-lado--igual">
+<div class="copiavel"><pre class="prompt codigo codigo--mini">// SEM injeção: quem usa monta tudo sozinho
+var opcoes = new DbContextOptionsBuilder&lt;EstoqueDbContext&gt;()
+    .UseSqlServer("Server=...;Database=...;")
+    .Options;
+var fabrica = new PooledDbContextFactory&lt;EstoqueDbContext&gt;(opcoes);
+var servico = new CategoriaService(fabrica);
+// ...repetido em cada tela que usa o serviço</pre><button type="button" class="copiar">Copiar</button></div>
+<div class="copiavel"><pre class="prompt codigo codigo--mini">// COM injeção: Program.cs registra uma vez
+builder.Services.AddDbContextFactory&lt;EstoqueDbContext&gt;(...);
+builder.Services.AddScoped&lt;ICategoriaService, CategoriaService&gt;();
+
+// O serviço declara do que precisa
+public CategoriaService(IDbContextFactory&lt;EstoqueDbContext&gt; fabrica)
+
+// A tela pede a interface (Aula 3)
+@inject ICategoriaService CategoriaService</pre><button type="button" class="copiar">Copiar</button></div>
+</div>
+<div class="quadro quadro--ouro"><p>Tela → <code>ICategoriaService</code> → <code>CategoriaService</code> → <code>IDbContextFactory</code> → <code>EstoqueDbContext</code>: o contêiner monta a cadeia inteira.</p></div>
+</div></section>
+
+<section class="slide slide--denso" data-bloco="Injeção de dependência" data-inicio="00:12" data-tipo="teoria" data-folha="06">
+<div class="slide__corpo">
+<h2>Tempo de vida: Singleton, Scoped e Transient</h2>
+<table class="tabela tabela--compacta">
+<thead><tr><th>Registro</th><th>Uma instância…</th><th>No projeto</th></tr></thead>
+<tbody>
+<tr><td><code>AddSingleton</code></td><td>para a aplicação inteira, todos os usuários</td><td>A fábrica do DbContext</td></tr>
+<tr><td><code>AddScoped</code></td><td>por circuito no Blazor Server (cada aba); por requisição numa API</td><td>Os nossos serviços</td></tr>
+<tr><td><code>AddTransient</code></td><td>nova a cada vez que alguém pede</td><td>Objetos leves, sem estado</td></tr>
+</tbody>
+</table>
+<div class="quadro quadro--risco"><p><strong>Regra:</strong> quem vive mais não pode depender de quem vive menos. Singleton recebendo Scoped dá erro: "Cannot consume scoped service … from singleton …".</p></div>
+</div></section>
+
+<section class="slide slide--denso" data-bloco="DbContext: injetado × fábrica" data-inicio="00:15" data-tipo="teoria" data-folha="07">
+<div class="slide__corpo">
+<h2>Duas formas de usar o DbContext</h2>
+<div class="lado-a-lado lado-a-lado--igual">
+<div class="copiavel"><pre class="prompt codigo codigo--mini">// Forma 1: DbContext no construtor
+// Padrão de Web API e MVC
+// Program.cs: builder.Services.AddDbContext&lt;EstoqueDbContext&gt;(...)
+private readonly EstoqueDbContext _context;
+
+public CategoriaService(EstoqueDbContext context)
+{
+    _context = context;
+}
+
+public async Task&lt;Categoria?&gt; ObterPorIdAsync(int id)
+{
+    return await _context.Categorias.FindAsync(id);
+}</pre><button type="button" class="copiar">Copiar</button></div>
+<div class="copiavel"><pre class="prompt codigo codigo--mini">// Forma 2: fábrica no construtor
+// Recomendada para Blazor Server
+// Program.cs: builder.Services.AddDbContextFactory&lt;EstoqueDbContext&gt;(...)
+private readonly IDbContextFactory&lt;EstoqueDbContext&gt; _fabrica;
+
+public CategoriaService(IDbContextFactory&lt;EstoqueDbContext&gt; fabrica)
+{
+    _fabrica = fabrica;
+}
+
+public async Task&lt;Categoria?&gt; ObterPorIdAsync(int id)
+{
+    await using EstoqueDbContext contexto = await _fabrica.CreateDbContextAsync();
+    return await contexto.Categorias.AsNoTracking()
+        .FirstOrDefaultAsync(c =&gt; c.Id == id);
+}</pre><button type="button" class="copiar">Copiar</button></div>
+</div>
+<div class="quadro quadro--ouro"><p>As duas estão certas, <strong>cada uma no seu tipo de aplicação</strong>. O que decide é quanto tempo o DbContext vive.</p></div>
+</div></section>
+
+<section class="slide slide--denso" data-bloco="DbContext: injetado × fábrica" data-inicio="00:18" data-tipo="teoria" data-folha="08">
+<div class="slide__corpo">
+<h2>Quanto tempo vive o DbContext</h2>
+<table class="tabela tabela--compacta">
+<thead><tr><th>Aplicação</th><th>Registro</th><th>O DbContext vive…</th><th>Resultado</th></tr></thead>
+<tbody>
+<tr><td>Web API / MVC</td><td><code>AddDbContext</code> (Scoped)</td><td>uma requisição HTTP: milissegundos</td><td>Novo e limpo a cada requisição</td></tr>
+<tr><td>Blazor Server</td><td><code>AddDbContext</code> (Scoped)</td><td>o circuito: a aba aberta, minutos ou horas</td><td><strong>O mesmo objeto a sessão inteira</strong></td></tr>
+<tr><td>Blazor Server</td><td><code>AddDbContextFactory</code></td><td>um método, do <code>await using</code> ao fim</td><td>Novo e limpo a cada operação</td></tr>
+</tbody>
+</table>
+<div class="quadro quadro--ouro"><p>Scoped quer dizer "um por escopo". Na Web API o escopo é a <strong>requisição</strong>; no Blazor Server o escopo é o <strong>circuito</strong> (a conexão SignalR da aba).</p></div>
+</div></section>
+
+<section class="slide slide--denso" data-bloco="DbContext: injetado × fábrica" data-inicio="00:21" data-tipo="teoria" data-folha="09">
+<div class="slide__corpo">
+<h2>Sessão inteira: problemas 1 e 2</h2>
+<table class="tabela tabela--compacta">
+<thead><tr><th>Problema</th><th>Como acontece</th><th>O que aparece</th></tr></thead>
+<tbody>
+<tr><td>Entidade já rastreada</td><td>A lista carrega tudo rastreado; o diálogo manda outro objeto com o mesmo Id para o <code>Update</code></td><td>"The instance of entity type 'Categoria' cannot be tracked because another instance with the same key value is already being tracked"</td></tr>
+<tr><td>Sessão contaminada</td><td>Um <code>SaveChanges</code> falha (UNIQUE, FK); a entidade fica no contexto como Added ou Modified</td><td>Todo salvamento seguinte falha, até recarregar a página</td></tr>
+</tbody>
+</table>
+<div class="quadro quadro--risco"><p>Os dois nascem do <strong>rastreamento</strong>, que acumula numa sessão longa.</p></div>
+</div></section>
+
+<section class="slide slide--denso" data-bloco="DbContext: injetado × fábrica" data-inicio="00:23" data-tipo="teoria" data-folha="10">
+<div class="slide__corpo">
+<h2>Sessão inteira: problemas 3 e 4</h2>
+<table class="tabela tabela--compacta">
+<thead><tr><th>Problema</th><th>Como acontece</th><th>O que aparece</th></tr></thead>
+<tbody>
+<tr><td>Dado velho</td><td><code>FindAsync</code> devolve o objeto que já está na memória do contexto, sem ir ao banco</td><td>A tela não vê a alteração feita por outro usuário</td></tr>
+<tr><td>Duas operações juntas</td><td>Duplo clique no Salvar; dois componentes carregando ao mesmo tempo</td><td>"A second operation was started on this context instance before a previous operation completed"</td></tr>
+</tbody>
+</table>
+<div class="quadro quadro--ok"><p>A fábrica elimina os quatro: cada método recebe um contexto <strong>novo e vazio</strong> e o descarta no fim.</p></div>
+</div></section>
+
+<section class="slide slide--codigo" data-bloco="Fábrica e interfaces" data-inicio="00:25" data-rotulo="Prática 1" data-tipo="pratica" data-titulo-bloco="registrar o DbContext">
+<div class="slide__corpo">
+<div class="etiquetas"><span class="etiqueta etiqueta--pratica">Prática 1</span><span class="etiqueta etiqueta--arquivo">Program.cs</span><span class="etiqueta">6 min</span></div>
+<h2>Registre o DbContext no Program.cs</h2>
+<div class="lado-a-lado lado-a-lado--largo">
+<div class="copiavel"><pre class="prompt codigo codigo--mini">// Program.cs: novos usings no topo
+using ControleEstoque.Data;
+using Microsoft.EntityFrameworkCore;
+
+// Program.cs: logo depois do AddMudServices()
+// EF Core: fábrica de DbContext, um contexto curto por operação
+builder.Services.AddDbContextFactory&lt;EstoqueDbContext&gt;(options =&gt;
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("DefaultConnection")));</pre><button type="button" class="copiar">Copiar</button></div>
+<div class="quadro quadro--ok"><h3>Confira</h3>
+<ol>
+<li><code>"DefaultConnection"</code> igual à chave do <code>appsettings.json</code></li>
+<li>Antes do <code>builder.Build()</code></li>
+<li><code>dotnet build</code> sem erros</li>
+</ol></div>
+</div>
+<p class="contador" data-contador="">Duração: 6 min</p>
+</div></section>
+
+<section class="slide slide--denso" data-bloco="Fábrica e interfaces" data-inicio="00:31" data-tipo="teoria" data-folha="11">
+<div class="slide__corpo">
+<h2>Anatomia de um serviço</h2>
+<div class="lado-a-lado lado-a-lado--igual">
+<table class="tabela tabela--compacta">
+<thead><tr><th>Método</th><th>Devolve</th></tr></thead>
+<tbody>
+<tr><td><code>ListarTodosAsync()</code></td><td>Todos, já ordenados</td></tr>
+<tr><td><code>ObterPorIdAsync(id)</code></td><td>Um, ou <code>null</code></td></tr>
+<tr><td><code>AdicionarAsync(x)</code></td><td>O Id gerado</td></tr>
+<tr><td><code>AlterarAsync(x)</code></td><td><code>false</code> = Id não existe</td></tr>
+<tr><td><code>ExcluirAsync(id)</code></td><td><code>false</code> = Id não existe</td></tr>
+</tbody>
+</table>
+<ul class="regras">
+<li>Cada método: <code>await using</code> um contexto da fábrica</li>
+<li>Ler: <code>AsNoTracking()</code></li>
+<li>Alterar: <code>FindAsync</code> e campo a campo</li>
+<li>Regra violada: <code>InvalidOperationException</code></li>
+</ul>
+</div>
+</div></section>
+
+<section class="slide slide--denso" data-bloco="Fábrica e interfaces" data-inicio="00:35" data-tipo="teoria" data-folha="12">
+<div class="slide__corpo">
+<h2>Por que repetir o await using em todo método</h2>
+<div class="lado-a-lado lado-a-lado--largo">
+<div class="copiavel"><pre class="prompt codigo codigo--mini">public async Task&lt;bool&gt; ExcluirAsync(int id)
+{
+    // 1. nasce um contexto novo, vazio
+    await using EstoqueDbContext contexto =
+        await _fabrica.CreateDbContextAsync();
+
+    // 2. o trabalho desta operação
+    Categoria? existente = await contexto.Categorias.FindAsync(id);
+    if (existente == null)
+    {
+        return false;
+    }
+    contexto.Categorias.Remove(existente);
+    await contexto.SaveChangesAsync();
+    return true;
+
+}   // 3. fim do método: o contexto é descartado,
+    //    mesmo se houver exceção</pre><button type="button" class="copiar">Copiar</button></div>
+<ul class="regras">
+<li>Um contexto = uma operação (unidade de trabalho)</li>
+<li><code>await using</code> garante o descarte</li>
+<li>Barato: a conexão vem do pool</li>
+<li>Uma linha por método</li>
+</ul>
+</div>
+</div></section>
+
+<section class="slide slide--denso" data-aprof="12-A" data-bloco="Fábrica e interfaces" data-inicio="00:38" data-tipo="teoria" data-folha="12-A">
+<div class="slide__corpo">
+<div class="etiquetas"><span class="etiqueta etiqueta--aprof">Aprofundamento</span><span class="etiqueta">Use se houver tempo</span></div>
+<h2>Cuidados com exemplos da internet</h2>
+<table class="tabela tabela--compacta">
+<thead><tr><th>No exemplo comum</th><th>O problema</th><th>No nosso padrão</th></tr></thead>
+<tbody>
+<tr><td><code>Skip</code>/<code>Take</code> sem <code>OrderBy</code></td><td>Páginas imprevisíveis</td><td><code>OrderBy</code> antes</td></tr>
+<tr><td><code>Update(entidade)</code></td><td>Sobrescreve colunas que a tela não tem</td><td>Campo a campo</td></tr>
+<tr><td><code>Task&lt;Funcionario&gt;</code> no ObterPorId</td><td><code>FindAsync</code> pode devolver <code>null</code></td><td><code>Task&lt;Categoria?&gt;</code></td></tr>
+<tr><td>Excluir que não acha e não avisa</td><td>Quem chamou não sabe</td><td><code>Task&lt;bool&gt;</code></td></tr>
+<tr><td><code>SaveChangesAsync() &gt; 0</code></td><td>Salvar sem mudança devolve 0</td><td><code>return true</code></td></tr>
+</tbody>
+</table>
+</div></section>
+
+<section class="slide slide--codigo" data-bloco="Fábrica e interfaces" data-inicio="00:38" data-rotulo="Prática 2" data-tipo="pratica" data-titulo-bloco="ICategoriaService">
+<div class="slide__corpo">
+<div class="etiquetas"><span class="etiqueta etiqueta--pratica">Prática 2</span><span class="etiqueta etiqueta--arquivo">ICategoriaService.cs</span><span class="etiqueta">4 min</span></div>
+<h2>O contrato das categorias</h2>
+<div class="lado-a-lado lado-a-lado--sql">
+<div class="copiavel"><pre class="prompt codigo codigo--mini">// Services/Interfaces/ICategoriaService.cs
+using ControleEstoque.Models;
+
+namespace ControleEstoque.Services.Interfaces;
+
+// Contrato do cadastro de categorias: o que a tela pode pedir
+public interface ICategoriaService
+{
+    // Lista todas as categorias em ordem alfabética
+    Task&lt;IEnumerable&lt;Categoria&gt;&gt; ListarTodosAsync();
+
+    // Busca uma categoria pelo Id; devolve null quando não existe
+    Task&lt;Categoria?&gt; ObterPorIdAsync(int id);
+
+    // Inclui a categoria e devolve o Id gerado pelo banco
+    Task&lt;int&gt; AdicionarAsync(Categoria categoria);
+
+    // Altera a categoria; devolve false quando o Id não existe
+    Task&lt;bool&gt; AlterarAsync(Categoria categoria);
+
+    // Exclui a categoria; devolve false quando o Id não existe
+    Task&lt;bool&gt; ExcluirAsync(int id);
+}</pre><button type="button" class="copiar">Copiar</button></div>
+<div class="quadro quadro--ok"><h3>O que observar</h3>
+<ul>
+<li>Só assinaturas</li>
+<li>Tudo <code>Task</code></li>
+<li><code>Categoria?</code>: pode não existir</li>
+<li>Nada de EF Core aqui</li>
+</ul></div>
+</div>
+<p class="contador" data-contador="">Duração: 4 min</p>
+</div></section>
+
+<section class="slide" data-bloco="Fábrica e interfaces" data-inicio="00:42" data-rotulo="Desafio 1" data-tipo="pratica" data-titulo-bloco="interfaces de Fornecedor e Produto">
+<div class="slide__corpo">
+<div class="etiquetas"><span class="etiqueta etiqueta--pratica">Desafio 1</span><span class="etiqueta etiqueta--arquivo">IFornecedorService · IProdutoService</span><span class="etiqueta">5 min, individual</span></div>
+<h2>Sua vez: as interfaces de Fornecedor e Produto</h2>
+<div class="lado-a-lado lado-a-lado--desafio">
+<div class="quadro"><h3>Requisitos</h3>
+<ul>
+<li>Os mesmos cinco métodos do <code>ICategoriaService</code></li>
+<li><code>IFornecedorService</code> trabalha com <code>Fornecedor</code></li>
+<li><code>IProdutoService</code> trabalha com <code>Produto</code></li>
+<li>Um comentário curto acima de cada método</li>
+</ul></div>
+<div class="quadro quadro--ok"><h3>Como fazer</h3>
+<ol>
+<li>Copie o <code>ICategoriaService.cs</code></li>
+<li>Troque Categoria pelo novo tipo</li>
+<li><code>dotnet build</code></li>
+</ol></div>
+</div>
+<p class="contador" data-contador="">Duração: 5 min</p>
+</div></section>
+
+<section class="slide slide--codigo" data-bloco="Fábrica e interfaces" data-inicio="00:47" data-rotulo="Correção 1" data-tipo="pratica" data-titulo-bloco="correção: interfaces">
+<div class="slide__corpo">
+<div class="etiquetas"><span class="etiqueta etiqueta--pratica">Correção</span><span class="etiqueta etiqueta--arquivo">IFornecedorService · IProdutoService</span><span class="etiqueta">3 min</span></div>
+<h2>Correção: as interfaces</h2>
+<div class="lado-a-lado lado-a-lado--igual">
+<div class="copiavel"><pre class="prompt codigo codigo--mini">// Services/Interfaces/IFornecedorService.cs
+using ControleEstoque.Models;
+
+namespace ControleEstoque.Services.Interfaces;
+
+// Contrato do cadastro de fornecedores: o que a tela pode pedir
+public interface IFornecedorService
+{
+    // Lista todos os fornecedores em ordem de razão social
+    Task&lt;IEnumerable&lt;Fornecedor&gt;&gt; ListarTodosAsync();
+
+    // Busca um fornecedor pelo Id; devolve null quando não existe
+    Task&lt;Fornecedor?&gt; ObterPorIdAsync(int id);
+
+    // Inclui o fornecedor e devolve o Id gerado pelo banco
+    Task&lt;int&gt; AdicionarAsync(Fornecedor fornecedor);
+
+    // Altera o fornecedor; devolve false quando o Id não existe
+    Task&lt;bool&gt; AlterarAsync(Fornecedor fornecedor);
+
+    // Exclui o fornecedor; devolve false quando o Id não existe
+    Task&lt;bool&gt; ExcluirAsync(int id);
+}</pre><button type="button" class="copiar">Copiar</button></div>
+<div class="copiavel"><pre class="prompt codigo codigo--mini">// Services/Interfaces/IProdutoService.cs
+using ControleEstoque.Models;
+
+namespace ControleEstoque.Services.Interfaces;
+
+// Contrato do cadastro de produtos: o que a tela pode pedir
+public interface IProdutoService
+{
+    // Lista todos os produtos com categoria, fornecedor e saldo
+    Task&lt;IEnumerable&lt;Produto&gt;&gt; ListarTodosAsync();
+
+    // Busca um produto pelo Id; devolve null quando não existe
+    Task&lt;Produto?&gt; ObterPorIdAsync(int id);
+
+    // Inclui o produto (e o estoque dele) e devolve o Id gerado pelo banco
+    Task&lt;int&gt; AdicionarAsync(Produto produto);
+
+    // Altera o produto; devolve false quando o Id não existe
+    Task&lt;bool&gt; AlterarAsync(Produto produto);
+
+    // Exclui o produto; devolve false quando o Id não existe
+    Task&lt;bool&gt; ExcluirAsync(int id);
+}</pre><button type="button" class="copiar">Copiar</button></div>
+</div>
+<p class="contador" data-contador="">Duração: 3 min</p>
+</div></section>
+
+<section class="slide slide--codigo" data-bloco="CategoriaService" data-inicio="00:50" data-rotulo="Prática 3" data-tipo="pratica" data-titulo-bloco="CategoriaService: ler e incluir">
+<div class="slide__corpo">
+<div class="etiquetas"><span class="etiqueta etiqueta--pratica">Prática 3</span><span class="etiqueta etiqueta--arquivo">CategoriaService.cs</span><span class="etiqueta">7 min · 1/2</span></div>
+<h2>CategoriaService: construtor, ler e incluir</h2>
+<div class="lado-a-lado lado-a-lado--sql">
+<div class="copiavel"><pre class="prompt codigo codigo--mini">// Services/Implementations/CategoriaService.cs
+using ControleEstoque.Data;
+using ControleEstoque.Models;
+using ControleEstoque.Services.Interfaces;
+using Microsoft.EntityFrameworkCore;
+
+namespace ControleEstoque.Services.Implementations;
+
+// Implementação do cadastro de categorias com EF Core
+public class CategoriaService : ICategoriaService
+{
+    // Dependência do serviço: ele não cria a fábrica, só a recebe e usa
+    private readonly IDbContextFactory&lt;EstoqueDbContext&gt; _fabrica;
+
+    // Injeção de dependência (o "D" do SOLID): o serviço declara do que precisa no
+    // construtor e o contêiner entrega a fábrica registrada no Program.cs
+    public CategoriaService(IDbContextFactory&lt;EstoqueDbContext&gt; fabrica)
+    {
+        _fabrica = fabrica;
+    }
+
+    // Lista todas as categorias em ordem alfabética, sem rastreamento
+    public async Task&lt;IEnumerable&lt;Categoria&gt;&gt; ListarTodosAsync()
+    {
+        await using EstoqueDbContext contexto = await _fabrica.CreateDbContextAsync();
+
+        return await contexto.Categorias
+            .AsNoTracking()
+            .OrderBy(c =&gt; c.Nome)
+            .ToListAsync();
+    }
+
+    // Busca uma categoria pelo Id; devolve null quando não existe
+    public async Task&lt;Categoria?&gt; ObterPorIdAsync(int id)
+    {
+        await using EstoqueDbContext contexto = await _fabrica.CreateDbContextAsync();
+
+        return await contexto.Categorias
+            .AsNoTracking()
+            .FirstOrDefaultAsync(c =&gt; c.Id == id);
+    }
+
+    // Inclui a categoria e devolve o Id gerado pelo banco
+    public async Task&lt;int&gt; AdicionarAsync(Categoria categoria)
+    {
+        await using EstoqueDbContext contexto = await _fabrica.CreateDbContextAsync();
+
+        bool nomeEmUso = await contexto.Categorias
+            .AnyAsync(c =&gt; c.Nome == categoria.Nome);
+        if (nomeEmUso)
+        {
+            throw new InvalidOperationException($"Já existe uma categoria chamada '{categoria.Nome}'.");
+        }
+
+        contexto.Categorias.Add(categoria);
+        await contexto.SaveChangesAsync();
+        return categoria.Id;
+    }
+}</pre><button type="button" class="copiar">Copiar</button></div>
+<div class="quadro quadro--ok"><h3>O que observar</h3>
+<ul>
+<li>Construtor recebe a fábrica</li>
+<li><code>await using</code> em todo método</li>
+<li>Leitura com <code>AsNoTracking</code></li>
+<li>Nome repetido: exceção</li>
+</ul></div>
+</div>
+<p class="contador" data-contador="">Duração: 7 min</p>
+</div></section>
+
+<section class="slide slide--codigo" data-bloco="CategoriaService" data-inicio="00:57" data-rotulo="Prática 4" data-tipo="pratica" data-titulo-bloco="CategoriaService: alterar e excluir">
+<div class="slide__corpo">
+<div class="etiquetas"><span class="etiqueta etiqueta--pratica">Prática 4</span><span class="etiqueta etiqueta--arquivo">CategoriaService.cs</span><span class="etiqueta">6 min · 2/2</span></div>
+<h2>CategoriaService: alterar e excluir</h2>
+<div class="lado-a-lado lado-a-lado--sql">
+<div class="copiavel"><pre class="prompt codigo codigo--mini">// CategoriaService.cs: antes da última chave
+    // Altera a categoria campo a campo; devolve false quando o Id não existe
+    public async Task&lt;bool&gt; AlterarAsync(Categoria categoria)
+    {
+        await using EstoqueDbContext contexto = await _fabrica.CreateDbContextAsync();
+
+        Categoria? existente = await contexto.Categorias.FindAsync(categoria.Id);
+        if (existente == null)
+        {
+            return false;
+        }
+
+        bool nomeEmUso = await contexto.Categorias
+            .AnyAsync(c =&gt; c.Nome == categoria.Nome &amp;&amp; c.Id != categoria.Id);
+        if (nomeEmUso)
+        {
+            throw new InvalidOperationException($"Já existe uma categoria chamada '{categoria.Nome}'.");
+        }
+
+        existente.Nome = categoria.Nome;
+        existente.Descricao = categoria.Descricao;
+        existente.Ativo = categoria.Ativo;
+
+        await contexto.SaveChangesAsync();
+        return true;
+    }
+
+    // Exclui a categoria; recusa se houver produtos nela
+    public async Task&lt;bool&gt; ExcluirAsync(int id)
+    {
+        await using EstoqueDbContext contexto = await _fabrica.CreateDbContextAsync();
+
+        Categoria? existente = await contexto.Categorias.FindAsync(id);
+        if (existente == null)
+        {
+            return false;
+        }
+
+        bool temProdutos = await contexto.Produtos
+            .AnyAsync(p =&gt; p.CategoriaId == id);
+        if (temProdutos)
+        {
+            throw new InvalidOperationException("Esta categoria tem produtos e não pode ser excluída. Desative-a.");
+        }
+
+        contexto.Categorias.Remove(existente);
+        await contexto.SaveChangesAsync();
+        return true;
+    }</pre><button type="button" class="copiar">Copiar</button></div>
+<div class="quadro quadro--ok"><h3>O que observar</h3>
+<ul>
+<li><code>FindAsync</code>: busca rastreada</li>
+<li>Não achou: <code>false</code></li>
+<li>Campo a campo</li>
+<li>Tem produtos: não exclui</li>
+</ul></div>
+</div>
+<p class="contador" data-contador="">Duração: 6 min</p>
+</div></section>
+
+<section class="slide slide--codigo" data-bloco="CategoriaService" data-inicio="01:03" data-rotulo="Prática 5" data-tipo="pratica" data-titulo-bloco="registrar o CategoriaService">
+<div class="slide__corpo">
+<div class="etiquetas"><span class="etiqueta etiqueta--pratica">Prática 5</span><span class="etiqueta etiqueta--arquivo">Program.cs</span><span class="etiqueta">3 min</span></div>
+<h2>Registre o CategoriaService</h2>
+<div class="lado-a-lado lado-a-lado--largo">
+<div class="copiavel"><pre class="prompt codigo codigo--mini">// Program.cs: novos usings no topo
+using ControleEstoque.Services.Implementations;
+using ControleEstoque.Services.Interfaces;
+
+// Program.cs: logo depois do AddDbContextFactory
+// Serviços da aplicação: a tela pede a interface, o contêiner entrega a implementação.
+// Scoped: uma instância por circuito (cada aba do navegador conectada ao servidor)
+builder.Services.AddScoped&lt;ICategoriaService, CategoriaService&gt;();</pre><button type="button" class="copiar">Copiar</button></div>
+<div class="quadro quadro--ok"><h3>Confira</h3>
+<ol>
+<li>Interface primeiro, classe depois</li>
+<li>Antes do <code>builder.Build()</code></li>
+<li><code>dotnet build</code> sem erros</li>
+</ol></div>
+</div>
+<p class="contador" data-contador="">Duração: 3 min</p>
+</div></section>
+
+<section class="slide" data-bloco="Desafio: Fornecedor" data-inicio="01:06" data-rotulo="Desafio 2" data-tipo="pratica" data-titulo-bloco="serviço de Fornecedor">
+<div class="slide__corpo">
+<div class="etiquetas"><span class="etiqueta etiqueta--pratica">Desafio 2</span><span class="etiqueta etiqueta--arquivo">IFornecedorService · FornecedorService</span><span class="etiqueta">13 min, individual</span></div>
+<h2>Sua vez: o FornecedorService</h2>
+<div class="lado-a-lado lado-a-lado--desafio">
+<div class="quadro"><h3>Requisitos</h3>
+<ul>
+<li>Listar em ordem de <code>RazaoSocial</code></li>
+<li>Adicionar e Alterar: recusar <strong>CNPJ</strong> repetido</li>
+<li>Alterar: RazaoSocial, CNPJ, Email, Telefone, Endereco, Ativo</li>
+<li>Excluir: recusar se houver produtos do fornecedor</li>
+<li>Registrar com <code>AddScoped</code> no <code>Program.cs</code></li>
+</ul></div>
+<div class="quadro quadro--ok"><h3>Como fazer</h3>
+<ol>
+<li>Abra o <code>CategoriaService.cs</code> ao lado</li>
+<li>Copie e troque Categoria por Fornecedor</li>
+<li>Ajuste a ordem, a regra única e os campos</li>
+<li><code>dotnet build</code> sem erros</li>
+</ol></div>
+</div>
+<p class="contador" data-contador="">Duração: 13 min</p>
+</div></section>
+
+<section class="slide slide--codigo" data-bloco="Desafio: Fornecedor" data-inicio="01:19" data-rotulo="Correção 2" data-tipo="pratica" data-titulo-bloco="correção: FornecedorService (1/2)">
+<div class="slide__corpo">
+<div class="etiquetas"><span class="etiqueta etiqueta--pratica">Correção</span><span class="etiqueta etiqueta--arquivo">FornecedorService.cs</span><span class="etiqueta">4 min · 1/2</span></div>
+<h2>Correção: ler e incluir</h2>
+<div class="lado-a-lado lado-a-lado--sql">
+<div class="copiavel"><pre class="prompt codigo codigo--mini">// Services/Implementations/FornecedorService.cs
+using ControleEstoque.Data;
+using ControleEstoque.Models;
+using ControleEstoque.Services.Interfaces;
+using Microsoft.EntityFrameworkCore;
+
+namespace ControleEstoque.Services.Implementations;
+
+// Implementação do cadastro de fornecedores com EF Core
+public class FornecedorService : IFornecedorService
+{
+    // Dependência do serviço: ele não cria a fábrica, só a recebe e usa
+    private readonly IDbContextFactory&lt;EstoqueDbContext&gt; _fabrica;
+
+    // Injeção de dependência (o "D" do SOLID): o serviço declara do que precisa no
+    // construtor e o contêiner entrega a fábrica registrada no Program.cs
+    public FornecedorService(IDbContextFactory&lt;EstoqueDbContext&gt; fabrica)
+    {
+        _fabrica = fabrica;
+    }
+
+    // Lista todos os fornecedores por razão social, sem rastreamento
+    public async Task&lt;IEnumerable&lt;Fornecedor&gt;&gt; ListarTodosAsync()
+    {
+        await using EstoqueDbContext contexto = await _fabrica.CreateDbContextAsync();
+
+        return await contexto.Fornecedores
+            .AsNoTracking()
+            .OrderBy(f =&gt; f.RazaoSocial)
+            .ToListAsync();
+    }
+
+    // Busca um fornecedor pelo Id; devolve null quando não existe
+    public async Task&lt;Fornecedor?&gt; ObterPorIdAsync(int id)
+    {
+        await using EstoqueDbContext contexto = await _fabrica.CreateDbContextAsync();
+
+        return await contexto.Fornecedores
+            .AsNoTracking()
+            .FirstOrDefaultAsync(f =&gt; f.Id == id);
+    }
+
+    // Inclui o fornecedor e devolve o Id gerado pelo banco
+    public async Task&lt;int&gt; AdicionarAsync(Fornecedor fornecedor)
+    {
+        await using EstoqueDbContext contexto = await _fabrica.CreateDbContextAsync();
+
+        bool cnpjEmUso = await contexto.Fornecedores
+            .AnyAsync(f =&gt; f.CNPJ == fornecedor.CNPJ);
+        if (cnpjEmUso)
+        {
+            throw new InvalidOperationException($"Já existe um fornecedor com o CNPJ {fornecedor.CNPJ}.");
+        }
+
+        contexto.Fornecedores.Add(fornecedor);
+        await contexto.SaveChangesAsync();
+        return fornecedor.Id;
+    }
+}</pre><button type="button" class="copiar">Copiar</button></div>
+<div class="quadro quadro--ok"><h3>Confira</h3>
+<ul>
+<li><code>Fornecedores</code> no DbSet</li>
+<li>Ordem por <code>RazaoSocial</code></li>
+<li>CNPJ repetido: exceção</li>
+</ul></div>
+</div>
+<p class="contador" data-contador="">Duração: 4 min</p>
+</div></section>
+
+<section class="slide slide--codigo" data-bloco="Desafio: Fornecedor" data-inicio="01:23" data-rotulo="Correção 3" data-tipo="pratica" data-titulo-bloco="correção: FornecedorService (2/2)">
+<div class="slide__corpo">
+<div class="etiquetas"><span class="etiqueta etiqueta--pratica">Correção</span><span class="etiqueta etiqueta--arquivo">FornecedorService · Program.cs</span><span class="etiqueta">3 min · 2/2</span></div>
+<h2>Correção: alterar, excluir e registrar</h2>
+<div class="lado-a-lado lado-a-lado--sql">
+<div class="copiavel"><pre class="prompt codigo codigo--mini">// FornecedorService.cs: antes da última chave
+    // Altera o fornecedor campo a campo; devolve false quando o Id não existe
+    public async Task&lt;bool&gt; AlterarAsync(Fornecedor fornecedor)
+    {
+        await using EstoqueDbContext contexto = await _fabrica.CreateDbContextAsync();
+
+        Fornecedor? existente = await contexto.Fornecedores.FindAsync(fornecedor.Id);
+        if (existente == null)
+        {
+            return false;
+        }
+
+        bool cnpjEmUso = await contexto.Fornecedores
+            .AnyAsync(f =&gt; f.CNPJ == fornecedor.CNPJ &amp;&amp; f.Id != fornecedor.Id);
+        if (cnpjEmUso)
+        {
+            throw new InvalidOperationException($"Já existe um fornecedor com o CNPJ {fornecedor.CNPJ}.");
+        }
+
+        existente.RazaoSocial = fornecedor.RazaoSocial;
+        existente.CNPJ = fornecedor.CNPJ;
+        existente.Email = fornecedor.Email;
+        existente.Telefone = fornecedor.Telefone;
+        existente.Endereco = fornecedor.Endereco;
+        existente.Ativo = fornecedor.Ativo;
+
+        await contexto.SaveChangesAsync();
+        return true;
+    }
+
+    // Exclui o fornecedor; recusa se houver produtos dele
+    public async Task&lt;bool&gt; ExcluirAsync(int id)
+    {
+        await using EstoqueDbContext contexto = await _fabrica.CreateDbContextAsync();
+
+        Fornecedor? existente = await contexto.Fornecedores.FindAsync(id);
+        if (existente == null)
+        {
+            return false;
+        }
+
+        bool temProdutos = await contexto.Produtos
+            .AnyAsync(p =&gt; p.FornecedorId == id);
+        if (temProdutos)
+        {
+            throw new InvalidOperationException("Este fornecedor tem produtos e não pode ser excluído. Desative-o.");
+        }
+
+        contexto.Fornecedores.Remove(existente);
+        await contexto.SaveChangesAsync();
+        return true;
+    }</pre><button type="button" class="copiar">Copiar</button></div>
+<div>
+<div class="copiavel"><pre class="prompt codigo codigo--mini">// Program.cs: depois do AddScoped de Categoria
+builder.Services.AddScoped&lt;IFornecedorService, FornecedorService&gt;();</pre><button type="button" class="copiar">Copiar</button></div>
+<div class="quadro quadro--ok"><h3>Confira</h3>
+<ul>
+<li>Seis campos no Alterar</li>
+<li><code>p.FornecedorId == id</code></li>
+<li><code>dotnet build</code></li>
+</ul></div>
+</div>
+</div>
+<p class="contador" data-contador="">Duração: 3 min</p>
+</div></section>
+
+<section class="slide slide--denso" data-bloco="Desafio: Produto" data-inicio="01:26" data-tipo="teoria" data-folha="13">
+<div class="slide__corpo">
+<h2>ProdutoService: o que muda</h2>
+<table class="tabela tabela--compacta">
+<thead><tr><th>Onde</th><th>O que muda</th><th>Por quê</th></tr></thead>
+<tbody>
+<tr><td>ListarTodos</td><td><code>.Include(Categoria, Fornecedor, Estoque)</code></td><td>A lista mostra nomes e saldo</td></tr>
+<tr><td>Adicionar</td><td><code>produto.Estoque = new Estoque()</code></td><td>Saldo zero gravado junto, num só <code>SaveChanges</code></td></tr>
+<tr><td>Excluir</td><td>Recusa se houver movimentações</td><td>O histórico não pode sumir</td></tr>
+</tbody>
+</table>
+</div></section>
+
+<section class="slide" data-bloco="Desafio: Produto" data-inicio="01:30" data-rotulo="Desafio 3" data-tipo="pratica" data-titulo-bloco="serviço de Produto">
+<div class="slide__corpo">
+<div class="etiquetas"><span class="etiqueta etiqueta--pratica">Desafio 3</span><span class="etiqueta etiqueta--arquivo">IProdutoService · ProdutoService</span><span class="etiqueta">11 min, individual</span></div>
+<h2>Sua vez: o ProdutoService</h2>
+<div class="lado-a-lado lado-a-lado--desafio">
+<div class="quadro"><h3>Requisitos</h3>
+<ul>
+<li>Listar por <code>Nome</code>, com <code>Include</code> de Categoria, Fornecedor e Estoque</li>
+<li>Adicionar: criar o <code>Estoque</code> com saldo 0 junto</li>
+<li>Alterar: Nome, Descricao, CodigoBarras, PrecoUnitario, CategoriaId, FornecedorId, Ativo</li>
+<li>Excluir: recusar se houver movimentações</li>
+<li>Registrar com <code>AddScoped</code> no <code>Program.cs</code></li>
+</ul></div>
+<div class="quadro quadro--ok"><h3>Dica</h3>
+<div class="copiavel"><pre class="prompt codigo codigo--mini">// Include: um por navegação
+.Include(p =&gt; p.Categoria)
+
+// Estoque junto com o produto
+Estoque estoque = new Estoque();
+estoque.QuantidadeAtual = 0;
+produto.Estoque = estoque;</pre><button type="button" class="copiar">Copiar</button></div></div>
+</div>
+<p class="contador" data-contador="">Duração: 11 min</p>
+</div></section>
+
+<section class="slide slide--codigo" data-bloco="Desafio: Produto" data-inicio="01:41" data-rotulo="Correção 4" data-tipo="pratica" data-titulo-bloco="correção: ProdutoService (1/2)">
+<div class="slide__corpo">
+<div class="etiquetas"><span class="etiqueta etiqueta--pratica">Correção</span><span class="etiqueta etiqueta--arquivo">ProdutoService.cs</span><span class="etiqueta">4 min · 1/2</span></div>
+<h2>Correção: ler e incluir com o estoque</h2>
+<div class="lado-a-lado lado-a-lado--sql">
+<div class="copiavel"><pre class="prompt codigo codigo--mini">// Services/Implementations/ProdutoService.cs
+using ControleEstoque.Data;
+using ControleEstoque.Models;
+using ControleEstoque.Services.Interfaces;
+using Microsoft.EntityFrameworkCore;
+
+namespace ControleEstoque.Services.Implementations;
+
+// Implementação do cadastro de produtos com EF Core
+public class ProdutoService : IProdutoService
+{
+    // Dependência do serviço: ele não cria a fábrica, só a recebe e usa
+    private readonly IDbContextFactory&lt;EstoqueDbContext&gt; _fabrica;
+
+    // Injeção de dependência (o "D" do SOLID): o serviço declara do que precisa no
+    // construtor e o contêiner entrega a fábrica registrada no Program.cs
+    public ProdutoService(IDbContextFactory&lt;EstoqueDbContext&gt; fabrica)
+    {
+        _fabrica = fabrica;
+    }
+
+    // Lista todos os produtos com categoria, fornecedor e saldo (Include)
+    public async Task&lt;IEnumerable&lt;Produto&gt;&gt; ListarTodosAsync()
+    {
+        await using EstoqueDbContext contexto = await _fabrica.CreateDbContextAsync();
+
+        return await contexto.Produtos
+            .AsNoTracking()
+            .Include(p =&gt; p.Categoria)
+            .Include(p =&gt; p.Fornecedor)
+            .Include(p =&gt; p.Estoque)
+            .OrderBy(p =&gt; p.Nome)
+            .ToListAsync();
+    }
+
+    // Busca um produto pelo Id; devolve null quando não existe
+    public async Task&lt;Produto?&gt; ObterPorIdAsync(int id)
+    {
+        await using EstoqueDbContext contexto = await _fabrica.CreateDbContextAsync();
+
+        return await contexto.Produtos
+            .AsNoTracking()
+            .FirstOrDefaultAsync(p =&gt; p.Id == id);
+    }
+
+    // Inclui o produto junto com o estoque dele (saldo zero), num único SaveChanges
+    public async Task&lt;int&gt; AdicionarAsync(Produto produto)
+    {
+        await using EstoqueDbContext contexto = await _fabrica.CreateDbContextAsync();
+
+        Estoque estoque = new Estoque();
+        estoque.QuantidadeAtual = 0;
+        produto.Estoque = estoque;
+
+        contexto.Produtos.Add(produto);
+        await contexto.SaveChangesAsync();
+        return produto.Id;
+    }
+}</pre><button type="button" class="copiar">Copiar</button></div>
+<div class="quadro quadro--ok"><h3>Confira</h3>
+<ul>
+<li>Três <code>Include</code></li>
+<li>Antes do <code>ToListAsync</code></li>
+<li>Estoque pendurado no produto</li>
+<li>Um só <code>SaveChanges</code></li>
+</ul></div>
+</div>
+<p class="contador" data-contador="">Duração: 4 min</p>
+</div></section>
+
+<section class="slide slide--codigo" data-bloco="Desafio: Produto" data-inicio="01:45" data-rotulo="Correção 5" data-tipo="pratica" data-titulo-bloco="correção: ProdutoService (2/2)">
+<div class="slide__corpo">
+<div class="etiquetas"><span class="etiqueta etiqueta--pratica">Correção</span><span class="etiqueta etiqueta--arquivo">ProdutoService · Program.cs</span><span class="etiqueta">3 min · 2/2</span></div>
+<h2>Correção: alterar, excluir e registrar</h2>
+<div class="lado-a-lado lado-a-lado--sql">
+<div class="copiavel"><pre class="prompt codigo codigo--mini">// ProdutoService.cs: antes da última chave
+    // Altera o produto campo a campo; devolve false quando o Id não existe
+    public async Task&lt;bool&gt; AlterarAsync(Produto produto)
+    {
+        await using EstoqueDbContext contexto = await _fabrica.CreateDbContextAsync();
+
+        Produto? existente = await contexto.Produtos.FindAsync(produto.Id);
+        if (existente == null)
+        {
+            return false;
+        }
+
+        existente.Nome = produto.Nome;
+        existente.Descricao = produto.Descricao;
+        existente.CodigoBarras = produto.CodigoBarras;
+        existente.PrecoUnitario = produto.PrecoUnitario;
+        existente.CategoriaId = produto.CategoriaId;
+        existente.FornecedorId = produto.FornecedorId;
+        existente.Ativo = produto.Ativo;
+
+        await contexto.SaveChangesAsync();
+        return true;
+    }
+
+    // Exclui o produto (o estoque vai junto, em cascata); recusa se houver movimentações
+    public async Task&lt;bool&gt; ExcluirAsync(int id)
+    {
+        await using EstoqueDbContext contexto = await _fabrica.CreateDbContextAsync();
+
+        Produto? existente = await contexto.Produtos.FindAsync(id);
+        if (existente == null)
+        {
+            return false;
+        }
+
+        bool temMovimentacoes = await contexto.Movimentacoes
+            .AnyAsync(m =&gt; m.ProdutoId == id);
+        if (temMovimentacoes)
+        {
+            throw new InvalidOperationException("Este produto tem movimentações e não pode ser excluído. Desative-o.");
+        }
+
+        contexto.Produtos.Remove(existente);
+        await contexto.SaveChangesAsync();
+        return true;
+    }</pre><button type="button" class="copiar">Copiar</button></div>
+<div>
+<div class="copiavel"><pre class="prompt codigo codigo--mini">// Program.cs: depois do AddScoped de Fornecedor
+builder.Services.AddScoped&lt;IProdutoService, ProdutoService&gt;();</pre><button type="button" class="copiar">Copiar</button></div>
+<div class="quadro quadro--ok"><h3>Confira</h3>
+<ul>
+<li>Sete campos no Alterar</li>
+<li>Movimentações no Excluir</li>
+<li><code>dotnet build</code></li>
+</ul></div>
+</div>
+</div>
+<p class="contador" data-contador="">Duração: 3 min</p>
+</div></section>
+
+<section class="slide slide--codigo" data-bloco="Teste" data-inicio="01:48" data-tipo="teoria" data-folha="14">
+<div class="slide__corpo">
+<h2>Program.cs completo, bloco a bloco</h2>
+<div class="quadro quadro--ouro"><p><strong>Antes</strong> do <code>builder.Build()</code>: o que existe (MudBlazor, banco, nossos serviços). <strong>Depois</strong>: o caminho de cada requisição.</p></div>
+<div class="copiavel"><pre class="prompt codigo codigo--mini">// Program.cs: como fica no fim da camada de serviços
+using ControleEstoque.Components;
+using ControleEstoque.Data;
+using ControleEstoque.Services.Implementations;
+using ControleEstoque.Services.Interfaces;
+using Microsoft.EntityFrameworkCore;
+using MudBlazor.Services;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// MudBlazor: diálogos, avisos (snackbar), popovers e tema
+builder.Services.AddMudServices();
+
+// EF Core: fábrica de DbContext, um contexto curto por operação
+builder.Services.AddDbContextFactory&lt;EstoqueDbContext&gt;(options =&gt;
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+// Serviços da aplicação: a tela pede a interface, o contêiner entrega a implementação.
+// Scoped: uma instância por circuito (cada aba do navegador conectada ao servidor)
+builder.Services.AddScoped&lt;ICategoriaService, CategoriaService&gt;();
+builder.Services.AddScoped&lt;IFornecedorService, FornecedorService&gt;();
+builder.Services.AddScoped&lt;IProdutoService, ProdutoService&gt;();
+
+// Blazor: componentes Razor com interatividade no servidor
+builder.Services.AddRazorComponents()
+    .AddInteractiveServerComponents();
+
+var app = builder.Build();
+
+// Configure the HTTP request pipeline.
+if (!app.Environment.IsDevelopment())
+{
+    app.UseExceptionHandler("/Error", createScopeForErrors: true);
+    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
+    app.UseHsts();
+}
+app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
+
+app.UseHttpsRedirection();
+
+
+app.UseAntiforgery();
+
+app.MapStaticAssets();
+app.MapRazorComponents&lt;App&gt;()
+    .AddInteractiveServerRenderMode();
+
+app.Run();</pre><button type="button" class="copiar">Copiar</button></div>
+</div></section>
+
+<section class="slide slide--codigo" data-bloco="Teste" data-inicio="01:50" data-rotulo="Prática 6" data-tipo="pratica" data-titulo-bloco="teste de fumaça">
+<div class="slide__corpo">
+<div class="etiquetas"><span class="etiqueta etiqueta--pratica">Prática 6</span><span class="etiqueta etiqueta--arquivo">_Imports.razor · Home.razor</span><span class="etiqueta">7 min</span></div>
+<h2>Teste de fumaça: a Home chama os três serviços</h2>
+<div class="lado-a-lado lado-a-lado--igual">
+<div class="copiavel"><pre class="prompt codigo codigo--mini">@* Components/Pages/Home.razor: substitua tudo *@
+@page "/"
+@inject ICategoriaService CategoriaService
+@inject IFornecedorService FornecedorService
+@inject IProdutoService ProdutoService
+
+&lt;PageTitle&gt;Controle de Estoque&lt;/PageTitle&gt;
+
+&lt;MudText Typo="Typo.h4" GutterBottom="true"&gt;Controle de Estoque&lt;/MudText&gt;
+
+@if (_erro is not null)
+{
+    &lt;MudAlert Severity="Severity.Error"&gt;Erro: @_erro&lt;/MudAlert&gt;
+}
+else
+{
+    &lt;MudText&gt;Categorias: @_categorias · Fornecedores: @_fornecedores · Produtos: @_produtos&lt;/MudText&gt;
+}
+
+@code {
+    private string? _erro;
+    private int _categorias;
+    private int _fornecedores;
+    private int _produtos;
+
+    // Teste de fumaça: cada serviço lista os seus registros pelo banco
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            IEnumerable&lt;Categoria&gt; categorias = await CategoriaService.ListarTodosAsync();
+            _categorias = categorias.Count();
+
+            IEnumerable&lt;Fornecedor&gt; fornecedores = await FornecedorService.ListarTodosAsync();
+            _fornecedores = fornecedores.Count();
+
+            IEnumerable&lt;Produto&gt; produtos = await ProdutoService.ListarTodosAsync();
+            _produtos = produtos.Count();
+        }
+        catch (Exception ex)
+        {
+            _erro = ex.Message;
+        }
+    }
+}</pre><button type="button" class="copiar">Copiar</button></div>
+<div>
+<div class="copiavel"><pre class="prompt codigo codigo--mini">@* Components/_Imports.razor: no fim *@
+@using ControleEstoque.Models
+@using ControleEstoque.Services.Interfaces</pre><button type="button" class="copiar">Copiar</button></div>
+<div class="quadro quadro--ok"><p><code>dotnet run</code>: <strong>Categorias: 4 · Fornecedores: 2 · Produtos: 0</strong>. Erro em vermelho? A mensagem diz qual peça falta.</p></div>
+</div>
+</div>
+<p class="contador" data-contador="">Duração: 7 min</p>
+</div></section>
+
+<section class="slide slide--denso" data-bloco="Encerramento" data-inicio="01:57" data-tipo="teoria" data-folha="15">
+<div class="slide__corpo">
+<h2>O que construímos hoje</h2>
+<ul class="regras">
+<li>Injeção de dependência: cada classe pede pelo construtor; o Program.cs registra.</li>
+<li>Fábrica do DbContext (Singleton) e três serviços (Scoped).</li>
+<li>Três interfaces com os mesmos cinco métodos.</li>
+<li>Implementações: <code>AsNoTracking</code>, campo a campo, regras no serviço.</li>
+<li>Tudo provado pelo teste de fumaça.</li>
+</ul>
+<div class="quadro quadro--ouro"><p><strong>Próxima aula:</strong> as telas. Elas só vão pedir as interfaces de hoje, com <code>@inject</code>.</p></div>
+</div></section>
+
+<section class="slide" data-bloco="Práticas complementares" data-duracao="5" data-inicio="02:00" data-rotulo="Prática complementar 1" data-tipo="extra">
+<div class="slide__corpo">
+<div class="etiquetas"><span class="etiqueta etiqueta--extra">Prática complementar 1</span><span class="etiqueta">5 min, turma</span></div>
+<h2>Veja o SQL que cada método gera</h2>
+<div class="copiavel"><pre class="prompt codigo codigo--mini">// Program.cs: troque o AddDbContextFactory por esta versão
+builder.Services.AddDbContextFactory&lt;EstoqueDbContext&gt;(options =&gt;
+{
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
+
+    // Só em desenvolvimento: mostra o SQL no console do dotnet run
+    if (builder.Environment.IsDevelopment())
+    {
+        options.LogTo(Console.WriteLine, LogLevel.Information);
+    }
+});</pre><button type="button" class="copiar">Copiar</button></div>
+<p>Rode, abra a Home e procure no console o <code>SELECT</code> com <code>LEFT JOIN</code> do <code>ListarTodosAsync</code> de produtos.</p>
+<p class="contador" data-contador="">Duração sugerida: 5 min</p>
+</div></section>
+
+</main>
+
+<nav class="linha" aria-label="Navegação da aula">
+  <button type="button" data-acao="anterior" aria-label="Slide anterior">◀</button>
+  <div class="trilha"><button type="button" class="segmento segmento--teoria ativo" title="Abertura: 19:00 a 19:05" style="width: 4.16667%;">Abertura  19:00</button><button type="button" class="segmento segmento--teoria" title="Injeção de dependência: 19:05 a 19:15" style="width: 8.33333%;">Injeção de dependência  19:05</button><button type="button" class="segmento segmento--teoria" title="DbContext: injetado × fábrica: 19:15 a 19:25" style="width: 8.33333%;">DbContext: injetado × fábrica  19:15</button><button type="button" class="segmento segmento--pratica" title="Fábrica e interfaces: 19:25 a 19:50" style="width: 20.8333%;">Fábrica e interfaces  19:25</button><button type="button" class="segmento segmento--pratica" title="CategoriaService: 19:50 a 20:06" style="width: 13.3333%;">CategoriaService  19:50</button><button type="button" class="segmento segmento--pratica" title="Desafio: Fornecedor: 20:06 a 20:26" style="width: 16.6667%;">Desafio: Fornecedor  20:06</button><button type="button" class="segmento segmento--teoria" title="Desafio: Produto: 20:26 a 20:48" style="width: 18.3333%;">Desafio: Produto  20:26</button><button type="button" class="segmento segmento--teoria" title="Teste: 20:48 a 20:57" style="width: 7.5%;">Teste  20:48</button><button type="button" class="segmento segmento--teoria" title="Encerramento: 20:57 a 21:00" style="width: 2.5%;">Encerramento  20:57</button><span class="marcador" style="left: 0%;"></span></div><button type="button" class="segmento segmento--extra" title="Práticas complementares: opcionais, sem horário (tecla X)">Complementares</button>
+  <button type="button" data-acao="proximo" aria-label="Próximo slide">▶</button>
+  <span class="posicao">1/31  fl. 01  (19:00)</span>
+  <button type="button" data-acao="indice" aria-label="Índice (G)">☰</button>
+  <button type="button" data-acao="tela-cheia" aria-label="Tela cheia (F)">⛶</button>
+  <button type="button" data-acao="ajuda" aria-label="Atalhos (?)">?</button>
+</nav>
+
+<div class="sobreposicao sobreposicao--indice" role="dialog" aria-label="Índice da aula">
+  <h2>Índice da aula</h2>
+  <ol class="indice"><li><button type="button"><span class="indice__hora">19:00</span><span class="indice__cor" style="background:#29B6F6"></span><span>fl. 01  A camada de serviços</span></button></li><li><button type="button"><span class="indice__hora">19:01</span><span class="indice__cor" style="background:#29B6F6"></span><span>fl. 02  Como será o encontro</span></button></li><li><button type="button"><span class="indice__hora">19:03</span><span class="indice__cor" style="background:#29B6F6"></span><span>fl. 03  O roteiro da camada de serviços</span></button></li><li><button type="button"><span class="indice__hora">19:05</span><span class="indice__cor" style="background:#29B6F6"></span><span>fl. 04  O que o template já configurou</span></button></li><li><button type="button"><span class="indice__hora">19:08</span><span class="indice__cor" style="background:#29B6F6"></span><span>fl. 05  Injeção de dependência: a classe pede, o contêiner entrega</span></button></li><li><button type="button"><span class="indice__hora">19:12</span><span class="indice__cor" style="background:#29B6F6"></span><span>fl. 06  Tempo de vida: Singleton, Scoped e Transient</span></button></li><li><button type="button"><span class="indice__hora">19:15</span><span class="indice__cor" style="background:#29B6F6"></span><span>fl. 07  Duas formas de usar o DbContext</span></button></li><li><button type="button"><span class="indice__hora">19:18</span><span class="indice__cor" style="background:#29B6F6"></span><span>fl. 08  Quanto tempo vive o DbContext</span></button></li><li><button type="button"><span class="indice__hora">19:21</span><span class="indice__cor" style="background:#29B6F6"></span><span>fl. 09  Sessão inteira: problemas 1 e 2</span></button></li><li><button type="button"><span class="indice__hora">19:23</span><span class="indice__cor" style="background:#29B6F6"></span><span>fl. 10  Sessão inteira: problemas 3 e 4</span></button></li><li><button type="button"><span class="indice__hora">19:25</span><span class="indice__cor" style="background:#00B85C"></span><span>Prática 1: Registre o DbContext no Program.cs</span></button></li><li><button type="button"><span class="indice__hora">19:31</span><span class="indice__cor" style="background:#29B6F6"></span><span>fl. 11  Anatomia de um serviço</span></button></li><li><button type="button"><span class="indice__hora">19:35</span><span class="indice__cor" style="background:#29B6F6"></span><span>fl. 12  Por que repetir o await using em todo método</span></button></li><li><button type="button"><span class="indice__hora">19:38</span><span class="indice__cor" style="background:#29B6F6"></span><span>fl. 12-A  Cuidados com exemplos da internet</span></button></li><li><button type="button"><span class="indice__hora">19:38</span><span class="indice__cor" style="background:#00B85C"></span><span>Prática 2: O contrato das categorias</span></button></li><li><button type="button"><span class="indice__hora">19:42</span><span class="indice__cor" style="background:#00B85C"></span><span>Desafio 1: Sua vez: as interfaces de Fornecedor e Produto</span></button></li><li><button type="button"><span class="indice__hora">19:47</span><span class="indice__cor" style="background:#00B85C"></span><span>Correção 1: Correção: as interfaces</span></button></li><li><button type="button"><span class="indice__hora">19:50</span><span class="indice__cor" style="background:#00B85C"></span><span>Prática 3: CategoriaService: construtor, ler e incluir</span></button></li><li><button type="button"><span class="indice__hora">19:57</span><span class="indice__cor" style="background:#00B85C"></span><span>Prática 4: CategoriaService: alterar e excluir</span></button></li><li><button type="button"><span class="indice__hora">20:03</span><span class="indice__cor" style="background:#00B85C"></span><span>Prática 5: Registre o CategoriaService</span></button></li><li><button type="button"><span class="indice__hora">20:06</span><span class="indice__cor" style="background:#00B85C"></span><span>Desafio 2: Sua vez: o FornecedorService</span></button></li><li><button type="button"><span class="indice__hora">20:19</span><span class="indice__cor" style="background:#00B85C"></span><span>Correção 2: Correção: ler e incluir</span></button></li><li><button type="button"><span class="indice__hora">20:23</span><span class="indice__cor" style="background:#00B85C"></span><span>Correção 3: Correção: alterar, excluir e registrar</span></button></li><li><button type="button"><span class="indice__hora">20:26</span><span class="indice__cor" style="background:#29B6F6"></span><span>fl. 13  ProdutoService: o que muda</span></button></li><li><button type="button"><span class="indice__hora">20:30</span><span class="indice__cor" style="background:#00B85C"></span><span>Desafio 3: Sua vez: o ProdutoService</span></button></li><li><button type="button"><span class="indice__hora">20:41</span><span class="indice__cor" style="background:#00B85C"></span><span>Correção 4: Correção: ler e incluir com o estoque</span></button></li><li><button type="button"><span class="indice__hora">20:45</span><span class="indice__cor" style="background:#00B85C"></span><span>Correção 5: Correção: alterar, excluir e registrar</span></button></li><li><button type="button"><span class="indice__hora">20:48</span><span class="indice__cor" style="background:#29B6F6"></span><span>fl. 14  Program.cs completo, bloco a bloco</span></button></li><li><button type="button"><span class="indice__hora">20:50</span><span class="indice__cor" style="background:#00B85C"></span><span>Prática 6: Teste de fumaça: a Home chama os três serviços</span></button></li><li><button type="button"><span class="indice__hora">20:57</span><span class="indice__cor" style="background:#29B6F6"></span><span>fl. 15  O que construímos hoje</span></button></li><li><button type="button"><span class="indice__hora">21:00</span><span class="indice__cor" style="background:#9B51E0"></span><span>Prática complementar 1: Veja o SQL que cada método gera</span></button></li></ol>
+</div>
+
+<div class="sobreposicao sobreposicao--ajuda" role="dialog" aria-label="Atalhos de teclado">
+  <h2>Atalhos de teclado</h2>
+  <dl class="teclas">
+    <div><dt><kbd>→</kbd> <kbd>Espaço</kbd> <kbd>PgDn</kbd></dt><dd>Próximo slide</dd></div>
+    <div><dt><kbd>←</kbd> <kbd>PgUp</kbd></dt><dd>Slide anterior</dd></div>
+    <div><dt><kbd>Home</kbd> <kbd>End</kbd></dt><dd>Primeiro e último slide</dd></div>
+    <div><dt><kbd>G</kbd></dt><dd>Índice com horários planejados</dd></div>
+    <div><dt><kbd>F</kbd></dt><dd>Tela cheia</dd></div>
+    <div><dt><kbd>O</kbd></dt><dd>Liga e desliga os slides de aprofundamento e verificação (fl. NN-A)</dd></div>
+    <div><dt><kbd>Esc</kbd></dt><dd>Fechar índice ou ajuda</dd></div>
+  </dl>
+</div>
+
+
+<script>
+(() => {
+  "use strict";
+
+  // ---------------------------------------------------------------------
+  // Configuração
+  // ---------------------------------------------------------------------
+  const corpo = document.body;
+  const DURACAO_AULA_MIN = Number(corpo.dataset.duracaoAula) || 200;   // padrão: 3h20 com intervalo
+  const TOLERANCIA_MIN = 2;              // folga para "no horário"
+  const AVISO_ANTECIPADO_MIN = 3;        // alerta amarelo antes do marco
+  const ehProfessor = corpo.dataset.modo === "professor";
+  const ehProjecao = corpo.dataset.modo === "projecao";   // arquivo próprio para compartilhar no Zoom
+  const CHAVE_ESTADO = `apresentacao-${corpo.dataset.aula}${ehProjecao ? "-projecao" : ""}`;
+  const ehPlateia = new URLSearchParams(location.search).has("plateia");
+  if (ehPlateia || ehProjecao) corpo.classList.add("plateia");
+  if (ehProfessor && !ehPlateia) corpo.classList.add("com-painel");
+
+  const palco = document.querySelector(".palco");
+  const slides = [...palco.querySelectorAll(":scope > .slide")];
+
+  // ---------------------------------------------------------------------
+  // Utilitários de tempo
+  // ---------------------------------------------------------------------
+  const paraMinutos = (hhmm) => {
+    const [h, m] = hhmm.split(":").map(Number);
+    return h * 60 + m;
+  };
+  // formata um número com dois dígitos
+  const doisDigitos = (n) => String(Math.floor(n)).padStart(2, "0");
+  const HORA_INICIO_MIN = paraMinutos(corpo.dataset.horaInicio || "00:00");  // relógio real, se configurado
+  // converte minutos de aula em hora do relógio
+  const formatarHoraAula = (min) => {
+    const real = min + HORA_INICIO_MIN;
+    return `${doisDigitos(real / 60)}:${doisDigitos(real % 60)}`;
+  };
+  // formata milissegundos como MM:SS
+  const formatarDuracao = (ms) => {
+    const total = Math.max(0, Math.round(ms / 1000));
+    return `${doisDigitos(total / 60)}:${doisDigitos(total % 60)}`;
+  };
+  // formata milissegundos como H:MM:SS
+  const formatarRelogio = (ms) => {
+    const s = Math.floor(ms / 1000);
+    return `${Math.floor(s / 3600)}:${doisDigitos((s % 3600) / 60)}:${doisDigitos(s % 60)}`;
+  };
+  // hora atual no formato HH:MM
+  const horaDoDia = (data) => data.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+
+  // ---------------------------------------------------------------------
+  // Modelo: horários planejados e blocos
+  // ---------------------------------------------------------------------
+  const inicioPlanejado = slides.map((s) => paraMinutos(s.dataset.inicio));
+
+  // slides "extra" são práticas complementares: sem horário, com duração sugerida
+  const ehExtra = (i) => slides[i].dataset.tipo === "extra";
+  // aprofundamentos e verificações: sem tempo planejado, podem ser pulados (tecla O)
+  const ehAprof = (i) => Boolean(slides[i].dataset.aprof);
+  // duração sugerida de uma prática complementar
+  const duracaoSugerida = (i) => Number(slides[i].dataset.duracao || 0);
+
+  // fim do trecho do slide = início do próximo slide com horário posterior
+  const fimPlanejado = slides.map((_, i) => {
+    if (ehExtra(i)) return inicioPlanejado[i] + duracaoSugerida(i);
+    if (ehAprof(i)) return inicioPlanejado[i];
+    const proximo = inicioPlanejado.find((t, j) => j > i && t > inicioPlanejado[i]);
+    return proximo ?? DURACAO_AULA_MIN;
+  });
+
+  // título visível do slide
+  const tituloDo = (slide) => (slide.querySelector("h1, h2")?.textContent ?? "").trim();
+
+  const blocos = [];
+  slides.forEach((slide, i) => {
+    const nome = slide.dataset.bloco;
+    const ultimo = blocos[blocos.length - 1];
+    if (ultimo && ultimo.nome === nome) {
+      ultimo.ultimoSlide = i;
+      return;
+    }
+    blocos.push({ nome, tipo: slide.dataset.tipo, opcional: ehExtra(i), inicio: inicioPlanejado[i], primeiroSlide: i, ultimoSlide: i });
+  });
+  blocos.forEach((b, i) => { b.fim = b.opcional ? b.inicio : (blocos[i + 1]?.inicio ?? DURACAO_AULA_MIN); });
+  const primeiroExtra = slides.findIndex((_, i) => ehExtra(i));
+  // bloco ao qual o slide pertence
+  const blocoDoSlide = (i) => blocos.find((b) => i >= b.primeiroSlide && i <= b.ultimoSlide);
+
+  // numeração "fl." apenas para os slides de teoria, igual ao material impresso
+  let folha = 0;
+  slides.forEach((s) => {
+    if (s.dataset.aprof && s.dataset.tipo === "teoria") s.dataset.folha = s.dataset.aprof;
+    else if (s.dataset.aprof) return; // exercício opcional: identificado pelo rótulo
+    else if (s.dataset.tipo === "teoria") s.dataset.folha = doisDigitos(++folha);
+  });
+
+  // ---------------------------------------------------------------------
+  // Estado
+  // ---------------------------------------------------------------------
+  const estado = {
+    atual: 0,
+    inicioEm: null,     // timestamp de início do cronômetro
+    pausadoEm: null,    // timestamp da pausa, se pausado
+    aprofundamentos: true, // exibir slides de aprofundamento na navegação
+    remoto: null,       // plateia: { decorridoMs, rodando, recebidoEm }
+  };
+
+  // restaura slide atual e cronômetro salvos no navegador
+  function carregarEstado() {
+    if (!ehProfessor || ehPlateia) return;
+    try {
+      const salvo = JSON.parse(localStorage.getItem(CHAVE_ESTADO) ?? "null");
+      if (salvo) Object.assign(estado, { atual: salvo.atual ?? 0, inicioEm: salvo.inicioEm, pausadoEm: salvo.pausadoEm, aprofundamentos: salvo.aprofundamentos ?? true });
+    } catch { /* armazenamento indisponível: começa do zero */ }
+  }
+
+  // grava slide atual e cronômetro no navegador
+  function salvarEstado() {
+    if (!ehProfessor || ehPlateia) return;
+    try {
+      localStorage.setItem(CHAVE_ESTADO, JSON.stringify({ atual: estado.atual, inicioEm: estado.inicioEm, pausadoEm: estado.pausadoEm, aprofundamentos: estado.aprofundamentos }));
+    } catch { /* sem persistência */ }
+  }
+
+  // indica se o cronômetro já foi iniciado
+  const cronometroAtivo = () => (ehPlateia ? estado.remoto !== null : estado.inicioEm !== null);
+  // indica se o cronômetro está correndo (não pausado)
+  const rodando = () => (ehPlateia ? estado.remoto?.rodando : estado.inicioEm !== null && estado.pausadoEm === null);
+
+  // tempo de aula decorrido, em milissegundos
+  function decorridoMs() {
+    if (ehPlateia) {
+      if (!estado.remoto) return 0;
+      const extra = estado.remoto.rodando ? Date.now() - estado.remoto.recebidoEm : 0;
+      return estado.remoto.decorridoMs + extra;
+    }
+    if (estado.inicioEm === null) return 0;
+    return (estado.pausadoEm ?? Date.now()) - estado.inicioEm;
+  }
+
+  // ---------------------------------------------------------------------
+  // Cronômetro (professor)
+  // ---------------------------------------------------------------------
+  function alternarCronometro() {
+    const agora = Date.now();
+    if (estado.inicioEm === null) estado.inicioEm = agora;
+    else if (estado.pausadoEm === null) estado.pausadoEm = agora;
+    else {
+      estado.inicioEm += agora - estado.pausadoEm;
+      estado.pausadoEm = null;
+    }
+    salvarEstado();
+    atualizarTudo();
+  }
+
+  // zera o cronômetro após confirmação
+  function zerarCronometro() {
+    if (!confirm("Zerar o cronômetro da aula?")) return;
+    estado.inicioEm = null;
+    estado.pausadoEm = null;
+    salvarEstado();
+    atualizarTudo();
+  }
+
+  // ---------------------------------------------------------------------
+  // Navegação
+  // ---------------------------------------------------------------------
+  function irPara(indice) {
+    const novo = Math.min(Math.max(indice, 0), slides.length - 1);
+    estado.atual = novo;
+    slides.forEach((s, i) => s.classList.toggle("atual", i === novo));
+    salvarEstado();
+    atualizarNotas();
+    atualizarTudo();
+  }
+  // com os aprofundamentos desligados, as setas pulam esses slides
+  function vizinho(direcao) {
+    let i = estado.atual + direcao;
+    while (!estado.aprofundamentos && i > 0 && i < slides.length - 1 && ehAprof(i)) i += direcao;
+    return i;
+  }
+  // vai para o próximo slide
+  const avancar = () => irPara(vizinho(1));
+  // volta para o slide anterior
+  const voltar = () => irPara(vizinho(-1));
+
+  // liga ou desliga os slides de aprofundamento
+  function alternarAprofundamentos() {
+    estado.aprofundamentos = !estado.aprofundamentos;
+    salvarEstado();
+    atualizarNotas();
+    atualizarTudo();
+  }
+
+  // ---------------------------------------------------------------------
+  // Escala do slide
+  // ---------------------------------------------------------------------
+  // a largura do slide só muda quando a área do palco muda de fato,
+  // e a alteração fica para o próximo quadro, fora do ciclo do ResizeObserver
+  let larguraAtual = 0;
+  let quadroPendente = 0;
+  // ajusta a largura do slide ao espaço disponível
+  function ajustarEscala() {
+    const area = palco.getBoundingClientRect();
+    const margem = ehPlateia ? 0 : 24;
+    const largura = Math.floor(Math.max(Math.min(area.width - margem, (area.height - margem) * 16 / 9), 200));
+    if (largura === larguraAtual) return;
+    larguraAtual = largura;
+    document.documentElement.style.setProperty("--largura-slide", `${largura}px`);
+  }
+  // agenda o ajuste de escala para o próximo quadro
+  function agendarEscala() {
+    cancelAnimationFrame(quadroPendente);
+    quadroPendente = requestAnimationFrame(ajustarEscala);
+  }
+
+  // ---------------------------------------------------------------------
+  // Contadores dentro dos slides de prática e intervalo
+  // ---------------------------------------------------------------------
+  function atualizarContadores() {
+    const i = estado.atual;
+    const contador = slides[i].querySelector("[data-contador]");
+    if (!contador) return;
+
+    const inicio = inicioPlanejado[i];
+    const fim = fimPlanejado[i];
+    const ehIntervalo = slides[i].dataset.tipo === "intervalo";
+
+    if (ehExtra(i)) {
+      contador.textContent = duracaoSugerida(i) ? `Duração sugerida: ${duracaoSugerida(i)} min` : "";
+      contador.classList.remove("esgotado");
+      return;
+    }
+
+    if (!cronometroAtivo()) {
+      contador.textContent = `Duração: ${fim - inicio} min`;
+      contador.classList.remove("esgotado");
+      return;
+    }
+
+    const restanteMs = fim * 60000 - decorridoMs();
+    if (ehIntervalo && restanteMs > 0) {
+      const retorno = new Date(Date.now() + restanteMs);
+      contador.textContent = `Retorno às ${horaDoDia(retorno)}  (${formatarDuracao(restanteMs)})`;
+    } else {
+      contador.textContent = restanteMs > 0 ? `Restam ${formatarDuracao(restanteMs)}` : "Tempo esgotado";
+    }
+    contador.classList.toggle("esgotado", restanteMs <= 0);
+  }
+
+  // ---------------------------------------------------------------------
+  // Linha do tempo
+  // ---------------------------------------------------------------------
+  const trilha = document.querySelector(".trilha");
+  const posicao = document.querySelector(".posicao");
+  let marcadorSlide = null;
+  let marcadorDecorrido = null;
+
+  // cria os segmentos da linha do tempo, um por bloco
+  function montarTrilha() {
+    if (!trilha) return;
+    blocos.forEach((b) => {
+      const botao = document.createElement("button");
+      botao.type = "button";
+      botao.className = `segmento segmento--${b.tipo}`;
+      if (b.opcional) {
+        botao.textContent = "Complementares";
+        botao.title = `${b.nome}: opcionais, sem horário (tecla X)`;
+      } else {
+        botao.style.width = `${((b.fim - b.inicio) / DURACAO_AULA_MIN) * 100}%`;
+        botao.textContent = `${b.nome}  ${formatarHoraAula(b.inicio)}`;
+        botao.title = `${b.nome}: ${formatarHoraAula(b.inicio)} a ${formatarHoraAula(b.fim)}`;
+      }
+      botao.addEventListener("click", () => irPara(b.primeiroSlide));
+      b.elemento = botao;
+      // o bloco opcional fica fora da trilha proporcional, para não distorcer a escala de 3h20
+      if (b.opcional) trilha.after(botao);
+      else trilha.append(botao);
+    });
+    marcadorSlide = document.createElement("span");
+    marcadorSlide.className = "marcador";
+    trilha.append(marcadorSlide);
+    if (ehProfessor) {
+      marcadorDecorrido = document.createElement("span");
+      marcadorDecorrido.className = "marcador marcador--decorrido";
+      trilha.append(marcadorDecorrido);
+    }
+  }
+
+  // move os marcadores da linha do tempo
+  function atualizarTrilha() {
+    if (!trilha) return;
+    const i = estado.atual;
+    const bloco = blocoDoSlide(i);
+    blocos.forEach((b) => b.elemento.classList.toggle("ativo", b === bloco));
+    marcadorSlide.hidden = ehExtra(i);
+    marcadorSlide.style.left = `${(Math.min(inicioPlanejado[i], DURACAO_AULA_MIN) / DURACAO_AULA_MIN) * 100}%`;
+    if (marcadorDecorrido) {
+      const min = Math.min(decorridoMs() / 60000, DURACAO_AULA_MIN);
+      marcadorDecorrido.hidden = !cronometroAtivo();
+      marcadorDecorrido.style.left = `${(min / DURACAO_AULA_MIN) * 100}%`;
+      marcadorDecorrido.dataset.hora = formatarHoraAula(min);
+    }
+    const rotulo = slides[i].dataset.folha ? `fl. ${slides[i].dataset.folha}` : slides[i].dataset.rotulo;
+    const horario = ehExtra(i) ? "opcional" : formatarHoraAula(inicioPlanejado[i]);
+    posicao.textContent = `${i + 1}/${slides.length}  ${rotulo}  (${horario})`;
+  }
+
+  // ---------------------------------------------------------------------
+  // Painel do professor
+  // ---------------------------------------------------------------------
+  const painel = document.querySelector(".painel");
+  // busca um elemento dentro do painel do professor
+  const el = (seletor) => painel?.querySelector(seletor);
+
+  // atualiza relógio, situação e alertas do painel
+  function atualizarPainel() {
+    if (!painel || ehPlateia) return;
+    const i = estado.atual;
+    const decorridoMin = decorridoMs() / 60000;
+    const bloco = blocoDoSlide(i);
+
+    // relógio
+    el(".relogio__tempo").textContent = formatarRelogio(decorridoMs());
+    el("[data-acao='cronometro']").textContent = estado.inicioEm === null ? "Iniciar aula" : rodando() ? "Pausar" : "Retomar";
+
+    // situação em relação ao planejado
+    const situacao = el(".situacao");
+    if (ehExtra(i)) {
+      situacao.className = "situacao situacao--extra";
+      situacao.textContent = "Prática complementar: use o tempo que sobrou";
+    } else if (!cronometroAtivo()) {
+      situacao.className = "situacao";
+      situacao.textContent = "Cronômetro parado. Tecla T para iniciar.";
+    } else if (decorridoMin < inicioPlanejado[i] - TOLERANCIA_MIN) {
+      situacao.className = "situacao situacao--adiantado";
+      situacao.textContent = `Adiantado ${Math.round(inicioPlanejado[i] - decorridoMin)} min`;
+    } else if (decorridoMin > fimPlanejado[i] + TOLERANCIA_MIN) {
+      situacao.className = "situacao situacao--atrasado";
+      situacao.textContent = `Atrasado ${Math.round(decorridoMin - fimPlanejado[i])} min`;
+    } else {
+      situacao.className = "situacao situacao--ok";
+      situacao.textContent = "No horário";
+    }
+
+    // trecho atual
+    const restanteTrecho = (fimPlanejado[i] - decorridoMin) * 60000;
+    if (ehExtra(i)) {
+      const restanteAula = (DURACAO_AULA_MIN - decorridoMin) * 60000;
+      el(".bloco-info").innerHTML = `<strong>${bloco.nome}</strong>, opcionais` +
+        (duracaoSugerida(i) ? `<br>Duração sugerida: ${duracaoSugerida(i)} min` : "") +
+        (cronometroAtivo() ? `<br>Tempo de aula restante: ${restanteAula > 0 ? formatarDuracao(restanteAula) : "esgotado"}` : "");
+      el(".alerta").className = "alerta";
+      el(".alerta").textContent = "";
+      return;
+    }
+    el(".bloco-info").innerHTML =
+      `<strong>${bloco.nome}</strong>, ${formatarHoraAula(bloco.inicio)} a ${formatarHoraAula(bloco.fim)}<br>` +
+      `Este slide: ${formatarHoraAula(inicioPlanejado[i])} a ${formatarHoraAula(fimPlanejado[i])}` +
+      (cronometroAtivo() ? ` (${restanteTrecho >= 0 ? "restam " + formatarDuracao(restanteTrecho) : "passou " + formatarDuracao(-restanteTrecho)})` : "");
+
+    if (ehAprof(i)) {
+      el(".bloco-info").innerHTML = `<strong>${bloco.nome}</strong>, aprofundamento opcional<br>` +
+        "Sem tempo planejado: use se estiver adiantado. Tecla O liga e desliga os aprofundamentos.";
+    }
+
+    // alerta do próximo marco (mudança de bloco)
+    const alerta = el(".alerta");
+    const proximoBloco = blocos[blocos.indexOf(bloco) + 1];
+    alerta.className = "alerta";
+    alerta.textContent = "";
+    if (proximoBloco && !proximoBloco.opcional && cronometroAtivo()) {
+      const faltam = proximoBloco.inicio - decorridoMin;
+      const acao = proximoBloco.tipo === "pratica" ? "chamar a" : proximoBloco.tipo === "intervalo" ? "liberar o" : "retomar a";
+      if (faltam <= 0) {
+        alerta.className = "alerta alerta--agora";
+        alerta.textContent = `Hora de ${acao} ${proximoBloco.nome} (planejado ${formatarHoraAula(proximoBloco.inicio)}). A tecla B leva direto.`;
+      } else if (faltam <= AVISO_ANTECIPADO_MIN) {
+        alerta.className = "alerta alerta--breve";
+        alerta.textContent = `Em ${Math.ceil(faltam)} min: ${proximoBloco.nome}. Comece a fechar o assunto.`;
+      }
+    }
+    if (!alerta.textContent && ehAprof(i) && cronometroAtivo() && decorridoMin > inicioPlanejado[i] + TOLERANCIA_MIN) {
+      alerta.className = "alerta alerta--breve";
+      alerta.textContent = "Você está atrasado em relação ao roteiro. Considere pular os aprofundamentos (tecla O).";
+    }
+
+  }
+
+  // notas e próximo slide mudam só na troca de slide (preserva a rolagem das notas)
+  function atualizarNotas() {
+    if (!painel || ehPlateia) return;
+    const i = estado.atual;
+    const notas = slides[i].querySelector(".notas");
+    const areaNotas = el(".painel__notas");
+    areaNotas.innerHTML = notas ? notas.innerHTML : "<p>Sem notas para este slide.</p>";
+    areaNotas.scrollTop = 0;
+
+    const prox = slides[i + 1];
+    el(".painel__proximo").innerHTML = prox
+      ? `Próximo: <strong>${prox.dataset.folha ? "fl. " + prox.dataset.folha + " " : ""}${tituloDo(prox) || prox.dataset.rotulo}</strong> (${ehExtra(i + 1) ? "opcional" : formatarHoraAula(inicioPlanejado[i + 1])})`
+      : "Último slide.";
+    el(".painel__proximo").innerHTML += ` <br>Aprofundamentos: <strong>${estado.aprofundamentos ? "ligados" : "desligados"}</strong> (tecla O)`;
+  }
+
+  // pula para o primeiro slide do próximo bloco
+  function irParaProximoBloco() {
+    const bloco = blocoDoSlide(estado.atual);
+    const proximo = blocos[blocos.indexOf(bloco) + 1];
+    if (proximo) irPara(proximo.primeiroSlide);
+  }
+
+  // ---------------------------------------------------------------------
+  // Tela da plateia (segunda janela no projetor)
+  // ---------------------------------------------------------------------
+  let janelaPlateia = null;
+
+  // abre a janela da plateia para o projetor
+  function abrirPlateia() {
+    const url = `${location.pathname}?plateia`;
+    janelaPlateia = window.open(url, `plateia-${corpo.dataset.aula}`, "popup");
+    setTimeout(enviarParaPlateia, 800);
+  }
+
+  // envia o estado atual para a janela da plateia
+  function enviarParaPlateia() {
+    if (!janelaPlateia || janelaPlateia.closed) return;
+    janelaPlateia.postMessage({ origem: CHAVE_ESTADO, atual: estado.atual, decorridoMs: decorridoMs(), rodando: rodando(), ativo: cronometroAtivo() }, "*");
+  }
+
+  window.addEventListener("message", (evento) => {
+    const dados = evento.data;
+    if (!dados || dados.origem !== CHAVE_ESTADO) return;
+    if (ehPlateia && "atual" in dados) {
+      estado.remoto = dados.ativo ? { decorridoMs: dados.decorridoMs, rodando: dados.rodando, recebidoEm: Date.now() } : null;
+      if (dados.atual !== estado.atual) irPara(dados.atual);
+      else atualizarTudo();
+    } else if (!ehPlateia && dados.navegar) {
+      dados.navegar > 0 ? avancar() : voltar();
+    }
+  });
+
+  // na plateia, teclas e cliques devolvem a navegação ao professor
+  function navegarPelaPlateia(direcao) {
+    if (window.opener) window.opener.postMessage({ origem: CHAVE_ESTADO, navegar: direcao }, "*");
+    else direcao > 0 ? avancar() : voltar();
+  }
+
+  // ---------------------------------------------------------------------
+  // Índice e ajuda
+  // ---------------------------------------------------------------------
+  const indice = document.querySelector(".sobreposicao--indice");
+  const ajuda = document.querySelector(".sobreposicao--ajuda");
+
+  // monta o índice com horários planejados
+  function montarIndice() {
+    const lista = indice.querySelector(".indice");
+    slides.forEach((s, i) => {
+      const item = document.createElement("li");
+      const botao = document.createElement("button");
+      botao.type = "button";
+      const cor = getComputedStyle(document.documentElement).getPropertyValue(`--cor-${s.dataset.tipo}`);
+      const titulo = tituloDo(s);
+      const nome = s.dataset.folha
+        ? `fl. ${s.dataset.folha}  ${titulo}`
+        : titulo && titulo !== s.dataset.rotulo ? `${s.dataset.rotulo}: ${titulo}` : s.dataset.rotulo;
+      botao.innerHTML = `<span class="indice__hora">${formatarHoraAula(inicioPlanejado[i])}</span><span class="indice__cor" style="background:${cor}"></span><span></span>`;
+      botao.lastElementChild.textContent = nome;
+      botao.addEventListener("click", () => { fecharSobreposicoes(); irPara(i); });
+      item.append(botao);
+      lista.append(item);
+    });
+  }
+
+  // abre ou fecha uma sobreposição (índice ou ajuda)
+  function alternar(sobreposicao) {
+    const abrir = !sobreposicao.classList.contains("aberta");
+    fecharSobreposicoes();
+    sobreposicao.classList.toggle("aberta", abrir);
+    if (abrir && sobreposicao === indice) {
+      [...indice.querySelectorAll(".indice li")].forEach((li, i) => li.classList.toggle("atual", i === estado.atual));
+      indice.querySelector(".indice .atual button")?.focus();
+    }
+  }
+  // fecha índice e ajuda
+  function fecharSobreposicoes() {
+    document.querySelectorAll(".sobreposicao").forEach((s) => s.classList.remove("aberta"));
+  }
+
+  // ---------------------------------------------------------------------
+  // Copiar pedidos e documentos
+  // ---------------------------------------------------------------------
+  function montarBotoesCopiar() {
+    palco.querySelectorAll(".prompt, .documento").forEach((bloco) => {
+      const invólucro = document.createElement("div");
+      invólucro.className = "copiavel";
+      bloco.replaceWith(invólucro);
+      invólucro.append(bloco);
+      const botao = document.createElement("button");
+      botao.type = "button";
+      botao.className = "copiar";
+      botao.textContent = "Copiar";
+      botao.addEventListener("click", async (evento) => {
+        evento.stopPropagation();
+        const texto = bloco.innerText.trim();
+        try {
+          await navigator.clipboard.writeText(texto);
+        } catch {
+          const area = document.createElement("textarea");
+          area.value = texto;
+          document.body.append(area);
+          area.select();
+          document.execCommand("copy");
+          area.remove();
+        }
+        botao.textContent = "Copiado";
+        setTimeout(() => { botao.textContent = "Copiar"; }, 1500);
+      });
+      invólucro.append(botao);
+    });
+  }
+
+  // ---------------------------------------------------------------------
+  // Teclado e controles
+  // ---------------------------------------------------------------------
+  function telaCheia() {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen?.();
+  }
+
+  document.addEventListener("keydown", (evento) => {
+    if (evento.ctrlKey || evento.metaKey || evento.altKey) return;
+    const tecla = evento.key;
+    const navegar = ehPlateia ? navegarPelaPlateia : (d) => (d > 0 ? avancar() : voltar());
+
+    if (["ArrowRight", "PageDown", " ", "Enter"].includes(tecla)) { evento.preventDefault(); navegar(1); }
+    else if (["ArrowLeft", "PageUp", "Backspace"].includes(tecla)) { evento.preventDefault(); navegar(-1); }
+    else if (tecla === "Home" && !ehPlateia) irPara(0);
+    else if (tecla === "End" && !ehPlateia) irPara(slides.length - 1);
+    else if (tecla === "f" || tecla === "F") telaCheia();
+    else if ((tecla === "g" || tecla === "G") && !ehPlateia) alternar(indice);
+    else if (tecla === "?" && !ehPlateia) alternar(ajuda);
+    else if (tecla === "Escape") fecharSobreposicoes();
+    else if ((tecla === "o" || tecla === "O") && !ehPlateia) alternarAprofundamentos();
+    else if (ehProfessor && !ehPlateia) {
+      if (tecla === "t" || tecla === "T") alternarCronometro();
+      else if (tecla === "b" || tecla === "B") irParaProximoBloco();
+      else if ((tecla === "x" || tecla === "X") && primeiroExtra >= 0) irPara(primeiroExtra);
+      else if (tecla === "a" || tecla === "A") abrirPlateia();
+    }
+  });
+
+  document.querySelectorAll("[data-acao]").forEach((botao) => {
+    const acoes = {
+      anterior: voltar,
+      proximo: avancar,
+      cronometro: alternarCronometro,
+      zerar: zerarCronometro,
+      plateia: abrirPlateia,
+      indice: () => alternar(indice),
+      ajuda: () => alternar(ajuda),
+      "tela-cheia": telaCheia,
+      "proximo-bloco": irParaProximoBloco,
+      fechar: fecharSobreposicoes,
+    };
+    botao.addEventListener("click", () => acoes[botao.dataset.acao]?.());
+  });
+
+  if (ehPlateia) palco.addEventListener("click", () => navegarPelaPlateia(1));
+  if (ehProjecao) palco.addEventListener("click", avancar);
+
+  // ---------------------------------------------------------------------
+  // Ciclo de atualização
+  // ---------------------------------------------------------------------
+  function atualizarTudo() {
+    atualizarContadores();
+    atualizarTrilha();
+    atualizarPainel();
+    enviarParaPlateia();
+  }
+
+  carregarEstado();
+  montarBotoesCopiar();
+  montarTrilha();
+  montarIndice();
+  ajustarEscala();
+  new ResizeObserver(agendarEscala).observe(palco);
+  irPara(estado.atual);
+  setInterval(() => {
+    atualizarContadores();
+    atualizarTrilha();
+    atualizarPainel();
+    if (ehProfessor && !ehPlateia) enviarParaPlateia();
+  }, 1000);
+})();
+
+</script>
+
+
+<div id="pixie-tts-widget-host"><template shadowrootmode="open">
+      <style>
+        :host {
+          position: fixed;
+          bottom: 24px;
+          right: 24px;
+          z-index: 2147483647;
+          font-family: 'Roboto', 'Inter', sans-serif;
+          user-select: none;
+          opacity: 0;
+          pointer-events: none;
+          transform: translateY(20px);
+          transition: opacity 0.3s cubic-bezier(0.2, 0, 0, 1), transform 0.3s cubic-bezier(0.2, 0, 0, 1);
+        }
+
+        :host(.visible) {
+          opacity: 1;
+          pointer-events: auto;
+          transform: translateY(0);
+        }
+
+        .widget-container {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          background-color: #fdfcff;
+          border-radius: 9999px;
+          padding: 8px 12px;
+          box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1), 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+          border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        @media (prefers-color-scheme: dark) {
+          .widget-container {
+            background-color: #1a1c1e;
+            border-color: rgba(255, 255, 255, 0.1);
+          }
+        }
+
+        .md-icon-btn {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: 40px;
+          height: 40px;
+          border-radius: 50%;
+          border: none;
+          background: transparent;
+          color: #44474e;
+          cursor: pointer;
+          position: relative;
+          overflow: hidden;
+          transition: background-color 0.2s, color 0.2s, transform 0.2s;
+        }
+
+        @media (prefers-color-scheme: dark) {
+          .md-icon-btn { color: #c4c6d0; }
+        }
+
+        .md-icon-btn:hover { background-color: rgba(68, 71, 78, 0.08); }
+        @media (prefers-color-scheme: dark) { .md-icon-btn:hover { background-color: rgba(196, 198, 208, 0.08); } }
+        .md-icon-btn:active { background-color: rgba(68, 71, 78, 0.12); transform: scale(0.95); }
+
+        .md-icon-btn.primary {
+          background-color: #005ac1;
+          color: #ffffff;
+          width: 48px;
+          height: 48px;
+          box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .md-icon-btn.primary:hover { background-color: #004b9e; box-shadow: 0 2px 6px rgba(0,0,0,0.25); }
+        .md-icon-btn.primary:active { background-color: #003a7a; }
+
+        @media (prefers-color-scheme: dark) {
+          .md-icon-btn.primary { background-color: #aec6ff; color: #002e69; }
+          .md-icon-btn.primary:hover { background-color: #d8e2ff; }
+        }
+
+        svg { width: 24px; height: 24px; fill: currentColor; }
+        .primary svg { width: 28px; height: 28px; }
+
+        .divider {
+          width: 1px;
+          height: 24px;
+          background-color: rgba(0, 0, 0, 0.12);
+          margin: 0 4px;
+        }
+
+        @media (prefers-color-scheme: dark) {
+          .divider { background-color: rgba(255, 255, 255, 0.12); }
+        }
+
+        .md-icon-btn::after {
+          content: '';
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          width: 100%;
+          height: 100%;
+          background-color: currentColor;
+          border-radius: 50%;
+          transform: translate(-50%, -50%) scale(0);
+          opacity: 0;
+          pointer-events: none;
+          transition: transform 0.3s, opacity 0.3s;
+        }
+
+        .md-icon-btn:active::after {
+          transform: translate(-50%, -50%) scale(1.5);
+          opacity: 0.12;
+          transition: 0s;
+        }
+      </style>
+
+      <div class="widget-container">
+        <button class="md-icon-btn" id="prev-btn" aria-label="Previous Sentence" title="Previous Sentence">
+          <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24"><path d="M220-240v-480h80v480h-80Zm520 0L380-480l360-240v480Zm-80-240Zm0 114v-228L489-480l171 114Z"></path></svg>
+        </button>
+        <button class="md-icon-btn primary" id="play-pause-btn" aria-label="Play" title="Play/Pause">
+          <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24"><path d="M320-200v-560l440 280-440 280Zm80-280Zm0 134 210-134-210-134v268Z"></path></svg>
+        </button>
+        <button class="md-icon-btn" id="next-btn" aria-label="Next Sentence" title="Next Sentence">
+          <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24"><path d="M660-240v-480h80v480h-80Zm-440 0v-480l360 240-360 240Zm80-240Zm0 114 171-114-171-114v228Z"></path></svg>
+        </button>
+        <div class="divider"></div>
+        <button class="md-icon-btn" id="stop-btn" aria-label="Stop" title="Stop">
+          <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24"><path d="M320-320h320v-320H320v320ZM200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm0-80h560v-560H200v560Zm0-560v560-560Z"></path></svg>
+        </button>
+      </div>
+    </template></div><div class="pixie-reader-highlighter-toolbar" style="display: none;"><div class="pixie-reader-highlight-button" style="display: none;"><img src="chrome-extension://oihhpemnlfdlkdhbiajjjkbbojdojchj/assets/ui/extra_accessibility_tools/highlighter_icon.svg" alt="Highlight"></div><div class="pixie-reader-highlight-delete-button" style="display: none;"><img src="chrome-extension://oihhpemnlfdlkdhbiajjjkbbojdojchj/assets/ui/extra_accessibility_tools/trash_icon.svg" width="20" height="20" alt="Delete"></div><div class="pixie-reader-color-options-container" style="display: none;"><div class="pixie-reader-color-option" data-color-value="#ff0000" data-color-name="highlight-ff0000" style="background-color: rgb(255, 0, 0);"></div><div class="pixie-reader-color-option" data-color-value="#ff8000" data-color-name="highlight-ff8000" style="background-color: rgb(255, 128, 0);"></div><div class="pixie-reader-color-option" data-color-value="#ffff00" data-color-name="highlight-ffff00" style="background-color: rgb(255, 255, 0);"></div><div class="pixie-reader-color-option" data-color-value="#00ff00" data-color-name="highlight-00ff00" style="background-color: rgb(0, 255, 0);"></div><div class="pixie-reader-color-option" data-color-value="#00ffff" data-color-name="highlight-00ffff" style="background-color: rgb(0, 255, 255);"></div><div class="pixie-reader-color-option" data-color-value="#0080ff" data-color-name="highlight-0080ff" style="background-color: rgb(0, 128, 255);"></div><div class="pixie-reader-color-option" data-color-value="#8000ff" data-color-name="highlight-8000ff" style="background-color: rgb(128, 0, 255);"></div><div class="pixie-reader-color-option" data-color-value="#ff00ff" data-color-name="highlight-ff00ff" style="background-color: rgb(255, 0, 255);"></div><div class="pixie-reader-color-option" data-color-value="#000000" data-color-name="highlight-000000" style="background-color: rgb(0, 0, 0);"></div><div class="pixie-reader-color-option" data-color-value="#ffffff" data-color-name="highlight-ffffff" style="background-color: rgb(255, 255, 255);"></div></div></div></body></html>
